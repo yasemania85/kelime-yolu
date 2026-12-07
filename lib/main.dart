@@ -74,6 +74,36 @@ class _AuthScreenState extends State<AuthScreen> {
     super.dispose();
   }
 
+  Future<void> _signInWithGoogle() async {
+    setState(() {
+      _isLoading = true;
+      _message = null;
+    });
+
+    try {
+      await Supabase.instance.client.auth.signInWithOAuth(
+        OAuthProvider.google,
+        redirectTo: Uri.base.origin,
+      );
+    } on AuthException catch (error) {
+      if (mounted) {
+        setState(() {
+          _message = error.message;
+          _isError = true;
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _message = 'Google ile giriş başlatılamadı. Lütfen tekrar dene.';
+          _isError = true;
+        });
+      }
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
   Future<void> _submit() async {
     final email = _emailController.text.trim();
     final password = _passwordController.text;
@@ -196,6 +226,16 @@ class _AuthScreenState extends State<AuthScreen> {
                           child: _isLoading
                               ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2))
                               : Text(_isSignUp ? 'KAYIT OL' : 'GİRİŞ YAP'),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 50,
+                        child: OutlinedButton.icon(
+                          onPressed: _isLoading ? null : _signInWithGoogle,
+                          icon: const Icon(Icons.login),
+                          label: const Text('GOOGLE İLE GİRİŞ YAP'),
                         ),
                       ),
                       const SizedBox(height: 8),
