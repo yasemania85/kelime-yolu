@@ -1,0 +1,672 @@
+
+import 'package:flutter/material.dart';
+
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Supabase.initialize(
+    url: 'https://oyrhsquhfqpbcionyrnr.supabase.co',
+publishableKey: 'sb_publishable_t5UOc4D7lqUAIG_wFTxUog_ybc0G8zp',
+  );
+
+  runApp(const KelimeYoluApp());
+}
+
+class KelimeYoluApp extends StatelessWidget {
+  const KelimeYoluApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Kelime Yolu',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF536DFE),
+        ),
+        useMaterial3: true,
+      ),
+      home: const AnaSayfa(),
+    );
+  }
+}
+
+const List<String> kelimeler = [
+  'ELMA',
+  'KALEM',
+  'KİTAP',
+  'MASA',
+  'ARABA',
+  'DENİZ',
+  'BULUT',
+  'ÇİÇEK',
+  'KEDİ',
+  'OKUL',
+];
+
+class AnaSayfa extends StatelessWidget {
+  const AnaSayfa({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF4F6FF),
+      body: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(25),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(
+                  Icons.auto_awesome,
+                  size: 90,
+                  color: Color(0xFF536DFE),
+                ),
+                const SizedBox(height: 20),
+                const Text(
+                  'KELİME YOLU',
+                  style: TextStyle(
+                    fontSize: 34,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF26356D),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Harfleri keşfet, kelimeleri bul!',
+                  style: TextStyle(fontSize: 17),
+                ),
+                const SizedBox(height: 40),
+                FutureBuilder<int>(
+  future: SharedPreferences.getInstance().then(
+    (prefs) => prefs.getInt('enYuksekPuan') ?? 0,
+  ),
+  builder: (context, snapshot) {
+    return Text(
+      'EN YÜKSEK PUAN: ${snapshot.data ?? 0}',
+      style: const TextStyle(
+        fontSize: 18,
+        fontWeight: FontWeight.bold,
+        color: Color(0xFF536DFE),
+      ),
+    );
+  },
+),
+
+const SizedBox(height: 8),
+
+FutureBuilder<String>(
+ future: SharedPreferences.getInstance().then((prefs) async {
+  final puan = prefs.getInt('enYuksekPuan') ?? 0;
+  final isim = prefs.getString('enYuksekPuanSahibi') ?? '';
+
+  if (puan == 100 && isim.isEmpty) {
+    await prefs.setString('enYuksekPuanSahibi', 'Yasemin');
+    return 'Yasemin';
+  }
+
+  return isim;
+}),
+  builder: (context, snapshot) {
+    final isim = snapshot.data ?? '';
+
+    return Text(
+      isim.isEmpty
+          ? 'Rekor Sahibi: Henüz belirlenmedi'
+          : '🏆 Rekor Sahibi: $isim',
+      style: const TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.bold,
+        color: Color(0xFF536DFE),
+      ),
+    );
+  },
+),
+
+const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  height: 58,
+                  child: ElevatedButton.icon(
+                    icon: const Icon(Icons.play_arrow),
+                    label: const Text(
+                      'OYUNA BAŞLA',
+                      style: TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+ onPressed: () async {
+  final adController = TextEditingController();
+
+  final ad = await showDialog<String>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: const Text('Oyuncu adını gir'),
+      content: TextField(
+        controller: adController,
+        decoration: const InputDecoration(
+          hintText: 'Adınız',
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(dialogContext),
+          child: const Text('İptal'),
+        ),
+        ElevatedButton(
+          onPressed: () => Navigator.pop(
+            dialogContext,
+            adController.text.trim(),
+          ),
+          child: const Text('Oyuna Başla'),
+        ),
+      ],
+    ),
+  );
+
+  if (ad == null || ad.isEmpty) return;
+
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setString('oyuncuAdi', ad);
+
+if (!context.mounted) return;
+
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (_) => const OyunSayfasi(),
+    ),
+  );
+},
+                  ),
+                ),
+                const SizedBox(height: 20),
+                const Text(
+                  
+                  '10 seviye seni bekliyor!',
+                  style: TextStyle(color: Colors.grey),
+                ),
+              const SizedBox(height: 12),
+SizedBox(
+  width: double.infinity,
+  height: 52,
+  child: OutlinedButton.icon(
+    onPressed: () {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => const LiderlikTablosuSayfasi(),
+        ),
+      );
+    },
+    icon: const Icon(Icons.emoji_events),
+    label: const Text('LİDERLİK TABLOSU'),
+  ),
+),
+              ],
+            ),
+
+          ),
+        ),
+), // SafeArea
+); // Scaffold
+    }
+}
+class LiderlikTablosuSayfasi extends StatelessWidget {
+  const LiderlikTablosuSayfasi({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Liderlik Tablosu'),
+      ),
+      body: FutureBuilder(
+        future: Supabase.instance.client
+            .from('leaderboard')
+            .select('player_name, score')
+          .order('score', ascending: false),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+          }
+
+          if (snapshot.hasError) {
+            return Center(
+              child: Text('Hata: ${snapshot.error}'),
+            );
+          }
+
+         final hamOyuncular = snapshot.data ?? [];
+
+final Map<String, dynamic> enYuksekPuanlar = {};
+
+for (final oyuncu in hamOyuncular) {
+  final ad = oyuncu['player_name'].toString();
+
+  if (!enYuksekPuanlar.containsKey(ad)) {
+    enYuksekPuanlar[ad] = oyuncu;
+  }
+}
+
+final oyuncular = enYuksekPuanlar.values.take(10).toList(); 
+
+          if (oyuncular.isEmpty) {
+            return const Center(
+              child: Text('Henüz puan kaydı bulunmuyor.'),
+            );
+          }
+
+          return ListView.builder(
+            itemCount: oyuncular.length,
+            itemBuilder: (context, index) {
+              final oyuncu = oyuncular[index];
+
+              return ListTile(
+                leading: CircleAvatar(
+                  child: Text('${index + 1}'),
+                ),
+                title: Text(oyuncu['player_name'].toString()),
+                trailing: Text('${oyuncu['score']} puan'),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+class OyunSayfasi extends StatefulWidget {
+  const OyunSayfasi({super.key});
+
+  @override
+  State<OyunSayfasi> createState() => _OyunSayfasiState();
+}
+
+class _OyunSayfasiState extends State<OyunSayfasi> {
+  int seviye = 0;
+ 
+int puan = 0;
+
+
+int enYuksekPuan = 0;
+String enYuksekPuanSahibi = '';
+String oyuncuAdi = '';
+List<String> harfler = [];
+
+
+  List<int> secilenler = [];
+  bool dogruCevap = false;
+  bool oyunBitti = false;
+  String mesaj = '';
+
+  String get cevap => kelimeler[seviye];
+
+  @override
+  void initState() {
+    super.initState();
+    yeniSeviye();
+  enYuksekPuaniYukle();
+  }
+  Future<void> enYuksekPuaniYukle() async {
+  final prefs = await SharedPreferences.getInstance();
+
+  setState(() {
+  enYuksekPuan = prefs.getInt('enYuksekPuan') ?? 0;
+
+  enYuksekPuanSahibi =
+      prefs.getString('enYuksekPuanSahibi') ?? '';
+
+  oyuncuAdi = prefs.getString('oyuncuAdi') ?? '';
+});
+    
+
+}
+
+
+
+  
+
+
+
+  void yeniSeviye() {
+    harfler = cevap.split('')..shuffle();
+    secilenler = [];
+    dogruCevap = false;
+    mesaj = '';
+  }
+
+  void harfSec(int index) {
+    if (dogruCevap || secilenler.contains(index)) return;
+
+    if (secilenler.length < cevap.length) {
+      setState(() {
+        secilenler.add(index);
+        mesaj = '';
+      });
+    }
+  }
+
+  void harfGeriAl(int index) {
+    if (dogruCevap) return;
+
+    setState(() {
+      secilenler.removeAt(index);
+      mesaj = '';
+    });
+  }
+
+ 
+void kontrolEt() {
+  if (secilenler.length != cevap.length) {
+    setState(() {
+      mesaj = 'Önce tüm harfleri seç!';
+    });
+    return;
+  }
+
+  String bulunanKelime = secilenler
+      .map((index) => harfler[index])
+      .join();
+
+  if (bulunanKelime == cevap) {
+    setState(() {
+      dogruCevap = true;
+      puan += 10;
+
+      if (puan >= enYuksekPuan) {
+        enYuksekPuan = puan;
+        enYuksekPuanSahibi = oyuncuAdi;
+      }
+
+      mesaj = 'Tebrikler! Doğru cevap! 🎉';
+    });
+
+    enYuksekPuaniKaydet();
+  } else {
+    setState(() {
+      mesaj = 'Olmadı, tekrar dene!';
+    });
+  }
+}
+Future<void> enYuksekPuaniKaydet() async {
+  final prefs = await SharedPreferences.getInstance();
+
+  await prefs.setInt('enYuksekPuan', enYuksekPuan);
+
+  await prefs.setString(
+    'enYuksekPuanSahibi',
+    enYuksekPuanSahibi,
+  );
+}
+Future<void> liderlikTablosunaKaydet() async {
+  try {
+    debugPrint('Puan gönderiliyor: $oyuncuAdi - $puan');
+
+    await Supabase.instance.client.from('leaderboard').insert({
+      'player_name': oyuncuAdi,
+      'score': puan,
+    });
+
+    debugPrint('PUAN BAŞARIYLA KAYDEDİLDİ!');
+  } catch (e) {
+    debugPrint('PUAN KAYIT HATASI: $e');
+  }
+}
+
+
+
+
+
+
+
+  
+  
+  
+   
+  
+
+  Future<void> sonrakiSeviye() async {
+    if (seviye == kelimeler.length - 1) {
+      await liderlikTablosunaKaydet();
+
+      setState(() {
+        oyunBitti = true;
+      });
+      return;
+    }
+
+    setState(() {
+      seviye++;
+      yeniSeviye();
+    });
+  }
+
+  void oyunuYenidenBaslat() {
+    setState(() {
+      seviye = 0;
+      puan = 0;
+      oyunBitti = false;
+      yeniSeviye();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (oyunBitti) {
+      return Scaffold(
+        backgroundColor: const Color(0xFFF4F6FF),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(25),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(
+                  Icons.emoji_events,
+                  color: Colors.amber,
+                  size: 100,
+                ),
+                const SizedBox(height: 20),
+                Text(
+  'TEBRİKLER ${oyuncuAdi.toUpperCase()}!',
+                  style: TextStyle(
+                    fontSize: 32,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 15),
+                const Text(
+                  '10 seviyeyi de tamamladın!',
+                  style: TextStyle(fontSize: 18),
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  'Toplam puanın: $puan',
+                  style: const TextStyle(
+                    fontSize: 25,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF536DFE),
+                  ),
+                ),
+                const SizedBox(height: 35),
+                ElevatedButton(
+                  onPressed: oyunuYenidenBaslat,
+                  child: const Text('YENİDEN OYNA'),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Ana menüye dön'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFF4F6FF),
+      appBar: AppBar(
+        title: const Text('Kelime Yolu'),
+        backgroundColor: const Color(0xFFF4F6FF),
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'SEVİYE ${seviye + 1} / ${kelimeler.length}',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 17,
+                    ),
+                  ),
+                  Text(
+                    'PUAN: $puan',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 19,
+                      color: Color(0xFF536DFE),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 15),
+              LinearProgressIndicator(
+                value: (seviye + 1) / kelimeler.length,
+                minHeight: 9,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              const SizedBox(height: 40),
+              const Text(
+                'Harfleri birleştir ve kelimeyi bul!',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 18),
+              ),
+              const SizedBox(height: 35),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 7,
+                children: List.generate(cevap.length, (index) {
+                  return GestureDetector(
+                    onTap: () => harfGeriAl(index),
+                    child: Container(
+                      width: 52,
+                      height: 58,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: const Color(0xFF536DFE),
+                          width: 2,
+                        ),
+                      ),
+                      child: Text(
+                        index < secilenler.length
+                            ? harfler[secilenler[index]]
+                            : '?',
+                        style: const TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  );
+                }),
+              ),
+              const SizedBox(height: 40),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 10,
+                runSpacing: 12,
+                children: List.generate(harfler.length, (index) {
+                  bool kullanildi = secilenler.contains(index);
+
+                  return ElevatedButton(
+                    onPressed: kullanildi
+                        ? null
+                        : () => harfSec(index),
+                    style: ElevatedButton.styleFrom(
+                      minimumSize: const Size(58, 60),
+                      textStyle: const TextStyle(
+                        fontSize: 23,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    child: Text(harfler[index]),
+                  );
+                }),
+              ),
+              const SizedBox(height: 25),
+              Text(
+                mesaj,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
+                  color: dogruCevap ? Colors.green : Colors.deepOrange,
+                ),
+              ),
+
+
+const SizedBox(height: 12),
+              
+              if (dogruCevap)
+                SizedBox(
+                  width: double.infinity,
+                  height: 55,
+                  child: ElevatedButton.icon(
+                    onPressed: sonrakiSeviye,
+                    icon: const Icon(Icons.arrow_forward),
+                    label: Text(
+                      seviye == kelimeler.length - 1
+                          ? 'OYUNU TAMAMLA'
+                          : 'SONRAKİ SEVİYE',
+                    ),
+                  ),
+                )
+              else
+                SizedBox(
+                  width: double.infinity,
+                  height: 55,
+                  child: ElevatedButton(
+                    onPressed: kontrolEt,
+                    child: const Text('KELİMEYİ KONTROL ET'),
+                  ),
+                ),
+              TextButton(
+                onPressed: () {
+                  setState(() {
+                    secilenler.clear();
+                    mesaj = '';
+                  });
+                },
+                child: const Text('Harfleri temizle'),
+              ),
+               OutlinedButton.icon(
+  onPressed: () {
+    Navigator.pop(context);
+  },
+  icon: const Icon(Icons.home_outlined),
+  label: const Text('ANA MENÜYE DÖN'),
+),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
