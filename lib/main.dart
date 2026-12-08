@@ -1630,7 +1630,7 @@ List<String> harfler = [];
   }
 
  
-void kontrolEt() {
+Future<void> kontrolEt() async {
   if (secilenler.length != cevap.length) {
     setState(() {
       mesaj = 'Önce tüm harfleri seç!';
