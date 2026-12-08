@@ -1,5 +1,6 @@
 
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 
@@ -128,6 +129,8 @@ class AnaSayfa extends StatefulWidget {
 class _AnaSayfaState extends State<AnaSayfa> {
   String oyuncuAdi = 'Oyuncu';
   String avatar = '🦊';
+  String playerId = '';
+  bool _ilkNickIsteniyor = false;
   int enYuksekPuan = 0;
   int toplamPuan = 0;
   int aktifMenu = 0;
@@ -161,13 +164,57 @@ class _AnaSayfaState extends State<AnaSayfa> {
     if (!mounted) return;
     setState(() {
       oyuncuAdi = prefs.getString('oyuncuAdi') ?? 'Oyuncu';
+      playerId = prefs.getString('playerId') ?? '';
       avatar = prefs.getString('oyuncuAvatar') ?? '🦊';
       enYuksekPuan = prefs.getInt('enYuksekPuan') ?? 0;
       toplamPuan = prefs.getInt('toplamPuan') ?? enYuksekPuan;
     });
+    if (oyuncuAdi == 'Oyuncu' && mounted && !_ilkNickIsteniyor) {
+      _ilkNickIsteniyor = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _profilDuzenle(ilkKayit: true);
+      });
+    }
   }
 
-  Future<void> _profilDuzenle() async {
+  String _yeniPlayerId() {
+    final random = Random.secure();
+    final bytes = List<int>.generate(16, (_) => random.nextInt(256));
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    final h = bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+    return '\${h.substring(0,8)}-\${h.substring(8,12)}-\${h.substring(12,16)}-\${h.substring(16,20)}-\${h.substring(20)}';
+  }
+
+  Future<bool> _nickKaydet(String girilenNick) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (playerId.isEmpty) playerId = _yeniPlayerId();
+    final nick = girilenNick.trim();
+    final key = nick.toLowerCase();
+    try {
+      final mevcut = await Supabase.instance.client
+          .from('player_nicknames')
+          .select('player_id')
+          .eq('nickname_key', key)
+          .maybeSingle();
+      if (mevcut != null && mevcut['player_id'] != playerId) return false;
+      if (mevcut == null) {
+        await Supabase.instance.client.from('player_nicknames').insert({
+          'nickname_key': key,
+          'display_name': nick,
+          'player_id': playerId,
+        });
+      }
+      await prefs.setString('playerId', playerId);
+      await prefs.setString('oyuncuAdi', nick);
+      return true;
+    } on PostgrestException catch (e) {
+      if (e.code == '23505') return false;
+      rethrow;
+    }
+  }
+
+  Future<void> _profilDuzenle({bool ilkKayit = false}) async {
     final controller = TextEditingController(text: oyuncuAdi == 'Oyuncu' ? '' : oyuncuAdi);
     String secilenAvatar = avatar;
     final sonuc = await showDialog<bool>(
@@ -216,8 +263,8 @@ class _AnaSayfaState extends State<AnaSayfa> {
                 controller: controller,
                 maxLength: 18,
                 decoration: const InputDecoration(
-                  labelText: 'Oyuncu adın',
-                  hintText: 'Bir takma ad yaz',
+                  labelText: 'Kullanıcı nick name’in',
+                  hintText: 'Benzersiz bir takma ad yaz',
                   counterText: '',
                 ),
               ),
@@ -227,7 +274,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
             ],
           ),
           actions: [
-            TextButton(
+            if (!ilkKayit) TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),
               child: const Text('Vazgeç'),
             ),
@@ -245,14 +292,31 @@ class _AnaSayfaState extends State<AnaSayfa> {
     );
 
     if (sonuc == true && controller.text.trim().isNotEmpty) {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('oyuncuAdi', controller.text.trim());
-      await prefs.setString('oyuncuAvatar', secilenAvatar);
-      if (!mounted) return;
-      setState(() {
-        oyuncuAdi = controller.text.trim();
-        avatar = secilenAvatar;
-      });
+      try {
+        final kaydedildi = await _nickKaydet(controller.text);
+        if (!mounted) return;
+        if (!kaydedildi) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Bu nick name zaten alınmış. Başka bir isim dene.')),
+          );
+          controller.dispose();
+          await _profilDuzenle(ilkKayit: ilkKayit);
+          return;
+        }
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString('oyuncuAvatar', secilenAvatar);
+        if (!mounted) return;
+        setState(() {
+          oyuncuAdi = controller.text.trim();
+          avatar = secilenAvatar;
+        });
+      } catch (e) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Nick name kaydedilemedi. İnternet bağlantını kontrol et.')),
+          );
+        }
+      }
     }
     controller.dispose();
   }
