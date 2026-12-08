@@ -624,9 +624,9 @@ class _AnaSayfaState extends State<AnaSayfa> {
         final sayaclar = Row(
           mainAxisAlignment: mobil ? MainAxisAlignment.end : MainAxisAlignment.start,
           children: [
-            _ustSayaç(Icons.star_rounded, '$toplamPuan', const Color(0xFFFFD42A)),
+            _ustSayac(Icons.star_rounded, '$toplamPuan', const Color(0xFFFFD42A)),
             const SizedBox(width: 8),
-            _ustSayaç(Icons.diamond_rounded, '0', const Color(0xFFFF65DC)),
+            _ustSayac(Icons.diamond_rounded, '0', const Color(0xFFFF65DC)),
             const SizedBox(width: 8),
             _ustIcon(Icons.notifications_none_rounded, () => _bilgiDialog('Bildirimler', 'Yeni bildirimlerin burada görünecek.')),
             const SizedBox(width: 8),
@@ -650,7 +650,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
     );
   }
 
-  Widget _ustSayaç(IconData icon, String value, Color color) {
+  Widget _ustSayac(IconData icon, String value, Color color) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 10),
       decoration: BoxDecoration(
