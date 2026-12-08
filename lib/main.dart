@@ -195,15 +195,21 @@ class _AnaSayfaState extends State<AnaSayfa> {
       final mevcut = await Supabase.instance.client
           .from('player_nicknames')
           .select('player_id')
-          .eq('nickname_key', key)
+          .eq('nickname_normalized', key)
           .maybeSingle();
       if (mevcut != null && mevcut['player_id'] != playerId) return false;
       if (mevcut == null) {
         await Supabase.instance.client.from('player_nicknames').insert({
-          'nickname_key': key,
-          'display_name': nick,
+          'nickname': nick,
+          'nickname_normalized': key,
           'player_id': playerId,
         });
+      } else {
+        await Supabase.instance.client
+            .from('player_nicknames')
+            .update({'nickname': nick})
+            .eq('nickname_normalized', key)
+            .eq('player_id', playerId);
       }
       await prefs.setString('playerId', playerId);
       await prefs.setString('oyuncuAdi', nick);
