@@ -1519,6 +1519,17 @@ List<String> harfler = [];
   bool dogruCevap = false;
   bool oyunBitti = false;
   String mesaj = '';
+  int yildizlar = 0;
+  final Set<String> kazanilanBonusKelimeler = {};
+
+  // Her bölümde yalnızca sözlükte tanımlı, anlamlı anagramlar bonus verir.
+  static const Map<String, Set<String>> bonusKelimeler = {
+    'ELMA': {'AMEL'},
+    'KALEM': {'ELMAK'},
+    'MASA': {'ASMA'},
+    'DENİZ': {'ZİNDE'},
+    'KİTAP': {'PATİK'},
+  };
 
   String get cevap => kelimeler[seviye];
 
@@ -1526,7 +1537,8 @@ List<String> harfler = [];
   void initState() {
     super.initState();
     yeniSeviye();
-  enYuksekPuaniYukle();
+    enYuksekPuaniYukle();
+    yildizlariYukle();
   }
   Future<void> enYuksekPuaniYukle() async {
   final prefs = await SharedPreferences.getInstance();
@@ -1548,6 +1560,44 @@ List<String> harfler = [];
   
 
 
+
+  Future<void> yildizlariYukle() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() {
+      yildizlar = prefs.getInt('kelimeYoluYildizlar') ?? 0;
+      kazanilanBonusKelimeler
+        ..clear()
+        ..addAll(prefs.getStringList('kelimeYoluBonusKelimeler') ?? []);
+    });
+  }
+
+  Future<void> yildizlariKaydet() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt('kelimeYoluYildizlar', yildizlar);
+    await prefs.setStringList('kelimeYoluBonusKelimeler', kazanilanBonusKelimeler.toList());
+  }
+
+  void ipucuKullan() {
+    if (yildizlar < 1) {
+      setState(() => mesaj = 'İpucu için en az 1 yıldızın olmalı.');
+      return;
+    }
+    if (dogruCevap || secilenler.length >= cevap.length) return;
+
+    final siradakiHarf = cevap[secilenler.length];
+    final harfIndex = harfler.indexWhere(
+      (harf) => harf == siradakiHarf && !secilenler.contains(harfler.indexOf(harf)),
+    );
+    if (harfIndex == -1) return;
+
+    setState(() {
+      yildizlar--;
+      secilenler.add(harfIndex);
+      mesaj = 'Bir harf açıldı. ⭐';
+    });
+    yildizlariKaydet();
+  }
 
   void yeniSeviye() {
     harfler = cevap.split('')..shuffle();
@@ -1604,9 +1654,27 @@ void kontrolEt() {
 
     enYuksekPuaniKaydet();
   } else {
+    final bonuslar = bonusKelimeler[cevap] ?? <String>{};
+    final bonusAnahtari = '$seviye:$bulunanKelime';
+    final bonusGecerli = bonuslar.contains(bulunanKelime);
+
     setState(() {
-      mesaj = 'Olmadı, tekrar dene!';
+      if (bonusGecerli && !kazanilanBonusKelimeler.contains(bonusAnahtari)) {
+        yildizlar++;
+        kazanilanBonusKelimeler.add(bonusAnahtari);
+        mesaj = 'Harika! "$bulunanKelime" anlamlı bir ek kelime. +1 yıldız kazandın! ⭐';
+      } else if (bonusGecerli) {
+        mesaj = 'Bu ek kelime için yıldızını zaten kazandın.';
+      } else {
+        mesaj = 'Bu kelime doğru değil. Harflerin temizlendi, tekrar dene!';
+      }
+      secilenler.clear();
     });
+    if (bonusGecerli && !kazanilanBonusKelimeler.contains(bonusAnahtari)) {
+      await yildizlariKaydet();
+    } else if (bonusGecerli) {
+      await yildizlariKaydet();
+    }
   }
 }
 Future<void> enYuksekPuaniKaydet() async {
@@ -1746,13 +1814,26 @@ Future<void> liderlikTablosunaKaydet() async {
                       fontSize: 17,
                     ),
                   ),
-                  Text(
-                    'PUAN: $puan',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 19,
-                      color: Color(0xFF22D3EE),
-                    ),
+                  Row(
+                    children: [
+                      Text(
+                        '⭐ $yildizlar',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 18,
+                          color: Color(0xFFFFC928),
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                      Text(
+                        'PUAN: $puan',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 19,
+                          color: Color(0xFF22D3EE),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -1851,7 +1932,17 @@ const SizedBox(height: 12),
                     ),
                   ),
                 )
-              else
+              else ...[
+                SizedBox(
+                  width: double.infinity,
+                  height: 48,
+                  child: OutlinedButton.icon(
+                    onPressed: yildizlar > 0 ? ipucuKullan : null,
+                    icon: const Icon(Icons.lightbulb_outline_rounded),
+                    label: Text('İPUCU KULLAN (⭐ 1)  •  Bakiye: $yildizlar'),
+                  ),
+                ),
+                const SizedBox(height: 8),
                 SizedBox(
                   width: double.infinity,
                   height: 55,
@@ -1860,6 +1951,7 @@ const SizedBox(height: 12),
                     child: const Text('KELİMEYİ KONTROL ET'),
                   ),
                 ),
+              ],
               TextButton(
                 onPressed: () {
                   setState(() {
