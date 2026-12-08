@@ -169,7 +169,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
       enYuksekPuan = prefs.getInt('enYuksekPuan') ?? 0;
       toplamPuan = prefs.getInt('toplamPuan') ?? enYuksekPuan;
     });
-    if (oyuncuAdi == 'Oyuncu' && mounted && !_ilkNickIsteniyor) {
+    if ((oyuncuAdi == 'Oyuncu' || playerId.isEmpty) && mounted && !_ilkNickIsteniyor) {
       _ilkNickIsteniyor = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _profilDuzenle(ilkKayit: true);
@@ -219,6 +219,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
     String secilenAvatar = avatar;
     final sonuc = await showDialog<bool>(
       context: context,
+      barrierDismissible: !ilkKayit,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
           title: const Text('Oyuncu profilin'),
@@ -280,7 +281,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
             ),
             ElevatedButton(
               onPressed: () {
-                if (controller.text.trim().isNotEmpty) {
+                if (controller.text.trim().length >= 3) {
                   Navigator.pop(dialogContext, true);
                 }
               },
