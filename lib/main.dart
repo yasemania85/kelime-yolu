@@ -1,4 +1,6 @@
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -116,8 +118,21 @@ class _AuthScreenState extends State<AuthScreen> {
   String? _message;
   bool _isError = false;
 
+  late final StreamSubscription<AuthState> _authSubscription;
+
+  @override
+  void initState() {
+    super.initState();
+    _authSubscription = Supabase.instance.client.auth.onAuthStateChange.listen((data) {
+      if (data.session != null && mounted && Navigator.of(context).canPop()) {
+        Navigator.of(context).pop(true);
+      }
+    });
+  }
+
   @override
   void dispose() {
+    _authSubscription.cancel();
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
@@ -174,6 +189,10 @@ class _AuthScreenState extends State<AuthScreen> {
         final response = await Supabase.instance.client.auth.signUp(
           email: email,
           password: password,
+          data: {
+            'display_name': email.split('@').first,
+            'avatar_emoji': '🦊',
+          },
         );
         if (response.session == null && mounted) {
           setState(() {
@@ -459,6 +478,31 @@ class _AnaSayfaState extends State<AnaSayfa> {
       });
     }
     controller.dispose();
+  }
+
+  Future<void> _oyunaBasla() async {
+    final auth = Supabase.instance.client.auth;
+    if (auth.currentSession == null) {
+      final sonuc = await Navigator.push<bool>(
+        context,
+        MaterialPageRoute(builder: (_) => const AuthScreen()),
+      );
+      if (!mounted || sonuc != true || auth.currentSession == null) return;
+    }
+
+    if (!mounted) return;
+    final user = auth.currentUser;
+    if (user != null) {
+      final metadata = user.userMetadata ?? {};
+      final mevcutAd = (metadata['display_name'] ?? metadata['full_name'] ?? '').toString().trim();
+      if (mevcutAd.isNotEmpty && (oyuncuAdi == 'Oyuncu' || oyuncuAdi.isEmpty)) {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString('oyuncuAdi', mevcutAd);
+        if (mounted) setState(() => oyuncuAdi = mevcutAd);
+      }
+    }
+    if (!mounted) return;
+    Navigator.push(context, MaterialPageRoute(builder: (_) => const OyunSayfasi()));
   }
 
   void _menuSec(int index) {
@@ -870,7 +914,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
               SizedBox(
                 height: 58,
                 child: ElevatedButton.icon(
-                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const OyunSayfasi())),
+                  onPressed: _oyunaBasla,
                   icon: const Icon(Icons.play_arrow_rounded, size: 30),
                   label: const Text('OYUNA BAŞLA', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900)),
                   style: ElevatedButton.styleFrom(
