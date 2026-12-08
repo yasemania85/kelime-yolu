@@ -462,8 +462,10 @@ class _AnaSayfaState extends State<AnaSayfa> {
   }
 
   void _menuSec(int index) {
+    // Oyun yalnızca ana ekrandaki büyük "OYUNA BAŞLA" düğmesinden açılır.
+    // Menüdeki "Oyuna Başla" kısayolu oyuncuyu ana ekrana geri getirir.
     if (index == 1) {
-      Navigator.push(context, MaterialPageRoute(builder: (_) => const OyunSayfasi()));
+      setState(() => aktifMenu = 0);
       return;
     }
     if (index == 6) {
