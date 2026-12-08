@@ -1525,7 +1525,6 @@ List<String> harfler = [];
   // Her bölümde yalnızca sözlükte tanımlı, anlamlı anagramlar bonus verir.
   static const Map<String, Set<String>> bonusKelimeler = {
     'ELMA': {'AMEL'},
-    'KALEM': {'ELMAK'},
     'MASA': {'ASMA'},
     'DENİZ': {'ZİNDE'},
     'KİTAP': {'PATİK'},
@@ -1586,9 +1585,13 @@ List<String> harfler = [];
     if (dogruCevap || secilenler.length >= cevap.length) return;
 
     final siradakiHarf = cevap[secilenler.length];
-    final harfIndex = harfler.indexWhere(
-      (harf) => harf == siradakiHarf && !secilenler.contains(harfler.indexOf(harf)),
-    );
+    var harfIndex = -1;
+    for (var i = 0; i < harfler.length; i++) {
+      if (harfler[i] == siradakiHarf && !secilenler.contains(i)) {
+        harfIndex = i;
+        break;
+      }
+    }
     if (harfIndex == -1) return;
 
     setState(() {
