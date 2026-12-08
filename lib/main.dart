@@ -23,10 +23,66 @@ class KelimeYoluApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Kelime Yolu',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF536DFE),
-        ),
         useMaterial3: true,
+        brightness: Brightness.dark,
+        scaffoldBackgroundColor: const Color(0xFF0B1020),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF8B5CF6),
+          brightness: Brightness.dark,
+          surface: const Color(0xFF151D33),
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFF0B1020),
+          foregroundColor: Color(0xFF0B1020),
+          elevation: 0,
+          centerTitle: true,
+        ),
+        cardTheme: CardThemeData(
+          color: const Color(0xFF151D33),
+          elevation: 8,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(22),
+            side: const BorderSide(color: Color(0xFF293653)),
+          ),
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: const Color(0xFF151D33),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(16),
+            borderSide: const BorderSide(color: Color(0xFF34415F)),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(16),
+            borderSide: const BorderSide(color: Color(0xFF22D3EE), width: 2),
+          ),
+        ),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFF7C3AED),
+            foregroundColor: Colors.white,
+            elevation: 4,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+          ),
+        ),
+        outlinedButtonTheme: OutlinedButtonThemeData(
+          style: OutlinedButton.styleFrom(
+            foregroundColor: const Color(0xFF67E8F9),
+            side: const BorderSide(color: Color(0xFF22D3EE)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+          ),
+        ),
+        progressIndicatorTheme: const ProgressIndicatorThemeData(
+          color: Color(0xFF22D3EE),
+          linearTrackColor: Color(0xFF293653),
+        ),
       ),
       home: const AuthGate(),
     );
@@ -160,7 +216,7 @@ class _AuthScreenState extends State<AuthScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F6FF),
+      backgroundColor: const Color(0xFF0B1020),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -169,17 +225,17 @@ class _AuthScreenState extends State<AuthScreen> {
               constraints: const BoxConstraints(maxWidth: 420),
               child: Card(
                 elevation: 0,
-                color: Colors.white,
+                color: const Color(0xFF151D33),
                 child: Padding(
                   padding: const EdgeInsets.all(24),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.auto_awesome, size: 64, color: Color(0xFF536DFE)),
+                      const Icon(Icons.auto_awesome, size: 64, color: Color(0xFF22D3EE)),
                       const SizedBox(height: 12),
                       const Text(
                         'KELİME YOLU',
-                        style: TextStyle(fontSize: 27, fontWeight: FontWeight.bold, color: Color(0xFF26356D)),
+                        style: TextStyle(fontSize: 27, fontWeight: FontWeight.bold, color: Color(0xFFF4F6FF)),
                       ),
                       const SizedBox(height: 8),
                       Text(
@@ -279,7 +335,7 @@ class AnaSayfa extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F6FF),
+      backgroundColor: const Color(0xFF0B1020),
       body: SafeArea(
         child: Center(
           child: Padding(
@@ -290,7 +346,7 @@ class AnaSayfa extends StatelessWidget {
                 const Icon(
                   Icons.auto_awesome,
                   size: 90,
-                  color: Color(0xFF536DFE),
+                  color: Color(0xFF22D3EE),
                 ),
                 const SizedBox(height: 20),
                 const Text(
@@ -298,7 +354,7 @@ class AnaSayfa extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 34,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF26356D),
+                    color: Color(0xFFF4F6FF),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -317,7 +373,7 @@ class AnaSayfa extends StatelessWidget {
       style: const TextStyle(
         fontSize: 18,
         fontWeight: FontWeight.bold,
-        color: Color(0xFF536DFE),
+        color: Color(0xFF22D3EE),
       ),
     );
   },
@@ -347,7 +403,7 @@ FutureBuilder<String>(
       style: const TextStyle(
         fontSize: 16,
         fontWeight: FontWeight.bold,
-        color: Color(0xFF536DFE),
+        color: Color(0xFF22D3EE),
       ),
     );
   },
@@ -415,7 +471,7 @@ if (!context.mounted) return;
                 const Text(
                   
                   '10 seviye seni bekliyor!',
-                  style: TextStyle(color: Colors.grey),
+                  style: TextStyle(color: const Color(0xFF9AA8C7)),
                 ),
               const SizedBox(height: 12),
 SizedBox(
@@ -689,7 +745,7 @@ Future<void> liderlikTablosunaKaydet() async {
   Widget build(BuildContext context) {
     if (oyunBitti) {
       return Scaffold(
-        backgroundColor: const Color(0xFFF4F6FF),
+        backgroundColor: const Color(0xFF0B1020),
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(25),
@@ -720,7 +776,7 @@ Future<void> liderlikTablosunaKaydet() async {
                   style: const TextStyle(
                     fontSize: 25,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF536DFE),
+                    color: Color(0xFF22D3EE),
                   ),
                 ),
                 const SizedBox(height: 35),
@@ -740,10 +796,10 @@ Future<void> liderlikTablosunaKaydet() async {
     }
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F6FF),
+      backgroundColor: const Color(0xFF0B1020),
       appBar: AppBar(
         title: const Text('Kelime Yolu'),
-        backgroundColor: const Color(0xFFF4F6FF),
+        backgroundColor: const Color(0xFF0B1020),
       ),
       body: SafeArea(
         child: Padding(
@@ -765,7 +821,7 @@ Future<void> liderlikTablosunaKaydet() async {
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 19,
-                      color: Color(0xFF536DFE),
+                      color: Color(0xFF22D3EE),
                     ),
                   ),
                 ],
@@ -794,10 +850,10 @@ Future<void> liderlikTablosunaKaydet() async {
                       height: 58,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: const Color(0xFF151D33),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                          color: const Color(0xFF536DFE),
+                          color: const Color(0xFF22D3EE),
                           width: 2,
                         ),
                       ),
