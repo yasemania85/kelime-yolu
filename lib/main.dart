@@ -578,59 +578,75 @@ class _AnaSayfaState extends State<AnaSayfa> {
   }
 
   Widget _ustProfil() {
-    return Row(
-      children: [
-        Expanded(
-          child: InkWell(
-            onTap: _profilDuzenle,
-            borderRadius: BorderRadius.circular(22),
-            child: Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(colors: [Color(0xFF6420A8), Color(0xFF35106F)]),
-                borderRadius: BorderRadius.circular(22),
-                border: Border.all(color: const Color(0xFF9D42E9)),
-              ),
-              child: Row(
-                children: [
-                  Container(
-                    width: 62,
-                    height: 62,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: const Color(0xFFFFE7A3),
-                      border: Border.all(color: const Color(0xFFFF65E5), width: 3),
-                    ),
-                    child: Center(child: Text(avatar, style: const TextStyle(fontSize: 35))),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final mobil = constraints.maxWidth < 680;
+        final profil = InkWell(
+          onTap: _profilDuzenle,
+          borderRadius: BorderRadius.circular(22),
+          child: Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(colors: [Color(0xFF6420A8), Color(0xFF35106F)]),
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: const Color(0xFF9D42E9)),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 58,
+                  height: 58,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: const Color(0xFFFFE7A3),
+                    border: Border.all(color: const Color(0xFFFF65E5), width: 3),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text('Merhaba,', style: TextStyle(color: Color(0xFFD9BFFF), fontSize: 12)),
-                        Text(oyuncuAdi, maxLines: 1, overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900)),
-                        const SizedBox(height: 4),
-                        const _MiniEtiket(icon: Icons.star_rounded, label: 'Seviye 4'),
-                      ],
-                    ),
+                  child: Center(child: Text(avatar, style: const TextStyle(fontSize: 33))),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text('Merhaba,', style: TextStyle(color: Color(0xFFD9BFFF), fontSize: 12)),
+                      Text(oyuncuAdi, maxLines: 1, overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(color: Colors.white, fontSize: 21, fontWeight: FontWeight.w900)),
+                      const SizedBox(height: 4),
+                      const _MiniEtiket(icon: Icons.star_rounded, label: 'Seviye 4'),
+                    ],
                   ),
-                  const Icon(Icons.edit_rounded, color: Colors.white70),
-                ],
-              ),
+                ),
+                const Icon(Icons.edit_rounded, color: Colors.white70),
+              ],
             ),
           ),
-        ),
-        const SizedBox(width: 10),
-        _ustSayaç(Icons.star_rounded, '$toplamPuan', const Color(0xFFFFD42A)),
-        const SizedBox(width: 8),
-        _ustSayaç(Icons.diamond_rounded, '0', const Color(0xFFFF65DC)),
-        const SizedBox(width: 8),
-        _ustIcon(Icons.notifications_none_rounded, () => _bilgiDialog('Bildirimler', 'Yeni bildirimlerin burada görünecek.')),
-        const SizedBox(width: 8),
-        _ustIcon(Icons.settings_rounded, () => _menuSec(8)),
-      ],
+        );
+        final sayaclar = Row(
+          mainAxisAlignment: mobil ? MainAxisAlignment.end : MainAxisAlignment.start,
+          children: [
+            _ustSayaç(Icons.star_rounded, '$toplamPuan', const Color(0xFFFFD42A)),
+            const SizedBox(width: 8),
+            _ustSayaç(Icons.diamond_rounded, '0', const Color(0xFFFF65DC)),
+            const SizedBox(width: 8),
+            _ustIcon(Icons.notifications_none_rounded, () => _bilgiDialog('Bildirimler', 'Yeni bildirimlerin burada görünecek.')),
+            const SizedBox(width: 8),
+            _ustIcon(Icons.settings_rounded, () => _menuSec(8)),
+          ],
+        );
+        if (mobil) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [profil, const SizedBox(height: 10), sayaclar],
+          );
+        }
+        return Row(
+          children: [
+            Expanded(child: profil),
+            const SizedBox(width: 12),
+            sayaclar,
+          ],
+        );
+      },
     );
   }
 
