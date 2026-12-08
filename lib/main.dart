@@ -329,8 +329,126 @@ const List<String> kelimeler = [
   'OKUL',
 ];
 
-class AnaSayfa extends StatelessWidget {
+class AnaSayfa extends StatefulWidget {
   const AnaSayfa({super.key});
+
+  @override
+  State<AnaSayfa> createState() => _AnaSayfaState();
+}
+
+class _AnaSayfaState extends State<AnaSayfa> {
+  String oyuncuAdi = 'Oyuncu';
+  String avatar = '🦊';
+
+  final List<String> avatarlar = ['🦊', '🐼', '🐯', '🦁', '🐸', '🐵', '🐻', '🐨'];
+
+  @override
+  void initState() {
+    super.initState();
+    _profilYukle();
+  }
+
+  Future<void> _profilYukle() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() {
+      oyuncuAdi = prefs.getString('oyuncuAdi') ?? 'Oyuncu';
+      avatar = prefs.getString('oyuncuAvatar') ?? '🦊';
+    });
+  }
+
+  Future<void> _profilDuzenle() async {
+    final controller = TextEditingController(text: oyuncuAdi == 'Oyuncu' ? '' : oyuncuAdi);
+    String secilenAvatar = avatar;
+
+    final sonuc = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: const Text('Oyuncu profilin'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CircleAvatar(
+                radius: 38,
+                backgroundColor: const Color(0xFFEDE2FF),
+                child: Text(secilenAvatar, style: const TextStyle(fontSize: 42)),
+              ),
+              const SizedBox(height: 16),
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: Text('Avatarını seç', style: TextStyle(fontWeight: FontWeight.bold)),
+              ),
+              const SizedBox(height: 10),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 10,
+                runSpacing: 10,
+                children: avatarlar.map((item) => InkWell(
+                  onTap: () => setDialogState(() => secilenAvatar = item),
+                  borderRadius: BorderRadius.circular(30),
+                  child: Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: secilenAvatar == item ? const Color(0xFFE5D5FF) : const Color(0xFFF3F0F8),
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: secilenAvatar == item ? const Color(0xFF8B45F5) : Colors.transparent,
+                        width: 2,
+                      ),
+                    ),
+                    child: Center(child: Text(item, style: const TextStyle(fontSize: 27))),
+                  ),
+                )).toList(),
+              ),
+              const SizedBox(height: 18),
+              TextField(
+                controller: controller,
+                maxLength: 18,
+                decoration: const InputDecoration(
+                  labelText: 'Oyuncu adın',
+                  hintText: 'Bir takma ad yaz',
+                  counterText: '',
+                ),
+              ),
+              const SizedBox(height: 6),
+              const Text(
+                'Gerçek adını kullanmak zorunda değilsin.',
+                style: TextStyle(fontSize: 11, color: Colors.grey),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: const Text('Vazgeç'),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                if (controller.text.trim().isEmpty) return;
+                Navigator.pop(dialogContext, true);
+              },
+              child: const Text('Profili kaydet'),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    if (sonuc == true && controller.text.trim().isNotEmpty) {
+      final yeniAd = controller.text.trim();
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('oyuncuAdi', yeniAd);
+      await prefs.setString('oyuncuAvatar', secilenAvatar);
+      if (!mounted) return;
+      setState(() {
+        oyuncuAdi = yeniAd;
+        avatar = secilenAvatar;
+      });
+    }
+    controller.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -385,17 +503,54 @@ class AnaSayfa extends StatelessWidget {
                                 );
                               },
                             ),
-                            const SizedBox(width: 4),
-                            IconButton(
-                              tooltip: 'Çıkış yap',
-                              onPressed: () async {
-                                await Supabase.instance.client.auth.signOut();
-                              },
-                              icon: const Icon(Icons.logout_rounded, color: Colors.white70),
-                            ),
                           ],
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 10),
+                        InkWell(
+                          onTap: _profilDuzenle,
+                          borderRadius: BorderRadius.circular(22),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withOpacity(0.13),
+                              borderRadius: BorderRadius.circular(22),
+                              border: Border.all(color: Colors.white.withOpacity(0.20)),
+                            ),
+                            child: Row(
+                              children: [
+                                Container(
+                                  width: 54,
+                                  height: 54,
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFFFFE7A3),
+                                    shape: BoxShape.circle,
+                                    border: Border.all(color: Colors.white, width: 2),
+                                  ),
+                                  child: Center(child: Text(avatar, style: const TextStyle(fontSize: 31))),
+                                ),
+                                const SizedBox(width: 13),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      const Text('MERHABA,', style: TextStyle(color: Color(0xFFE2D3FF), fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.1)),
+                                      const SizedBox(height: 3),
+                                      Text(
+                                        oyuncuAdi,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w900),
+                                      ),
+                                      const Text('Profilini düzenlemek için dokun', style: TextStyle(color: Color(0xFFD7C7FF), fontSize: 10)),
+                                    ],
+                                  ),
+                                ),
+                                const Icon(Icons.edit_rounded, color: Colors.white70, size: 20),
+                              ],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
                         Container(
                           padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
                           decoration: BoxDecoration(
@@ -426,40 +581,10 @@ class AnaSayfa extends StatelessWidget {
                                 ],
                               ),
                               const SizedBox(height: 12),
-                              const Text(
-                                'KELİME',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 43,
-                                  height: 0.98,
-                                  fontWeight: FontWeight.w900,
-                                  letterSpacing: 1.2,
-                                  shadows: [
-                                    Shadow(color: Color(0xFF160044), blurRadius: 8, offset: Offset(0, 4)),
-                                  ],
-                                ),
-                              ),
-                              const Text(
-                                'YOLU',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  color: Color(0xFFFFD43B),
-                                  fontSize: 43,
-                                  height: 1.0,
-                                  fontWeight: FontWeight.w900,
-                                  letterSpacing: 2,
-                                  shadows: [
-                                    Shadow(color: Color(0xFF160044), blurRadius: 8, offset: Offset(0, 4)),
-                                  ],
-                                ),
-                              ),
+                              const Text('KELİME', textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontSize: 43, height: 0.98, fontWeight: FontWeight.w900, letterSpacing: 1.2, shadows: [Shadow(color: Color(0xFF160044), blurRadius: 8, offset: Offset(0, 4))])),
+                              const Text('YOLU', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFFFFD43B), fontSize: 43, height: 1.0, fontWeight: FontWeight.w900, letterSpacing: 2, shadows: [Shadow(color: Color(0xFF160044), blurRadius: 8, offset: Offset(0, 4))])),
                               const SizedBox(height: 10),
-                              const Text(
-                                'Harfleri keşfet, kelimelerin gücünü göster!',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(color: Color(0xFFE9DDFF), fontSize: 14),
-                              ),
+                              const Text('Harfleri keşfet, kelimelerin gücünü göster!', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFFE9DDFF), fontSize: 14)),
                             ],
                           ),
                         ),
@@ -475,32 +600,14 @@ class AnaSayfa extends StatelessWidget {
                               shape: const StadiumBorder(),
                             ),
                             onPressed: () async {
-                              final adController = TextEditingController();
                               final prefs = await SharedPreferences.getInstance();
-                              adController.text = prefs.getString('oyuncuAdi') ?? '';
-                              final ad = await showDialog<String>(
-                                context: context,
-                                builder: (dialogContext) => AlertDialog(
-                                  title: const Text('Oyuncu adını gir'),
-                                  content: TextField(
-                                    controller: adController,
-                                    decoration: const InputDecoration(hintText: 'Oyuncu adın'),
-                                  ),
-                                  actions: [
-                                    TextButton(
-                                      onPressed: () => Navigator.pop(dialogContext),
-                                      child: const Text('İptal'),
-                                    ),
-                                    ElevatedButton(
-                                      onPressed: () => Navigator.pop(dialogContext, adController.text.trim()),
-                                      child: const Text('Oyuna Başla'),
-                                    ),
-                                  ],
-                                ),
-                              );
-                              if (ad == null || ad.isEmpty) return;
-                              await prefs.setString('oyuncuAdi', ad);
-                              if (!context.mounted) return;
+                              final kayitliAd = prefs.getString('oyuncuAdi') ?? '';
+                              if (kayitliAd.isEmpty) {
+                                await _profilDuzenle();
+                              }
+                              final guncelPrefs = await SharedPreferences.getInstance();
+                              final ad = guncelPrefs.getString('oyuncuAdi') ?? '';
+                              if (ad.isEmpty || !context.mounted) return;
                               Navigator.push(context, MaterialPageRoute(builder: (_) => const OyunSayfasi()));
                             },
                             child: const Row(
@@ -519,10 +626,7 @@ class AnaSayfa extends StatelessWidget {
                           label: 'SKOR TABLOSU',
                           icon: Icons.bar_chart_rounded,
                           colors: const [Color(0xFF18B7FF), Color(0xFF0878E8)],
-                          onTap: () => Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (_) => const LiderlikTablosuSayfasi()),
-                          ),
+                          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LiderlikTablosuSayfasi())),
                         ),
                         const SizedBox(height: 13),
                         _homeActionButton(
@@ -530,10 +634,7 @@ class AnaSayfa extends StatelessWidget {
                           label: 'LİDERLER',
                           icon: Icons.emoji_events_rounded,
                           colors: const [Color(0xFFFF4BB8), Color(0xFFB832E8)],
-                          onTap: () => Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (_) => const LiderlikTablosuSayfasi()),
-                          ),
+                          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LiderlikTablosuSayfasi())),
                         ),
                         const SizedBox(height: 13),
                         Row(
@@ -549,12 +650,7 @@ class AnaSayfa extends StatelessWidget {
                                   builder: (dialogContext) => AlertDialog(
                                     title: const Text('Nasıl oynanır?'),
                                     content: const Text('Harfleri seçerek gizli kelimeyi bul. Doğru cevaplarla puan kazan ve seviyeleri tamamla.'),
-                                    actions: [
-                                      TextButton(
-                                        onPressed: () => Navigator.pop(dialogContext),
-                                        child: const Text('Anladım'),
-                                      ),
-                                    ],
+                                    actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Anladım'))],
                                   ),
                                 ),
                               ),
@@ -580,19 +676,14 @@ class AnaSayfa extends StatelessWidget {
                               decoration: BoxDecoration(
                                 color: const Color(0xFFF8F5FF),
                                 borderRadius: BorderRadius.circular(24),
-                                boxShadow: [
-                                  BoxShadow(color: Colors.black.withOpacity(0.18), blurRadius: 18, offset: const Offset(0, 7)),
-                                ],
+                                boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.18), blurRadius: 18, offset: const Offset(0, 7))],
                               ),
                               child: Row(
                                 children: [
                                   Container(
                                     width: 52,
                                     height: 52,
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      border: Border.all(color: const Color(0xFFE23C83), width: 3),
-                                    ),
+                                    decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: const Color(0xFFE23C83), width: 3)),
                                     child: const Center(
                                       child: Column(
                                         mainAxisAlignment: MainAxisAlignment.center,
@@ -608,28 +699,15 @@ class AnaSayfa extends StatelessWidget {
                                   const SizedBox(width: 14),
                                   const Icon(Icons.emoji_events_rounded, color: Color(0xFFFFB800), size: 30),
                                   const SizedBox(width: 9),
-                                  const Expanded(
-                                    child: Text(
-                                      'EN YÜKSEK PUAN',
-                                      style: TextStyle(color: Color(0xFF665A7A), fontSize: 10, fontWeight: FontWeight.bold),
-                                    ),
-                                  ),
-                                  Text(
-                                    '${snapshot.data ?? 0}',
-                                    style: const TextStyle(color: Color(0xFF28134F), fontSize: 23, fontWeight: FontWeight.w900),
-                                  ),
+                                  const Expanded(child: Text('EN YÜKSEK PUAN', style: TextStyle(color: Color(0xFF665A7A), fontSize: 10, fontWeight: FontWeight.bold))),
+                                  Text('${snapshot.data ?? 0}', style: const TextStyle(color: Color(0xFF28134F), fontSize: 23, fontWeight: FontWeight.w900)),
                                 ],
                               ),
                             );
                           },
                         ),
                         const SizedBox(height: 13),
-                        const Center(
-                          child: Text(
-                            'Kelime maceran seni bekliyor!',
-                            style: TextStyle(color: Color(0xFFD7C7FF), fontSize: 12, fontWeight: FontWeight.w600),
-                          ),
-                        ),
+                        const Center(child: Text('Kelime maceran seni bekliyor!', style: TextStyle(color: Color(0xFFD7C7FF), fontSize: 12, fontWeight: FontWeight.w600))),
                       ],
                     ),
                   ),
