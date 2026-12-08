@@ -1669,7 +1669,7 @@ void kontrolEt() {
       } else if (bonusGecerli) {
         mesaj = 'Bu ek kelime için yıldızını zaten kazandın.';
       } else {
-        mesaj = 'Bu kelime doğru değil. Harflerin temizlendi, tekrar dene!';
+        mesaj = '';
       }
       secilenler.clear();
     });
@@ -1946,6 +1946,21 @@ const SizedBox(height: 12),
                   ),
                 ),
                 const SizedBox(height: 8),
+                if (secilenler.isNotEmpty &&
+                    secilenler.map((index) => harfler[index]).join() != cevap &&
+                    cevap.startsWith(
+                      secilenler.map((index) => harfler[index]).join(),
+                    ))
+                  const Padding(
+                    padding: EdgeInsets.only(bottom: 8),
+                    child: Text(
+                      'Kısmen doğru',
+                      style: TextStyle(
+                        color: Color(0xFF22D3EE),
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
                 SizedBox(
                   width: double.infinity,
                   height: 55,
