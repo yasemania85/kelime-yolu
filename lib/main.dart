@@ -95,16 +95,9 @@ class AuthGate extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final client = Supabase.instance.client;
-    return StreamBuilder<AuthState>(
-      stream: client.auth.onAuthStateChange,
-      builder: (context, snapshot) {
-        if (client.auth.currentSession != null) {
-          return const AnaSayfa();
-        }
-        return const AuthScreen();
-      },
-    );
+    // Oyuncular oyuna hesap girişi yapmadan başlayabilir.
+    // Hesap ve çevrimiçi özellikler daha sonra profil alanından açılacaktır.
+    return const AnaSayfa();
   }
 }
 
