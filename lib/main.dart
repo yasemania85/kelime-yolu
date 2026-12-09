@@ -189,12 +189,30 @@ class _AuthScreenState extends State<AuthScreen> {
           setState(() => _hata = 'Nick name veya şifre hatalı.');
           return;
         }
+
+        // Earlier failed sign-ups may have created the Auth account but
+        // failed before the nickname row was inserted. Complete that link
+        // after the player proves ownership by signing in with the password.
         final profile = await client.from('player_nicknames')
-            .select('nickname').eq('player_id', user.id).maybeSingle();
+            .select('nickname')
+            .eq('player_id', user.id)
+            .maybeSingle();
         if (profile == null) {
-          await client.auth.signOut();
-          setState(() => _hata = 'Oyuncu profili bulunamadı. Kayıt olmayı deneyin.');
-          return;
+          final nicknameOwner = await client.from('player_nicknames')
+              .select('player_id')
+              .eq('nickname_normalized', normalized)
+              .maybeSingle();
+          if (nicknameOwner != null &&
+              nicknameOwner['player_id'].toString() != user.id) {
+            await client.auth.signOut();
+            setState(() => _hata = 'Bu nick name başka bir hesaba bağlı.');
+            return;
+          }
+          await client.from('player_nicknames').insert({
+            'nickname': nick,
+            'nickname_normalized': normalized,
+            'player_id': user.id,
+          });
         }
       }
       final prefs = await SharedPreferences.getInstance();
