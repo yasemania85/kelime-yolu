@@ -220,55 +220,10 @@ class _AnaSayfaState extends State<AnaSayfa> {
     }
   }
 
-  String _yeniPlayerId() {
-    final random = Random.secure();
-    final bytes = List<int>.generate(16, (_) => random.nextInt(256));
-    bytes[6] = (bytes[6] & 0x0f) | 0x40;
-    bytes[8] = (bytes[8] & 0x3f) | 0x80;
-    final h = bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
-    return '\${h.substring(0,8)}-\${h.substring(8,12)}-\${h.substring(12,16)}-\${h.substring(16,20)}-\${h.substring(20)}';
-  }
-
-  Future<bool> _nickKaydet(String girilenNick) async {
-    final prefs = await SharedPreferences.getInstance();
-    if (playerId.isEmpty) playerId = _yeniPlayerId();
-    final nick = girilenNick.trim();
-    final key = nick.toLowerCase();
-    try {
-      final mevcut = await Supabase.instance.client
-          .from('player_nicknames')
-          .select('player_id')
-          .eq('nickname_normalized', key)
-          .maybeSingle();
-      if (mevcut != null && mevcut['player_id'] != playerId) return false;
-      if (mevcut == null) {
-        await Supabase.instance.client.from('player_nicknames').insert({
-          'nickname': nick,
-          'nickname_normalized': key,
-          'player_id': playerId,
-        });
-      } else {
-        await Supabase.instance.client
-            .from('player_nicknames')
-            .update({'nickname': nick})
-            .eq('nickname_normalized', key)
-            .eq('player_id', playerId);
-      }
-      await prefs.setString('playerId', playerId);
-      await prefs.setString('oyuncuAdi', nick);
-      return true;
-    } on PostgrestException catch (e) {
-      if (e.code == '23505') return false;
-      rethrow;
-    }
-  }
-
-  Future<void> _profilDuzenle({bool ilkKayit = false}) async {
-    final controller = TextEditingController(text: oyuncuAdi == 'Oyuncu' ? '' : oyuncuAdi);
+  Future<void> _profilDuzenle() async {
     String secilenAvatar = avatar;
     final sonuc = await showDialog<bool>(
       context: context,
-      barrierDismissible: !ilkKayit,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
           title: const Text('Oyuncu profilin'),
@@ -304,36 +259,22 @@ class _AnaSayfaState extends State<AnaSayfa> {
                         width: 2,
                       ),
                     ),
-                    child: Center(child: Text(item, style: const TextStyle(fontSize: 27))),
+                    child: Center(child: Text(item, style: const TextStyle(fontSize: 27)),
                   ),
                 )).toList(),
               ),
-              const SizedBox(height: 18),
-              TextField(
-                controller: controller,
-                maxLength: 18,
-                decoration: const InputDecoration(
-                  labelText: 'Kullanıcı nick name’in',
-                  hintText: 'Benzersiz bir takma ad yaz',
-                  counterText: '',
-                ),
-              ),
-              const SizedBox(height: 6),
-              const Text('Gerçek adını kullanmak zorunda değilsin.',
-                  style: TextStyle(fontSize: 11, color: Colors.grey)),
+              const SizedBox(height: 12),
+              Text('Nickname: $oyuncuAdi',
+                  style: const TextStyle(color: Colors.white70)),
             ],
           ),
           actions: [
-            if (!ilkKayit) TextButton(
+            TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),
               child: const Text('Vazgeç'),
             ),
             ElevatedButton(
-              onPressed: () {
-                if (controller.text.trim().length >= 3) {
-                  Navigator.pop(dialogContext, true);
-                }
-              },
+              onPressed: () => Navigator.pop(dialogContext, true),
               child: const Text('Profili kaydet'),
             ),
           ],
@@ -341,34 +282,26 @@ class _AnaSayfaState extends State<AnaSayfa> {
       ),
     );
 
-    if (sonuc == true && controller.text.trim().isNotEmpty) {
+    if (sonuc == true) {
       try {
-        final kaydedildi = await _nickKaydet(controller.text);
-        if (!mounted) return;
-        if (!kaydedildi) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Bu nick name zaten alınmış. Başka bir isim dene.')),
-          );
-          controller.dispose();
-          await _profilDuzenle(ilkKayit: ilkKayit);
-          return;
-        }
+        final user = Supabase.instance.client.auth.currentUser;
+        if (user == null) return;
+        await Supabase.instance.client
+            .from('player_profiles')
+            .update({'avatar': secilenAvatar})
+            .eq('user_id', user.id);
         final prefs = await SharedPreferences.getInstance();
         await prefs.setString('oyuncuAvatar', secilenAvatar);
         if (!mounted) return;
-        setState(() {
-          oyuncuAdi = controller.text.trim();
-          avatar = secilenAvatar;
-        });
+        setState(() => avatar = secilenAvatar);
       } catch (e) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Nick name kaydedilemedi. İnternet bağlantını kontrol et.')),
+            const SnackBar(content: Text('Profil güncellenemedi. Tekrar dene.')),
           );
         }
       }
     }
-    controller.dispose();
   }
 
   void _oyunaBasla() {
@@ -1920,8 +1853,8 @@ const SizedBox(height: 12),
     try {
       if (_kayitModu) {
         final normalized = nick.toLowerCase();
-        final existing = await client.from('player_profiles')
-            .select('user_id')
+        final existing = await client.from('player_nicknames')
+            .select('player_id')
             .eq('nickname_normalized', normalized)
             .maybeSingle();
         if (existing != null) {
@@ -1935,6 +1868,11 @@ const SizedBox(height: 12),
         );
         final user = response.user;
         if (user == null) throw Exception('Hesap oluşturulamadı.');
+        await client.from('player_nicknames').insert({
+          'nickname': nick,
+          'nickname_normalized': nick.toLowerCase(),
+          'player_id': user.id,
+        });
         await client.from('player_profiles').insert({
           'user_id': user.id,
           'nickname': nick,
