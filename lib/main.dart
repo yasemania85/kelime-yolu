@@ -1698,6 +1698,7 @@ List<String> harfler = [];
   List<int> secilenler = [];
   bool dogruCevap = false;
   bool oyunBitti = false;
+  bool _ilerlemeYukleniyor = true;
   String mesaj = '';
   int yildizlar = 0;
   final Set<String> kazanilanBonusKelimeler = {};
@@ -1753,6 +1754,7 @@ List<String> harfler = [];
     setState(() {
       seviye = tamamlanan >= kelimeler.length ? kelimeler.length - 1 : tamamlanan;
       yeniSeviye();
+      _ilerlemeYukleniyor = false;
     });
     widget.onProgressChanged?.call(tamamlanan);
   }
@@ -1993,6 +1995,22 @@ Future<void> liderlikTablosunaKaydet() async {
 
   @override
   Widget build(BuildContext context) {
+    if (_ilerlemeYukleniyor) {
+      return const Scaffold(
+        backgroundColor: Color(0xFF0B1020),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CircularProgressIndicator(),
+              SizedBox(height: 14),
+              Text('Adana bölümündeki ilerlemen yükleniyor...'),
+            ],
+          ),
+        ),
+      );
+    }
+
     if (oyunBitti) {
       return Scaffold(
         backgroundColor: const Color(0xFF0B1020),
