@@ -439,18 +439,35 @@ class _AnaSayfaState extends State<AnaSayfa> {
       await Supabase.instance.client.auth.signOut();
       return;
     }
+
+    final progressKey = 'adanaTamamlanan_${user.id}';
+    final localProgress = prefs.getInt(progressKey) ?? 0;
+    var cloudProgress = 0;
+    try {
+      final progress = await Supabase.instance.client
+          .from('adana_progress')
+          .select('completed_level')
+          .eq('user_id', user.id)
+          .maybeSingle();
+      cloudProgress = (progress?['completed_level'] as num?)?.toInt() ?? 0;
+    } catch (e) {
+      debugPrint('Adana bulut ilerlemesi okunamadı: $e');
+    }
+    final mergedProgress = localProgress > cloudProgress
+        ? localProgress
+        : cloudProgress;
+
     setState(() {
       oyuncuAdi = profile['nickname'].toString();
       playerId = user.id;
       avatar = user.userMetadata?['avatar']?.toString() ?? prefs.getString('oyuncuAvatar') ?? '🦊';
       enYuksekPuan = prefs.getInt('enYuksekPuan') ?? 0;
       toplamPuan = prefs.getInt('toplamPuan') ?? enYuksekPuan;
-      adanaTamamlananSeviye = prefs.getInt(
-        'adanaTamamlanan_${user.id}',
-      ) ?? 0;
+      adanaTamamlananSeviye = mergedProgress;
     });
     await prefs.setString('oyuncuAdi', oyuncuAdi);
     await prefs.setString('playerId', user.id);
+    await prefs.setInt(progressKey, mergedProgress);
   }
 
   String _yeniPlayerId() {
@@ -1711,20 +1728,62 @@ List<String> harfler = [];
 
   Future<void> _adanaIlerlemesiniYukle() async {
     final prefs = await SharedPreferences.getInstance();
-    final tamamlanan = prefs.getInt(_adanaIlerlemeAnahtari) ?? 0;
+    final user = Supabase.instance.client.auth.currentUser;
+    final localProgress = prefs.getInt(_adanaIlerlemeAnahtari) ?? 0;
+    var cloudProgress = 0;
+
+    if (user != null) {
+      try {
+        final progress = await Supabase.instance.client
+            .from('adana_progress')
+            .select('completed_level')
+            .eq('user_id', user.id)
+            .maybeSingle();
+        cloudProgress = (progress?['completed_level'] as num?)?.toInt() ?? 0;
+      } catch (e) {
+        debugPrint('Adana bulut ilerlemesi yüklenemedi: $e');
+      }
+    }
+
+    final tamamlanan = localProgress > cloudProgress
+        ? localProgress
+        : cloudProgress;
+    await prefs.setInt(_adanaIlerlemeAnahtari, tamamlanan);
     if (!mounted) return;
     setState(() {
-      seviye = tamamlanan >= kelimeler.length ? 0 : tamamlanan;
+      seviye = tamamlanan >= kelimeler.length ? kelimeler.length - 1 : tamamlanan;
       yeniSeviye();
     });
+    widget.onProgressChanged?.call(tamamlanan);
   }
 
   Future<void> _adanaIlerlemesiniKaydet(int tamamlanan) async {
     final prefs = await SharedPreferences.getInstance();
+    final user = Supabase.instance.client.auth.currentUser;
     final onceki = prefs.getInt(_adanaIlerlemeAnahtari) ?? 0;
     final kaydedilen = onceki > tamamlanan ? onceki : tamamlanan;
+
+    // Local copy remains available offline; cloud copy synchronizes devices.
     await prefs.setInt(_adanaIlerlemeAnahtari, kaydedilen);
     widget.onProgressChanged?.call(kaydedilen);
+
+    if (user == null) return;
+    try {
+      await Supabase.instance.client.from('adana_progress').upsert({
+        'user_id': user.id,
+        'completed_level': kaydedilen,
+        'updated_at': DateTime.now().toUtc().toIso8601String(),
+      }, onConflict: 'user_id');
+    } catch (e) {
+      debugPrint('Adana bulut ilerlemesi kaydedilemedi: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('İlerlemen bu cihaza kaydedildi; hesaba eşitlenemedi. İnternet ve veritabanı ayarlarını kontrol et.'),
+          ),
+        );
+      }
+    }
   }
 
   Future<void> enYuksekPuaniYukle() async {
