@@ -199,6 +199,8 @@ class _AuthScreenState extends State<AuthScreen> {
       }
       final prefs = await SharedPreferences.getInstance();
       final user = client.auth.currentUser!;
+      final savedAvatar = user.userMetadata?['avatar']?.toString();
+      if (savedAvatar != null && savedAvatar.isNotEmpty) _avatar = savedAvatar;
       final profile = await client.from('player_nicknames')
           .select('nickname').eq('player_id', user.id).maybeSingle();
       await prefs.setString('oyuncuAdi', (profile?['nickname'] ?? nick).toString());
