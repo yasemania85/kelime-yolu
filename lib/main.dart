@@ -93,18 +93,232 @@ class KelimeYoluApp extends StatelessWidget {
 }
 
 
-class AuthGate extends StatelessWidget {
+class AuthGate extends StatefulWidget {
   const AuthGate({super.key});
 
   @override
+  State<AuthGate> createState() => _AuthGateState();
+}
+
+class _AuthGateState extends State<AuthGate> {
+  @override
   Widget build(BuildContext context) {
-    // Oyuncular oyuna hesap girişi yapmadan başlayabilir.
-    // Hesap ve çevrimiçi özellikler daha sonra profil alanından açılacaktır.
-    return const AnaSayfa();
+    final session = Supabase.instance.client.auth.currentSession;
+    if (session != null) return const AnaSayfa();
+    return AuthScreen(onAuthenticated: () {
+      if (mounted) setState(() {});
+    });
   }
 }
 
-// E-posta ve Google kayıt/giriş ekranı kaldırıldı.
+String _nicknameAuthEmail(String nickname) {
+  final encoded = nickname.trim().toLowerCase().runes
+      .map((r) => r.toRadixString(16)).join('-');
+  return 'u$encoded@kelimeyolu.app';
+}
+
+class AuthScreen extends StatefulWidget {
+  final VoidCallback onAuthenticated;
+  const AuthScreen({super.key, required this.onAuthenticated});
+
+  @override
+  State<AuthScreen> createState() => _AuthScreenState();
+}
+
+class _AuthScreenState extends State<AuthScreen> {
+  final _nickname = TextEditingController();
+  final _password = TextEditingController();
+  bool _kayitModu = false;
+  bool _yukleniyor = false;
+  bool _sifreGizli = true;
+  String _avatar = '🦊';
+  String? _hata;
+  final List<String> _avatarlar = ['🦊', '🐼', '🐯', '🦁', '🐸', '🐵', '🐻', '🐨'];
+
+  @override
+  void dispose() {
+    _nickname.dispose();
+    _password.dispose();
+    super.dispose();
+  }
+
+  Future<void> _gonder() async {
+    final nick = _nickname.text.trim();
+    final password = _password.text;
+    if (nick.length < 3 || nick.length > 18) {
+      setState(() => _hata = 'Nick name 3-18 karakter arasında olmalı.');
+      return;
+    }
+    if (password.length < 6) {
+      setState(() => _hata = 'Şifre en az 6 karakter olmalı.');
+      return;
+    }
+    setState(() { _yukleniyor = true; _hata = null; });
+    final client = Supabase.instance.client;
+    final normalized = nick.toLowerCase();
+    try {
+      if (_kayitModu) {
+        final existing = await client.from('player_nicknames')
+            .select('player_id').eq('nickname_normalized', normalized).maybeSingle();
+        if (existing != null) {
+          setState(() => _hata = 'Bu nick name kullanılıyor. Başka bir isim seç.');
+          return;
+        }
+        final response = await client.auth.signUp(
+          email: _nicknameAuthEmail(nick),
+          password: password,
+          data: {'display_name': nick, 'avatar': _avatar},
+        );
+        final user = response.user;
+        if (user == null || response.session == null) {
+          setState(() => _hata = 'Kayıt tamamlanamadı. Supabase e-posta doğrulaması kapalı olmalı.');
+          return;
+        }
+        await client.from('player_nicknames').insert({
+          'nickname': nick,
+          'nickname_normalized': normalized,
+          'player_id': user.id,
+        });
+      } else {
+        final response = await client.auth.signInWithPassword(
+          email: _nicknameAuthEmail(nick),
+          password: password,
+        );
+        final user = response.user;
+        if (user == null) {
+          setState(() => _hata = 'Nick name veya şifre hatalı.');
+          return;
+        }
+        final profile = await client.from('player_nicknames')
+            .select('nickname').eq('player_id', user.id).maybeSingle();
+        if (profile == null) {
+          await client.auth.signOut();
+          setState(() => _hata = 'Oyuncu profili bulunamadı. Kayıt olmayı deneyin.');
+          return;
+        }
+      }
+      final prefs = await SharedPreferences.getInstance();
+      final user = client.auth.currentUser!;
+      final profile = await client.from('player_nicknames')
+          .select('nickname').eq('player_id', user.id).maybeSingle();
+      await prefs.setString('oyuncuAdi', (profile?['nickname'] ?? nick).toString());
+      await prefs.setString('playerId', user.id);
+      await prefs.setString('oyuncuAvatar', _avatar);
+      widget.onAuthenticated();
+    } on AuthException catch (e) {
+      setState(() => _hata = e.message.contains('already registered')
+          ? 'Bu nick name zaten kayıtlı. Giriş yapmayı deneyin.'
+          : 'Giriş/kayıt başarısız: ${e.message}');
+    } on PostgrestException catch (e) {
+      setState(() => _hata = e.code == '23505'
+          ? 'Bu nick name kullanılıyor. Başka bir isim seç.'
+          : 'Profil kaydedilemedi: ${e.message}');
+    } catch (e) {
+      setState(() => _hata = 'İşlem başarısız oldu. İnternet bağlantını kontrol et.');
+    } finally {
+      if (mounted) setState(() => _yukleniyor = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF17063D),
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(22),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 430),
+            child: Container(
+              padding: const EdgeInsets.all(22),
+              decoration: BoxDecoration(
+                color: const Color(0xFF29272F),
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(color: const Color(0xFF7130B9)),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(_kayitModu ? 'Oyuncu kaydı oluştur' : 'Oyuncu girişin',
+                      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 20),
+                  CircleAvatar(
+                    radius: 38, backgroundColor: const Color(0xFFEDE2FF),
+                    child: Text(_avatar, style: const TextStyle(fontSize: 42)),
+                  ),
+                  const SizedBox(height: 14),
+                  const Align(alignment: Alignment.centerLeft,
+                      child: Text('Avatarını seç', style: TextStyle(fontWeight: FontWeight.bold))),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    alignment: WrapAlignment.center, spacing: 10, runSpacing: 10,
+                    children: _avatarlar.map((item) => InkWell(
+                      onTap: () => setState(() => _avatar = item),
+                      child: Container(
+                        width: 46, height: 46,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF3F0F8), shape: BoxShape.circle,
+                          border: Border.all(color: _avatar == item ? const Color(0xFF8B35FF) : Colors.transparent, width: 2),
+                        ),
+                        child: Center(child: Text(item, style: const TextStyle(fontSize: 26))),
+                      ),
+                    )).toList(),
+                  ),
+                  const SizedBox(height: 18),
+                  TextField(
+                    controller: _nickname, maxLength: 18,
+                    decoration: const InputDecoration(labelText: 'Kullanıcı nick name’in', counterText: ''),
+                    textInputAction: TextInputAction.next,
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: _password, obscureText: _sifreGizli,
+                    decoration: InputDecoration(
+                      labelText: 'Şifre',
+                      suffixIcon: IconButton(
+                        icon: Icon(_sifreGizli ? Icons.visibility : Icons.visibility_off),
+                        onPressed: () => setState(() => _sifreGizli = !_sifreGizli),
+                      ),
+                    ),
+                    onSubmitted: (_) => _gonder(),
+                  ),
+                  if (_hata != null) ...[
+                    const SizedBox(height: 10),
+                    Text(_hata!, style: const TextStyle(color: Colors.redAccent), textAlign: TextAlign.center),
+                  ],
+                  const SizedBox(height: 18),
+                  SizedBox(
+                    width: double.infinity, height: 50,
+                    child: ElevatedButton(
+                      onPressed: _yukleniyor ? null : _gonder,
+                      child: _yukleniyor
+                          ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2))
+                          : Text(_kayitModu ? 'KAYIT OL' : 'GİRİŞ YAP'),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: _yukleniyor ? null : () => setState(() {
+                        _kayitModu = !_kayitModu;
+                        _hata = null;
+                      }),
+                      child: Text(_kayitModu ? 'Zaten hesabın var mı? Giriş yap' : 'Hesabın yok mu? Kayıt ol',
+                          style: const TextStyle(fontSize: 12)),
+                    ),
+                  ),
+                  const Text('E-posta veya doğrulama kodu gerekmez.',
+                      style: TextStyle(fontSize: 11, color: Colors.white60)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 const List<String> kelimeler = [
   'ELMA',
@@ -162,19 +376,23 @@ class _AnaSayfaState extends State<AnaSayfa> {
   Future<void> _profilYukle() async {
     final prefs = await SharedPreferences.getInstance();
     if (!mounted) return;
+    final user = Supabase.instance.client.auth.currentUser;
+    if (user == null) return;
+    final profile = await Supabase.instance.client.from('player_nicknames')
+        .select('nickname').eq('player_id', user.id).maybeSingle();
+    if (profile == null) {
+      await Supabase.instance.client.auth.signOut();
+      return;
+    }
     setState(() {
-      oyuncuAdi = prefs.getString('oyuncuAdi') ?? 'Oyuncu';
-      playerId = prefs.getString('playerId') ?? '';
-      avatar = prefs.getString('oyuncuAvatar') ?? '🦊';
+      oyuncuAdi = profile['nickname'].toString();
+      playerId = user.id;
+      avatar = user.userMetadata?['avatar']?.toString() ?? prefs.getString('oyuncuAvatar') ?? '🦊';
       enYuksekPuan = prefs.getInt('enYuksekPuan') ?? 0;
       toplamPuan = prefs.getInt('toplamPuan') ?? enYuksekPuan;
     });
-    if ((oyuncuAdi == 'Oyuncu' || playerId.isEmpty) && mounted && !_ilkNickIsteniyor) {
-      _ilkNickIsteniyor = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _profilDuzenle(ilkKayit: true);
-      });
-    }
+    await prefs.setString('oyuncuAdi', oyuncuAdi);
+    await prefs.setString('playerId', user.id);
   }
 
   String _yeniPlayerId() {
@@ -188,7 +406,9 @@ class _AnaSayfaState extends State<AnaSayfa> {
 
   Future<bool> _nickKaydet(String girilenNick) async {
     final prefs = await SharedPreferences.getInstance();
-    if (playerId.isEmpty) playerId = _yeniPlayerId();
+    final user = Supabase.instance.client.auth.currentUser;
+    if (user == null) return false;
+    playerId = user.id;
     final nick = girilenNick.trim();
     final key = nick.toLowerCase();
     try {
@@ -329,10 +549,13 @@ class _AnaSayfaState extends State<AnaSayfa> {
   }
 
   void _oyunaBasla() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => const OyunSayfasi()),
-    );
+    if (Supabase.instance.client.auth.currentUser == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Oyuna başlamak için önce giriş yapmalısın.')),
+      );
+      return;
+    }
+    Navigator.push(context, MaterialPageRoute(builder: (_) => const OyunSayfasi()));
   }
 
   void _menuSec(int index) {
