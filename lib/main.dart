@@ -340,17 +340,37 @@ class _AuthScreenState extends State<AuthScreen> {
   }
 }
 
-const List<String> kelimeler = [
-  'ELMA',
-  'KALEM',
-  'KİTAP',
-  'MASA',
-  'ARABA',
-  'DENİZ',
-  'BULUT',
-  'ÇİÇEK',
-  'KEDİ',
-  'OKUL',
+class AdanaKelimeSorusu {
+  final String kelime;
+  final String ipucu;
+
+  const AdanaKelimeSorusu({
+    required this.kelime,
+    required this.ipucu,
+  });
+}
+
+const List<AdanaKelimeSorusu> adanaSorulari = [
+  AdanaKelimeSorusu(kelime: 'ADANA', ipucu: 'Kebabı, sıcağı ve misafirperverliğiyle tanınan Akdeniz şehri.'),
+  AdanaKelimeSorusu(kelime: 'KEBAP', ipucu: 'Zırhla kıyılmış kıymadan hazırlanan, közde pişen meşhur lezzet.'),
+  AdanaKelimeSorusu(kelime: 'ŞALGAM', ipucu: 'Mor havuçla hazırlanan, kebabın yanında sıkça içilen yöresel içecek.'),
+  AdanaKelimeSorusu(kelime: 'SEYHAN', ipucu: 'Adana’nın içinden geçerek Akdeniz’e ulaşan nehir.'),
+  AdanaKelimeSorusu(kelime: 'CEYHAN', ipucu: 'Adana’da bir ilçeye de adını veren nehir.'),
+  AdanaKelimeSorusu(kelime: 'TAŞKÖPRÜ', ipucu: 'Seyhan Nehri üzerindeki, Roma döneminden kalan tarihi köprü.'),
+  AdanaKelimeSorusu(kelime: 'SABANCI', ipucu: 'Adana Merkez Camii’nin adında yer alan aile soyadı.'),
+  AdanaKelimeSorusu(kelime: 'BİCİBİCİ', ipucu: 'Rendelenmiş buz, nişasta ve şerbetle hazırlanan serinletici yaz tatlısı.'),
+  AdanaKelimeSorusu(kelime: 'KARPUZ', ipucu: 'Çukurova’da yaz aylarında yetişen, içi kırmızı ve sulu meyve.'),
+  AdanaKelimeSorusu(kelime: 'PAMUK', ipucu: 'Çukurova’nın tarımında önemli yeri olan beyaz lifli bitki.'),
+  AdanaKelimeSorusu(kelime: 'PORTAKAL', ipucu: 'Bölgede yetişen, suyu ve kabuğuyla sevilen turunçgil.'),
+  AdanaKelimeSorusu(kelime: 'MİSİS', ipucu: 'Yüreğir’de bulunan, tarihi köprüsü ve antik kalıntılarıyla bilinen yer.'),
+  AdanaKelimeSorusu(kelime: 'ANAVARZA', ipucu: 'Kozan yakınlarında yer alan görkemli antik kent.'),
+  AdanaKelimeSorusu(kelime: 'ÇUKUROVA', ipucu: 'Verimli topraklarıyla pamuk ve narenciye üretiminde öne çıkan ova.'),
+  AdanaKelimeSorusu(kelime: 'ŞIRDAN', ipucu: 'Koyunun midesinin bir bölümünden hazırlanan geleneksel Adana yemeği.'),
+  AdanaKelimeSorusu(kelime: 'KARATAŞ', ipucu: 'Adana’nın Akdeniz kıyısında bulunan sahil ilçesi.'),
+  AdanaKelimeSorusu(kelime: 'VARDA', ipucu: 'Karaisalı’da tarihi demiryolu viyadüğüyle tanınan bölge.'),
+  AdanaKelimeSorusu(kelime: 'YÜREĞİR', ipucu: 'Seyhan Nehri’nin doğusunda yer alan merkez ilçelerden biri.'),
+  AdanaKelimeSorusu(kelime: 'SARIÇAM', ipucu: 'Adana’nın kuzeydoğusundaki merkez ilçelerden biri.'),
+  AdanaKelimeSorusu(kelime: 'KOZAN', ipucu: 'Tarihi kalesi ve Anavarza Antik Kenti’ne yakınlığıyla bilinen ilçe.'),
 ];
 
 class AnaSayfa extends StatefulWidget {
@@ -936,7 +956,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: const [
                       Text('ADANA', style: TextStyle(color: Colors.white, fontSize: 33, fontWeight: FontWeight.w900, shadows: [Shadow(color: Colors.black54, blurRadius: 8)])),
-                      Text('Tarih, kültür, lezzet ve daha fazlası…',
+                      Text('Adana’nın lezzetleri, tarihi ve ilçeleri…',
                           style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700)),
                     ],
                   ),
@@ -1135,7 +1155,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
       children: [
         const Text('Şehir bölümleri', style: TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w900)),
         const SizedBox(height: 8),
-        const Text('Türkiye’yi kelimelerle keşfet. Her şehir 20 seviyeden oluşacak.',
+        const Text('Türkiye’yi kelimelerle keşfet. Adana bölümü 20 seviyeden oluşuyor.',
             style: TextStyle(color: Colors.white70)),
         const SizedBox(height: 18),
         _bolumKarti(),
@@ -1642,7 +1662,7 @@ List<String> harfler = [];
     'KİTAP': {'PATİK'},
   };
 
-  String get cevap => kelimeler[seviye];
+  String get cevap => adanaSorulari[seviye].kelime;
 
   @override
   void initState() {
@@ -1830,7 +1850,7 @@ Future<void> liderlikTablosunaKaydet() async {
   
 
   Future<void> sonrakiSeviye() async {
-    if (seviye == kelimeler.length - 1) {
+    if (seviye == adanaSorulari.length - 1) {
       await liderlikTablosunaKaydet();
 
       setState(() {
@@ -1879,9 +1899,10 @@ Future<void> liderlikTablosunaKaydet() async {
                   ),
                 ),
                 const SizedBox(height: 15),
-                const Text(
-                  '10 seviyeyi de tamamladın!',
-                  style: TextStyle(fontSize: 18),
+                Text(
+                  'Adana bölümündeki ${adanaSorulari.length} seviyeyi tamamladın!',
+                  style: const TextStyle(fontSize: 18),
+                  textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 20),
                 Text(
@@ -1911,7 +1932,7 @@ Future<void> liderlikTablosunaKaydet() async {
     return Scaffold(
       backgroundColor: const Color(0xFF0B1020),
       appBar: AppBar(
-        title: const Text('Kelime Yolu'),
+        title: const Text('ADANA BÖLÜMÜ'),
         backgroundColor: const Color(0xFF0B1020),
       ),
       body: SafeArea(
@@ -1923,7 +1944,7 @@ Future<void> liderlikTablosunaKaydet() async {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'SEVİYE ${seviye + 1} / ${kelimeler.length}',
+                    'SEVİYE ${seviye + 1} / ${adanaSorulari.length}',
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 17,
@@ -1954,17 +1975,48 @@ Future<void> liderlikTablosunaKaydet() async {
               ),
               const SizedBox(height: 15),
               LinearProgressIndicator(
-                value: (seviye + 1) / kelimeler.length,
+                value: (seviye + 1) / adanaSorulari.length,
                 minHeight: 9,
                 borderRadius: BorderRadius.circular(10),
               ),
               const SizedBox(height: 40),
-              const Text(
-                'Harfleri birleştir ve kelimeyi bul!',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 18),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF151D33),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: const Color(0xFF8B5CF6)),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Icon(Icons.lightbulb_rounded, color: Color(0xFFFFD42A)),
+                    const SizedBox(width: 9),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'ADANA İPUCU',
+                            style: TextStyle(
+                              color: Color(0xFFFFD42A),
+                              fontWeight: FontWeight.w900,
+                              fontSize: 12,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            adanaSorulari[seviye].ipucu,
+                            style: const TextStyle(color: Colors.white, fontSize: 14),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              const SizedBox(height: 35),
+              const SizedBox(height: 22),
               Wrap(
                 alignment: WrapAlignment.center,
                 spacing: 7,
@@ -2041,7 +2093,7 @@ const SizedBox(height: 12),
                     onPressed: sonrakiSeviye,
                     icon: const Icon(Icons.arrow_forward),
                     label: Text(
-                      seviye == kelimeler.length - 1
+                      seviye == adanaSorulari.length - 1
                           ? 'OYUNU TAMAMLA'
                           : 'SONRAKİ SEVİYE',
                     ),
