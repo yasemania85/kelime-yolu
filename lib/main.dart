@@ -1749,10 +1749,25 @@ List<String> harfler = [];
     final tamamlanan = localProgress > cloudProgress
         ? localProgress
         : cloudProgress;
+
+    // Bring forward any progress made on this device before cloud sync existed.
+    if (user != null && localProgress > cloudProgress) {
+      try {
+        await Supabase.instance.client.from('adana_progress').upsert({
+          'user_id': user.id,
+          'completed_level': localProgress,
+          'updated_at': DateTime.now().toUtc().toIso8601String(),
+        }, onConflict: 'user_id');
+      } catch (e) {
+        debugPrint('Yerel Adana ilerlemesi buluta aktarılamadı: $e');
+      }
+    }
+
     await prefs.setInt(_adanaIlerlemeAnahtari, tamamlanan);
     if (!mounted) return;
     setState(() {
       seviye = tamamlanan >= kelimeler.length ? kelimeler.length - 1 : tamamlanan;
+      oyunBitti = tamamlanan >= kelimeler.length;
       yeniSeviye();
       _ilerlemeYukleniyor = false;
     });
