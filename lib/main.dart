@@ -133,6 +133,124 @@ class _NicknameAuthScreenState extends State<NicknameAuthScreen> {
     if (nick.length < 3 || nick.length > 18 ||
         !RegExp('^[a-zA-Z0-9_]+
 
+class NicknameAuthScreen extends StatefulWidget {
+  const NicknameAuthScreen({super.key});
+  @override
+  State<NicknameAuthScreen> createState() => _NicknameAuthScreenState();
+}
+
+class _NicknameAuthScreenState extends State<NicknameAuthScreen> {
+  final _nickname = TextEditingController();
+  final _password = TextEditingController();
+  bool _kayitModu = false;
+  bool _yukleniyor = false;
+  bool _sifreGizli = true;
+  String? _hata;
+
+  String _hesapEpostasi(String nickname) {
+    return nickname.trim().toLowerCase() + '@accounts.kelimeyolu.app';
+  }
+
+  Future<void> _gonder() async {
+    final nick = _nickname.text.trim();
+    final sifre = _password.text;
+    if (nick.length < 3 || nick.length > 18 ||
+        !RegExp('^[a-zA-Z0-9_]+$').hasMatch(nick)) {
+      setState(() => _hata = 'Nickname 3-18 karakter olmalı; İngilizce harf, rakam ve alt çizgi kullan.');
+      return;
+    }
+    if (sifre.length < 8) {
+      setState(() => _hata = 'Şifre en az 8 karakter olmalı.');
+      return;
+    }
+    setState(() { _yukleniyor = true; _hata = null; });
+    final client = Supabase.instance.client;
+    try {
+      final email = _hesapEpostasi(nick);
+      if (_kayitModu) {
+        final existing = await client.from('player_nicknames')
+            .select('player_id')
+            .eq('nickname_normalized', nick.toLowerCase())
+            .maybeSingle();
+        if (existing != null) {
+          setState(() => _hata = 'Bu nickname zaten kullanılıyor.');
+          return;
+        }
+        final response = await client.auth.signUp(email: email, password: sifre);
+        final user = response.user;
+        if (user == null) throw Exception('Hesap oluşturulamadı.');
+        await client.from('player_nicknames').insert({
+          'nickname': nick,
+          'nickname_normalized': nick.toLowerCase(),
+          'player_id': user.id,
+        });
+        await client.from('player_profiles').insert({
+          'user_id': user.id,
+          'nickname': nick,
+        });
+        if (response.session == null) {
+          setState(() => _hata = 'Hesap oluşturuldu. Şimdi giriş yapabilirsin.');
+          setState(() => _kayitModu = false);
+        }
+      } else {
+        await client.auth.signInWithPassword(email: email, password: sifre);
+      }
+    } on AuthException catch (e) {
+      setState(() => _hata = e.message);
+    } on PostgrestException catch (e) {
+      setState(() => _hata = e.code == '23505' ? 'Bu nickname zaten kullanılıyor.' : 'Profil kaydedilemedi: ' + e.message);
+    } catch (e) {
+      setState(() => _hata = 'İşlem tamamlanamadı. Bilgilerini kontrol et.');
+    } finally {
+      if (mounted) setState(() => _yukleniyor = false);
+    }
+  }
+
+  @override
+  void dispose() {
+    _nickname.dispose();
+    _password.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Card(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text('🧩', style: TextStyle(fontSize: 54)),
+                    const SizedBox(height: 8),
+                    const Text('KELİME YOLU', style: TextStyle(fontSize: 25, fontWeight: FontWeight.w900)),
+                    const SizedBox(height: 8),
+                    Text(_kayitModu ? 'Oyuncu hesabını oluştur' : 'Oyuncu hesabına giriş yap'),
+                    const SizedBox(height: 24),
+                    TextField(controller: _nickname, textInputAction: TextInputAction.next, maxLength: 18, decoration: const InputDecoration(labelText: 'Nickname', prefixIcon: Icon(Icons.person_outline), counterText: '')),
+                    const SizedBox(height: 12),
+                    TextField(controller: _password, obscureText: _sifreGizli, onSubmitted: (_) { if (!_yukleniyor) _gonder(); }, decoration: InputDecoration(labelText: 'Şifre', prefixIcon: const Icon(Icons.lock_outline), suffixIcon: IconButton(onPressed: () => setState(() => _sifreGizli = !_sifreGizli), icon: Icon(_sifreGizli ? Icons.visibility : Icons.visibility_off)))),
+                    if (_hata != null) Padding(padding: const EdgeInsets.only(top: 14), child: Text(_hata!, textAlign: TextAlign.center, style: const TextStyle(color: Colors.redAccent))),
+                    const SizedBox(height: 20),
+                    SizedBox(width: double.infinity, height: 50, child: ElevatedButton(onPressed: _yukleniyor ? null : _gonder, child: _yukleniyor ? const CircularProgressIndicator() : Text(_kayitModu ? 'KAYIT OL' : 'GİRİŞ YAP'))),
+                    TextButton(onPressed: _yukleniyor ? null : () => setState(() { _kayitModu = !_kayitModu; _hata = null; }), child: Text(_kayitModu ? 'Zaten hesabın var mı? Giriş yap' : 'Hesabın yok mu? Kayıt ol')),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 const List<String> kelimeler = [
   'ELMA',
   'KALEM',
