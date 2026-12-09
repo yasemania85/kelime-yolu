@@ -1006,8 +1006,8 @@ class _AnaSayfaState extends State<AnaSayfa> {
             children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: const [
-                  Text('Bölüm ilerlemesi', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+                children: [
+                  const Text('Bölüm ilerlemesi', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
                   Text('$adanaTamamlananSeviye / ${kelimeler.length} Seviye', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
                 ],
               ),
@@ -1016,8 +1016,8 @@ class _AnaSayfaState extends State<AnaSayfa> {
                 borderRadius: BorderRadius.circular(20),
                 child: LinearProgressIndicator(
                   value: kelimeler.isEmpty
-                      ? 0
-                      : (adanaTamamlananSeviye / kelimeler.length).clamp(0.0, 1.0),
+                      ? 0.0
+                      : (adanaTamamlananSeviye / kelimeler.length).clamp(0.0, 1.0).toDouble(),
                   minHeight: 12,
                   backgroundColor: const Color(0xFF17043F),
                   valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF12E6A0)),
