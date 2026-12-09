@@ -10,29 +10,58 @@ create table if not exists public.adana_progress (
 
 alter table public.adana_progress enable row level security;
 
-drop policy if exists "Players can read their own Adana progress"
-  on public.adana_progress;
-create policy "Players can read their own Adana progress"
+do $policy$
+begin
+  if not exists (
+    select 1 from pg_policies
+    where schemaname = 'public'
+      and tablename = 'adana_progress'
+      and policyname = 'Players can read their own Adana progress'
+  ) then
+    create policy "Players can read their own Adana progress"
   on public.adana_progress
   for select
   to authenticated
-  using (auth.uid() = user_id);
+      on public.adana_progress
+      for select
+      to authenticated
+      using (auth.uid() = user_id);
+  end if;
 
-drop policy if exists "Players can create their own Adana progress"
-  on public.adana_progress;
-create policy "Players can create their own Adana progress"
+  if not exists (
+    select 1 from pg_policies
+    where schemaname = 'public'
+      and tablename = 'adana_progress'
+      and policyname = 'Players can create their own Adana progress'
+  ) then
+    create policy "Players can create their own Adana progress"
   on public.adana_progress
   for insert
   to authenticated
-  with check (auth.uid() = user_id);
+      on public.adana_progress
+      for insert
+      to authenticated
+      with check (auth.uid() = user_id);
+  end if;
 
-drop policy if exists "Players can update their own Adana progress"
-  on public.adana_progress;
-create policy "Players can update their own Adana progress"
+  if not exists (
+    select 1 from pg_policies
+    where schemaname = 'public'
+      and tablename = 'adana_progress'
+      and policyname = 'Players can update their own Adana progress'
+  ) then
+    create policy "Players can update their own Adana progress"
   on public.adana_progress
   for update
   to authenticated
   using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);
+      on public.adana_progress
+      for update
+      to authenticated
+      using (auth.uid() = user_id)
+      with check (auth.uid() = user_id);
+  end if;
+end
+$policy$;
 
 grant select, insert, update on public.adana_progress to authenticated;
