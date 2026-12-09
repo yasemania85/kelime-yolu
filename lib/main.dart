@@ -259,7 +259,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
                         width: 2,
                       ),
                     ),
-                    child: Center(child: Text(item, style: const TextStyle(fontSize: 27)),
+                    child: Center(child: Text(item, style: const TextStyle(fontSize: 27))),
                   ),
                 )).toList(),
               ),
