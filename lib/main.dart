@@ -111,30 +111,6 @@ class AuthGate extends StatelessWidget {
 
 class NicknameAuthScreen extends StatefulWidget {
   const NicknameAuthScreen({super.key});
-
-  @override
-  State<NicknameAuthScreen> createState() => _NicknameAuthScreenState();
-}
-
-class _NicknameAuthScreenState extends State<NicknameAuthScreen> {
-  final _nickname = TextEditingController();
-  final _password = TextEditingController();
-  bool _kayitModu = false;
-  bool _yukleniyor = false;
-  bool _sifreGizli = true;
-  String? _hata;
-
-  String _hesapEpostasi(String nickname) =>
-      '${nickname.trim().toLowerCase()}@accounts.kelimeyolu.app';
-
-  Future<void> _gonder() async {
-    final nick = _nickname.text.trim();
-    final sifre = _password.text;
-    if (nick.length < 3 || nick.length > 18 ||
-        !RegExp('^[a-zA-Z0-9_]+
-
-class NicknameAuthScreen extends StatefulWidget {
-  const NicknameAuthScreen({super.key});
   @override
   State<NicknameAuthScreen> createState() => _NicknameAuthScreenState();
 }
