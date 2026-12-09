@@ -1,0 +1,31 @@
+name: Flutter web build
+
+on:
+  push:
+    branches:
+      - feature/adana-section
+  pull_request:
+    branches:
+      - feature/player-profiles
+
+permissions:
+  contents: read
+
+jobs:
+  web-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Build web release
+        run: flutter build web --release

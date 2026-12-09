@@ -340,17 +340,51 @@ class _AuthScreenState extends State<AuthScreen> {
   }
 }
 
+// Adana 1. bölüm: şehir, tarih, doğa ve yöresel lezzetlerden 20 kelime.
 const List<String> kelimeler = [
-  'ELMA',
-  'KALEM',
-  'KİTAP',
-  'MASA',
-  'ARABA',
-  'DENİZ',
-  'BULUT',
-  'ÇİÇEK',
-  'KEDİ',
-  'OKUL',
+  'ADANA',
+  'KEBAP',
+  'ŞALGAM',
+  'SEYHAN',
+  'CEYHAN',
+  'KOZAN',
+  'TOROS',
+  'PAMUK',
+  'ŞIRDAN',
+  'BİCİBİCİ',
+  'ÇUKUROVA',
+  'TAŞKÖPRÜ',
+  'ANAVARZA',
+  'PORTAKAL',
+  'KARATAŞ',
+  'YUMURTALIK',
+  'MİSİS',
+  'VARDA',
+  'SABANCI',
+  'KAPIKAYA',
+];
+
+const List<String> adanaKelimeIpuclari = [
+  'Kebap ve şalgamıyla tanınan, Türkiye’nin güneyindeki büyük şehir.',
+  'Adana ile özdeşleşmiş, zırhla kıyılan etten yapılan meşhur yemek.',
+  'Adana sofralarında sıkça içilen, mor renkli yöresel içecek.',
+  'Adana şehir merkezinden geçen nehirlerden biri.',
+  'Adana’nın doğusunda, aynı adlı ilçeye de adını veren nehir.',
+  'Tarihi kalesi ve Anavarza Antik Kenti’ne yakınlığıyla bilinen ilçe.',
+  'Adana’nın kuzeyinde uzanan dağ silsilesi.',
+  'Çukurova’da geleneksel olarak yetiştirilen beyaz lifli tarım ürünü.',
+  'Adana mutfağında sakatatla hazırlanan yöresel yemek.',
+  'Buz, nişasta ve şerbetle hazırlanan serinletici Adana tatlısı.',
+  'Adana’nın da içinde bulunduğu verimli tarım ovası.',
+  'Seyhan Nehri üzerindeki Roma döneminden kalma tarihi köprü.',
+  'Kozan yakınlarında bulunan, geçmişi antik çağlara uzanan kent.',
+  'Adana’da da yetiştirilen, kabuğu turuncu renkli turunçgil meyvesi.',
+  'Adana’nın Akdeniz kıyısında bulunan ilçesi.',
+  'Adana’nın sahil şeridindeki, plajlarıyla bilinen ilçesi.',
+  'Yüreğir’deki tarihi yerleşim; köprüsü ve mozaikleriyle tanınır.',
+  'Karaisalı yakınlarındaki ünlü demir yolu köprüsünün kısa adı.',
+  'Adana’daki büyük merkez caminin adında geçen soyadı.',
+  'Karaisalı’da doğa yürüyüşü ve kanyonu ile bilinen bölge.',
 ];
 
 class AnaSayfa extends StatefulWidget {
@@ -367,6 +401,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
   bool _ilkNickIsteniyor = false;
   int enYuksekPuan = 0;
   int toplamPuan = 0;
+  int adanaTamamlananSeviye = 0;
   int aktifMenu = 0;
 
   final List<String> avatarlar = ['🦊', '🐼', '🐯', '🦁', '🐸', '🐵', '🐻', '🐨'];
@@ -404,15 +439,35 @@ class _AnaSayfaState extends State<AnaSayfa> {
       await Supabase.instance.client.auth.signOut();
       return;
     }
+
+    final progressKey = 'adanaTamamlanan_${user.id}';
+    final localProgress = prefs.getInt(progressKey) ?? 0;
+    var cloudProgress = 0;
+    try {
+      final progress = await Supabase.instance.client
+          .from('adana_progress')
+          .select('completed_level')
+          .eq('user_id', user.id)
+          .maybeSingle();
+      cloudProgress = (progress?['completed_level'] as num?)?.toInt() ?? 0;
+    } catch (e) {
+      debugPrint('Adana bulut ilerlemesi okunamadı: $e');
+    }
+    final mergedProgress = localProgress > cloudProgress
+        ? localProgress
+        : cloudProgress;
+
     setState(() {
       oyuncuAdi = profile['nickname'].toString();
       playerId = user.id;
       avatar = user.userMetadata?['avatar']?.toString() ?? prefs.getString('oyuncuAvatar') ?? '🦊';
       enYuksekPuan = prefs.getInt('enYuksekPuan') ?? 0;
       toplamPuan = prefs.getInt('toplamPuan') ?? enYuksekPuan;
+      adanaTamamlananSeviye = mergedProgress;
     });
     await prefs.setString('oyuncuAdi', oyuncuAdi);
     await prefs.setString('playerId', user.id);
+    await prefs.setInt(progressKey, mergedProgress);
   }
 
   String _yeniPlayerId() {
@@ -575,7 +630,16 @@ class _AnaSayfaState extends State<AnaSayfa> {
       );
       return;
     }
-    Navigator.push(context, MaterialPageRoute(builder: (_) => const OyunSayfasi()));
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => OyunSayfasi(
+          onProgressChanged: (completed) {
+            if (mounted) setState(() => adanaTamamlananSeviye = completed);
+          },
+        ),
+      ),
+    );
   }
 
   void _menuSec(int index) {
@@ -959,19 +1023,21 @@ class _AnaSayfaState extends State<AnaSayfa> {
             children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: const [
-                  Text('Bölüm ilerlemesi', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
-                  Text('0 / 20 Seviye', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+                children: [
+                  const Text('Bölüm ilerlemesi', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+                  Text('$adanaTamamlananSeviye / ${kelimeler.length} Seviye', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
                 ],
               ),
               const SizedBox(height: 9),
               ClipRRect(
                 borderRadius: BorderRadius.circular(20),
-                child: const LinearProgressIndicator(
-                  value: 0,
+                child: LinearProgressIndicator(
+                  value: kelimeler.isEmpty
+                      ? 0.0
+                      : (adanaTamamlananSeviye / kelimeler.length).clamp(0.0, 1.0).toDouble(),
                   minHeight: 12,
-                  backgroundColor: Color(0xFF17043F),
-                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF12E6A0)),
+                  backgroundColor: const Color(0xFF17043F),
+                  valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF12E6A0)),
                 ),
               ),
               const SizedBox(height: 18),
@@ -1135,7 +1201,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
       children: [
         const Text('Şehir bölümleri', style: TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w900)),
         const SizedBox(height: 8),
-        const Text('Türkiye’yi kelimelerle keşfet. Her şehir 20 seviyeden oluşacak.',
+        const Text('İlk durağımız Adana! Şehrin lezzetlerini, tarihini ve doğal güzelliklerini 20 kelime seviyesiyle keşfet.',
             style: TextStyle(color: Colors.white70)),
         const SizedBox(height: 18),
         _bolumKarti(),
@@ -1609,7 +1675,9 @@ final oyuncular = enYuksekPuanlar.values.take(10).toList();
 }
 
 class OyunSayfasi extends StatefulWidget {
-  const OyunSayfasi({super.key});
+  final ValueChanged<int>? onProgressChanged;
+
+  const OyunSayfasi({super.key, this.onProgressChanged});
 
   @override
   State<OyunSayfasi> createState() => _OyunSayfasiState();
@@ -1630,6 +1698,7 @@ List<String> harfler = [];
   List<int> secilenler = [];
   bool dogruCevap = false;
   bool oyunBitti = false;
+  bool _ilerlemeYukleniyor = true;
   String mesaj = '';
   int yildizlar = 0;
   final Set<String> kazanilanBonusKelimeler = {};
@@ -1648,9 +1717,92 @@ List<String> harfler = [];
   void initState() {
     super.initState();
     yeniSeviye();
+    _adanaIlerlemesiniYukle();
     enYuksekPuaniYukle();
     yildizlariYukle();
   }
+
+  String get _adanaIlerlemeAnahtari {
+    final userId = Supabase.instance.client.auth.currentUser?.id ?? 'player';
+    return 'adanaTamamlanan_$userId';
+  }
+
+  Future<void> _adanaIlerlemesiniYukle() async {
+    final prefs = await SharedPreferences.getInstance();
+    final user = Supabase.instance.client.auth.currentUser;
+    final localProgress = prefs.getInt(_adanaIlerlemeAnahtari) ?? 0;
+    var cloudProgress = 0;
+
+    if (user != null) {
+      try {
+        final progress = await Supabase.instance.client
+            .from('adana_progress')
+            .select('completed_level')
+            .eq('user_id', user.id)
+            .maybeSingle();
+        cloudProgress = (progress?['completed_level'] as num?)?.toInt() ?? 0;
+      } catch (e) {
+        debugPrint('Adana bulut ilerlemesi yüklenemedi: $e');
+      }
+    }
+
+    final tamamlanan = localProgress > cloudProgress
+        ? localProgress
+        : cloudProgress;
+
+    // Bring forward any progress made on this device before cloud sync existed.
+    if (user != null && localProgress > cloudProgress) {
+      try {
+        await Supabase.instance.client.from('adana_progress').upsert({
+          'user_id': user.id,
+          'completed_level': localProgress,
+          'updated_at': DateTime.now().toUtc().toIso8601String(),
+        }, onConflict: 'user_id');
+      } catch (e) {
+        debugPrint('Yerel Adana ilerlemesi buluta aktarılamadı: $e');
+      }
+    }
+
+    await prefs.setInt(_adanaIlerlemeAnahtari, tamamlanan);
+    if (!mounted) return;
+    setState(() {
+      seviye = tamamlanan >= kelimeler.length ? kelimeler.length - 1 : tamamlanan;
+      oyunBitti = tamamlanan >= kelimeler.length;
+      yeniSeviye();
+      _ilerlemeYukleniyor = false;
+    });
+    widget.onProgressChanged?.call(tamamlanan);
+  }
+
+  Future<void> _adanaIlerlemesiniKaydet(int tamamlanan) async {
+    final prefs = await SharedPreferences.getInstance();
+    final user = Supabase.instance.client.auth.currentUser;
+    final onceki = prefs.getInt(_adanaIlerlemeAnahtari) ?? 0;
+    final kaydedilen = onceki > tamamlanan ? onceki : tamamlanan;
+
+    // Local copy remains available offline; cloud copy synchronizes devices.
+    await prefs.setInt(_adanaIlerlemeAnahtari, kaydedilen);
+    widget.onProgressChanged?.call(kaydedilen);
+
+    if (user == null) return;
+    try {
+      await Supabase.instance.client.from('adana_progress').upsert({
+        'user_id': user.id,
+        'completed_level': kaydedilen,
+        'updated_at': DateTime.now().toUtc().toIso8601String(),
+      }, onConflict: 'user_id');
+    } catch (e) {
+      debugPrint('Adana bulut ilerlemesi kaydedilemedi: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('İlerlemen bu cihaza kaydedildi; hesaba eşitlenemedi. İnternet ve veritabanı ayarlarını kontrol et.'),
+          ),
+        );
+      }
+    }
+  }
+
   Future<void> enYuksekPuaniYukle() async {
   final prefs = await SharedPreferences.getInstance();
 
@@ -1830,6 +1982,8 @@ Future<void> liderlikTablosunaKaydet() async {
   
 
   Future<void> sonrakiSeviye() async {
+    await _adanaIlerlemesiniKaydet(seviye + 1);
+
     if (seviye == kelimeler.length - 1) {
       await liderlikTablosunaKaydet();
 
@@ -1856,6 +2010,22 @@ Future<void> liderlikTablosunaKaydet() async {
 
   @override
   Widget build(BuildContext context) {
+    if (_ilerlemeYukleniyor) {
+      return const Scaffold(
+        backgroundColor: Color(0xFF0B1020),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CircularProgressIndicator(),
+              SizedBox(height: 14),
+              Text('Adana bölümündeki ilerlemen yükleniyor...'),
+            ],
+          ),
+        ),
+      );
+    }
+
     if (oyunBitti) {
       return Scaffold(
         backgroundColor: const Color(0xFF0B1020),
@@ -1880,7 +2050,8 @@ Future<void> liderlikTablosunaKaydet() async {
                 ),
                 const SizedBox(height: 15),
                 const Text(
-                  '10 seviyeyi de tamamladın!',
+                  'Adana bölümündeki 20 kelime seviyesini tamamladın!',
+                  textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 18),
                 ),
                 const SizedBox(height: 20),
@@ -1911,7 +2082,7 @@ Future<void> liderlikTablosunaKaydet() async {
     return Scaffold(
       backgroundColor: const Color(0xFF0B1020),
       appBar: AppBar(
-        title: const Text('Kelime Yolu'),
+        title: Text('ADANA • SEVİYE ${seviye + 1}'),
         backgroundColor: const Color(0xFF0B1020),
       ),
       body: SafeArea(
@@ -1958,13 +2129,41 @@ Future<void> liderlikTablosunaKaydet() async {
                 minHeight: 9,
                 borderRadius: BorderRadius.circular(10),
               ),
-              const SizedBox(height: 40),
-              const Text(
-                'Harfleri birleştir ve kelimeyi bul!',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 18),
+              const SizedBox(height: 20),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF241052),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: const Color(0xFF8B35FF)),
+                ),
+                child: Column(
+                  children: [
+                    const Text(
+                      'ADANA KELİME İPUCU',
+                      style: TextStyle(
+                        color: Color(0xFFFFD42A),
+                        fontWeight: FontWeight.w900,
+                        fontSize: 12,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      adanaKelimeIpuclari[seviye],
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.white, fontSize: 15),
+                    ),
+                  ],
+                ),
               ),
-              const SizedBox(height: 35),
+              const SizedBox(height: 18),
+              const Text(
+                'İpucunu oku, harfleri birleştir ve kelimeyi bul!',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 16),
+              ),
+              const SizedBox(height: 24),
               Wrap(
                 alignment: WrapAlignment.center,
                 spacing: 7,
