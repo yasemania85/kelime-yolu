@@ -18,14 +18,11 @@ begin
       and tablename = 'adana_progress'
       and policyname = 'Players can read their own Adana progress'
   ) then
-    create policy "Players can read their own Adana progress"
-  on public.adana_progress
-  for select
-  to authenticated
+    execute 'create policy "Players can read their own Adana progress"
       on public.adana_progress
       for select
       to authenticated
-      using (auth.uid() = user_id);
+      using (auth.uid() = user_id)';
   end if;
 
   if not exists (
@@ -34,14 +31,11 @@ begin
       and tablename = 'adana_progress'
       and policyname = 'Players can create their own Adana progress'
   ) then
-    create policy "Players can create their own Adana progress"
-  on public.adana_progress
-  for insert
-  to authenticated
+    execute 'create policy "Players can create their own Adana progress"
       on public.adana_progress
       for insert
       to authenticated
-      with check (auth.uid() = user_id);
+      with check (auth.uid() = user_id)';
   end if;
 
   if not exists (
@@ -50,16 +44,12 @@ begin
       and tablename = 'adana_progress'
       and policyname = 'Players can update their own Adana progress'
   ) then
-    create policy "Players can update their own Adana progress"
-  on public.adana_progress
-  for update
-  to authenticated
-  using (auth.uid() = user_id)
+    execute 'create policy "Players can update their own Adana progress"
       on public.adana_progress
       for update
       to authenticated
       using (auth.uid() = user_id)
-      with check (auth.uid() = user_id);
+      with check (auth.uid() = user_id)';
   end if;
 end
 $policy$;
