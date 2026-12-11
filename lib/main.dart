@@ -364,10 +364,10 @@ return Container(
         blurRadius: 18,
         spreadRadius: 2,
       ),
-    ],
+    ],  
   ),
   child: Row(
-    children: [
+    children: [ 
 Expanded(
   child: Align(
     alignment: Alignment.centerLeft,
