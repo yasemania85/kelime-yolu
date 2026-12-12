@@ -106,63 +106,95 @@ class _AuthScreenState extends State<AuthScreen> {
     }
   }
 
-  Future<void> _submit() async {
-    final email = _emailController.text.trim();
-    final password = _passwordController.text;
-    if (email.isEmpty || password.length < 6) {
+
+Future<void> _submit() async {
+  final kullaniciAdi =
+      _emailController.text.trim().toLowerCase();
+  final sifre = _passwordController.text;
+
+  if (kullaniciAdi.isEmpty || sifre.length < 6) {
+    setState(() {
+      _message = 'Kullanıcı adını gir ve en az 6 karakterli bir şifre kullan.';
+      _isError = true;
+    });
+    return;
+  }
+
+  final kod = kullaniciAdi.codeUnits
+      .map((c) => c.toRadixString(16).padLeft(2, '0'))
+      .join('-');
+
+  final email = '$kod@kelimeyolu.app';
+
+  setState(() {
+    _isLoading = true;
+    _message = null;
+  });
+
+  try {
+    if (_isSignUp) {
+      final response =
+          await Supabase.instance.client.auth.signUp(
+        email: email,
+        password: sifre,
+        data: {'username': kullaniciAdi},
+      );
+
+      if (response.session == null && mounted) {
+        setState(() {
+          _message =
+              'Kayıt alındı. E-posta doğrulama ayarını kontrol edin.';
+          _isError = false;
+        });
+      }
+    } else {
+      await Supabase.instance.client.auth.signInWithPassword(
+        email: email,
+        password: sifre,
+      );
+    }
+  } on AuthException catch (e) {
+  if (mounted) {
+    setState(() {
+      final hata = e.message.toLowerCase();
+
+      if (_isSignUp &&
+          (hata.contains('already registered') ||
+           hata.contains('already exists') ||
+           hata.contains('duplicate'))) {
+        _message =
+            'Bu kullanıcı adı zaten alınmış. Lütfen başka bir kullanıcı adı seçin.';
+      } else {
+        _message = _isSignUp
+            ? e.message
+            : 'Kullanıcı adı veya şifre hatalı.';
+      }
+
+      _isError = true;
+    });
+  }
+}
+  } catch (e) {
+    if (mounted) {
       setState(() {
-        _message = 'E-posta adresini gir ve en az 6 karakterli bir şifre kullan.';
+        _message = 'Bir hata oluştu. Lütfen tekrar dene.';
         _isError = true;
       });
-      return;
     }
-
-    setState(() {
-      _isLoading = true;
-      _message = null;
-    });
-
-    try {
-      if (_isSignUp) {
-        final response = await Supabase.instance.client.auth.signUp(
-          email: email,
-          password: password,
-        );
-        if (response.session == null && mounted) {
-          setState(() {
-            _message = 'Kayıt alındı. E-posta adresine gelen doğrulama bağlantısını aç, ardından giriş yap.';
-            _isError = false;
-          });
-        }
-      } else {
-        await Supabase.instance.client.auth.signInWithPassword(
-          email: email,
-          password: password,
-        );
-      }
-    } on AuthException catch (error) {
-      if (mounted) {
-        setState(() {
-          _message = error.message;
-          _isError = true;
-        });
-      }
-    } catch (_) {
-      if (mounted) {
-        setState(() {
-          _message = 'Bir hata oluştu. Lütfen tekrar dene.';
-          _isError = true;
-        });
-      }
-    } finally {
-      if (mounted) setState(() => _isLoading = false);
+  } finally {
+    if (mounted) {
+      setState(() {
+        _isLoading = false;
+      });
     }
   }
+}
+
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F6FF),
+      backgroundColor: const Color(0xFF16072F),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -171,7 +203,7 @@ class _AuthScreenState extends State<AuthScreen> {
               constraints: const BoxConstraints(maxWidth: 420),
               child: Card(
                 elevation: 0,
-                color: Colors.white,
+                color: const Color(0xFF2B1052),
                 child: Padding(
                   padding: const EdgeInsets.all(24),
                   child: Column(
@@ -431,6 +463,30 @@ Expanded(
                       fontWeight: FontWeight.bold,
                     ),
                   ),
+                  OutlinedButton(
+  onPressed: () async {
+    await Supabase.instance.client.auth.signOut();
+  },
+  style: OutlinedButton.styleFrom(
+    foregroundColor: Colors.white,
+    side: const BorderSide(color: Colors.purpleAccent),
+    padding: const EdgeInsets.symmetric(
+      horizontal: 12,
+      vertical: 3,
+    ),
+    minimumSize: const Size(0, 28),
+    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+  ),
+  child: const Text(
+    'ÇIKIŞ',
+    style: TextStyle(
+      fontSize: 11,
+      fontWeight: FontWeight.bold,
+    ),
+  ),
+),  
+                const SizedBox(height: 5),
+
                 ],
               ),
             ),
