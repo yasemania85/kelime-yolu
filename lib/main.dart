@@ -1467,9 +1467,9 @@ Future<void> ilerlemeyiKaydet() async {
                   ),
                 ),
                 const SizedBox(height: 15),
-                const Text(
+                Text(
                   '${kelimeler.length} kelimeyi de tamamladın!',
-                  style: TextStyle(fontSize: 18),
+                  style: const TextStyle(fontSize: 18),
                 ),
                 const SizedBox(height: 20),
                 Text(
