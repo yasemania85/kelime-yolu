@@ -992,6 +992,27 @@ Set<String> bulunanEkKelimeler = {};
   bool oyunBitti = false;
   String mesaj = '';
 
+  bool _bolumOynanabilir(int index) {
+    if (index < 0 || index >= sehirBolumleri.length) return false;
+    final bolum = sehirBolumleri[index];
+    return bolum.kelimeler.isNotEmpty &&
+        bolum.sorular.length == bolum.kelimeler.length;
+  }
+
+  int? _sonrakiOynanabilirBolum(int mevcutIndex) {
+    for (int i = mevcutIndex + 1; i < sehirBolumleri.length; i++) {
+      if (_bolumOynanabilir(i)) return i;
+    }
+    return null;
+  }
+
+  int get _sonOynanabilirBolumIndex {
+    for (int i = sehirBolumleri.length - 1; i >= 0; i--) {
+      if (_bolumOynanabilir(i)) return i;
+    }
+    return 0;
+  }
+
   String get cevap => kelimeler[seviye];
 
 String get soru => sehirBolumleri[sehirIndex].sorular[seviye];
@@ -1022,68 +1043,75 @@ void initState() {
 
 Future<void> ilerlemeyiYukle() async {
   try {
-    // Önce cihazdaki kayıtlı ilerlemeyi yükle
     final prefs = await SharedPreferences.getInstance();
 
-    int kayitliSehir =
-        prefs.getInt('kelimeYolu_sehirIndex') ?? 0;
+    // Oyun daha önce tamamlanmışsa tamamlanma ekranını aç.
+    final tamamlandi = prefs.getBool('kelimeYolu_oyunTamamlandi') ?? false;
+    if (tamamlandi) {
+      if (!mounted) return;
+      setState(() {
+        oyunBitti = true;
+      });
+      return;
+    }
 
-    int kayitliSeviye =
-        prefs.getInt('kelimeYolu_seviye') ?? 0;
+    final kayitliSehir = prefs.getInt('kelimeYolu_sehirIndex') ?? 0;
+    final kayitliSeviye = prefs.getInt('kelimeYolu_seviye') ?? 0;
+    final kayitliPuan = prefs.getInt('kelimeYolu_puan') ?? 0;
+    final kayitliYildiz = prefs.getInt('kelimeYolu_yildiz') ?? 0;
 
-    int kayitliPuan =
-        prefs.getInt('kelimeYolu_puan') ?? 0;
+    // Henüz kelime/soru eklenmemiş bölümler yüklenemez.
+    final guvenliSehir = _bolumOynanabilir(kayitliSehir)
+        ? kayitliSehir
+        : _sonOynanabilirBolumIndex;
+    final sonSeviye = sehirBolumleri[guvenliSehir].kelimeler.length - 1;
+    final guvenliSeviye = kayitliSeviye.clamp(0, sonSeviye);
 
-    int kayitliYildiz =
-        prefs.getInt('kelimeYolu_yildiz') ?? 0;
-
-    // Şehir sınırını kontrol et
-    kayitliSehir = kayitliSehir.clamp(
-      0,
-      sehirBolumleri.length - 1,
-    );
-
+    if (!mounted) return;
     setState(() {
-      sehirIndex = kayitliSehir;
-      seviye = kayitliSeviye;
+      sehirIndex = guvenliSehir;
+      seviye = guvenliSeviye;
       puan = kayitliPuan;
       yildiz = kayitliYildiz;
       yeniSeviye();
     });
 
-    // Kullanıcı giriş yapmamışsa yerel kayıt yeterli
-    final kullanici =
-        Supabase.instance.client.auth.currentUser;
+    // Bulut ilerlemesini yalnızca geçerli oturum ve oynanabilir kayıt varsa uygula.
+    try {
+      final session = Supabase.instance.client.auth.currentSession;
+      if (session == null) return;
 
-    if (kullanici == null) return;
+      final kayit = await Supabase.instance.client
+          .from('adana_progress')
+          .select('completed_level, completed_city')
+          .eq('user_id', session.user.id)
+          .maybeSingle();
 
-    // Giriş yapılmışsa Supabase kaydını kontrol et
-    final kayit = await Supabase.instance.client
-        .from('adana_progress')
-        .select('completed_level, completed_city')
-        .eq('user_id', kullanici.id)
-        .maybeSingle();
+      if (kayit == null || !mounted) return;
 
-    if (kayit == null || !mounted) return;
+      final rawSehir = kayit['completed_city'];
+      final rawSeviye = kayit['completed_level'];
+      final sunucuSehir = rawSehir is num ? rawSehir.toInt() : 0;
 
-    final sunucuSeviye =
-        kayit['completed_level'] as int;
+      // Sunucudaki eski kayıt boş Adana bölümünü gösteriyorsa yerel güvenli kayıt korunur.
+      if (!_bolumOynanabilir(sunucuSehir)) return;
 
-    final sunucuSehir =
-        kayit['completed_city'] as int? ?? 0;
+      final sunucuSonSeviye =
+          sehirBolumleri[sunucuSehir].kelimeler.length - 1;
+      final sunucuSeviye = (rawSeviye is num ? rawSeviye.toInt() : 0)
+          .clamp(0, sunucuSonSeviye);
 
-    setState(() {
-      sehirIndex = sunucuSehir.clamp(
-        0,
-        sehirBolumleri.length - 1,
-      );
-
-      seviye = sunucuSeviye;
-      yeniSeviye();
-    });
-
+      setState(() {
+        sehirIndex = sunucuSehir;
+        seviye = sunucuSeviye;
+        yeniSeviye();
+      });
+    } catch (e) {
+      // Bulut kaydı açılamazsa cihazdaki kayıtlı oyun devam eder.
+      debugPrint('Bulut ilerlemesi alınamadı; yerel kayıt kullanılacak: $e');
+    }
   } catch (e) {
-    debugPrint('İlerleme yükleme hatası: $e');
+    debugPrint('Yerel ilerleme yükleme hatası: $e');
   }
 }
 
@@ -1102,14 +1130,15 @@ Future<void> ilerlemeyiYukle() async {
   }
 
   void harfSec(int index) {
-    if (dogruCevap || secilenler.contains(index)) return;
+    if (!mounted || dogruCevap) return;
+    if (index < 0 || index >= harfler.length) return;
+    if (secilenler.contains(index)) return;
+    if (secilenler.length >= cevap.length) return;
 
-    if (secilenler.length < cevap.length) {
-      setState(() {
-        secilenler.add(index);
-        mesaj = '';
-      });
-    }
+    setState(() {
+      secilenler.add(index);
+      mesaj = '';
+    });
   }
 
 void ipucuKullan() {
@@ -1284,34 +1313,34 @@ Future<void> liderlikTablosunaKaydet() async {
 
  
 Future<void> sonrakiSeviye() async {
-  // Şehrin son kelimesine gelindiyse
   if (seviye == kelimeler.length - 1) {
+    final sonrakiBolum = _sonrakiOynanabilirBolum(sehirIndex);
 
-    // Türkiye'deki son şehre de ulaşıldıysa oyun bitsin
-    if (sehirIndex == sehirBolumleri.length - 1) {
+    // Henüz içeriği hazırlanmamış Adana gibi boş bölümlere geçme.
+    if (sonrakiBolum == null) {
       await liderlikTablosunaKaydet();
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('kelimeYolu_oyunTamamlandi', true);
 
       if (!mounted) return;
-
       setState(() {
         oyunBitti = true;
       });
       return;
     }
-await ilerlemeyiKaydet();
 
-    // Sonraki şehre geç
+    await ilerlemeyiKaydet();
+    if (!mounted) return;
+
     setState(() {
-      sehirIndex++;
+      sehirIndex = sonrakiBolum;
       seviye = 0;
       yeniSeviye();
       mesaj = '${sehirBolumleri[sehirIndex].ad} bölümüne hoş geldin!';
     });
-
     return;
   }
 
-  // Aynı şehirde sonraki kelimeye geç
   setState(() {
     seviye++;
     yeniSeviye();
@@ -1320,49 +1349,57 @@ await ilerlemeyiKaydet();
 
 
 Future<void> ilerlemeyiKaydet() async {
-  final kullanici = Supabase.instance.client.auth.currentUser;
+  final bolumTamamlandi = seviye == kelimeler.length - 1;
+  final sonrakiBolum = bolumTamamlandi
+      ? _sonrakiOynanabilirBolum(sehirIndex)
+      : null;
 
-  final bool sehirTamamlandi = seviye == kelimeler.length - 1;
-
-  final int kaydedilecekSehir =
-      sehirTamamlandi ? sehirIndex + 1 : sehirIndex;
-
-  final int kaydedilecekSeviye =
-      sehirTamamlandi ? 0 : seviye + 1;
+  // Bir sonraki oynanabilir bölüm yoksa boş bölüm numarasını kaydetme.
+  final kaydedilecekSehir = bolumTamamlandi && sonrakiBolum != null
+      ? sonrakiBolum
+      : sehirIndex;
+  final kaydedilecekSeviye = bolumTamamlandi && sonrakiBolum != null
+      ? 0
+      : (bolumTamamlandi ? seviye : seviye + 1);
 
   try {
-    // Önce cihazın hafızasına kaydet
     final prefs = await SharedPreferences.getInstance();
-
     await prefs.setInt('kelimeYolu_sehirIndex', kaydedilecekSehir);
     await prefs.setInt('kelimeYolu_seviye', kaydedilecekSeviye);
     await prefs.setInt('kelimeYolu_puan', puan);
     await prefs.setInt('kelimeYolu_yildiz', yildiz);
 
-    // Giriş yapılmışsa Supabase hesabına da kaydet
-    if (kullanici != null) {
+    final session = Supabase.instance.client.auth.currentSession;
+    if (session != null) {
       await Supabase.instance.client.from('adana_progress').upsert({
-        'user_id': kullanici.id,
+        'user_id': session.user.id,
         'completed_city': kaydedilecekSehir,
         'completed_level': kaydedilecekSeviye,
         'updated_at': DateTime.now().toIso8601String(),
       });
     }
   } catch (e) {
-    debugPrint('İlerleme kayıt hatası: $e');
+    // Yerel kayıt tamamlandı; bulut senkronu başarısız olsa da oyun sürer.
+    debugPrint('İlerleme kayıt/senkron hatası: $e');
   }
 }
 
 
 
-  void oyunuYenidenBaslat() {
+  Future<void> oyunuYenidenBaslat() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('kelimeYolu_oyunTamamlandi', false);
+    await prefs.setInt('kelimeYolu_sehirIndex', 0);
+    await prefs.setInt('kelimeYolu_seviye', 0);
+    await prefs.setInt('kelimeYolu_puan', 0);
+    if (!mounted) return;
     setState(() {
-  sehirIndex = 0;
-  seviye = 0;
-  puan = 0;
-  oyunBitti = false;
-  yeniSeviye();
-});
+      sehirIndex = 0;
+      seviye = 0;
+      puan = 0;
+      oyunBitti = false;
+      yeniSeviye();
+    });
   }
 
   Widget _oyunYanButonu({
@@ -1431,7 +1468,7 @@ Future<void> ilerlemeyiKaydet() async {
                 ),
                 const SizedBox(height: 15),
                 const Text(
-                  '10 seviyeyi de tamamladın!',
+                  '${kelimeler.length} kelimeyi de tamamladın!',
                   style: TextStyle(fontSize: 18),
                 ),
                 const SizedBox(height: 20),
