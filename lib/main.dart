@@ -39,6 +39,44 @@ class KelimeYoluApp extends StatelessWidget {
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});
 
+  Widget _oyunYanButonu({
+    required IconData ikon,
+    required String baslik,
+    required String alt,
+    required VoidCallback onTap,
+    required bool dar,
+  }) {
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton(
+        onPressed: onTap,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: const Color(0xFF3B087A),
+          foregroundColor: const Color(0xFFFFD54F),
+          padding: EdgeInsets.symmetric(vertical: dar ? 9 : 13, horizontal: 2),
+          elevation: 7,
+          shadowColor: const Color(0xFFB000FF),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(15),
+            side: const BorderSide(color: Color(0xFFE83BFF), width: 1.5),
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(ikon, size: dar ? 21 : 27),
+            const SizedBox(height: 3),
+            Text(baslik, textAlign: TextAlign.center,
+              style: TextStyle(fontSize: dar ? 10 : 12, fontWeight: FontWeight.bold)),
+            if (alt.isNotEmpty)
+              Text(alt, textAlign: TextAlign.center,
+                style: TextStyle(fontSize: dar ? 9 : 11, fontWeight: FontWeight.bold)),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return const AnaSayfa();
@@ -1583,37 +1621,6 @@ Center(
   ],
 ),   
 
-Transform.translate(
-  offset: const Offset(24, 0),
-  child: ElevatedButton.icon(
-    onPressed: yildiz > 0 && !dogruCevap
-        ? ipucuKullan
-        : null,
-    icon: const Icon(Icons.lightbulb_outline),
-    label: const Text('İPUCU KULLAN (1 ⭐)'),
-    style: ElevatedButton.styleFrom(
-  backgroundColor: const Color(0xFF4B087D),
-  foregroundColor: Colors.white,
-  disabledBackgroundColor: const Color(0xFF4B087D),
-  disabledForegroundColor: Colors.white,
-  elevation: 8,
-  shadowColor: const Color(0xFFB000FF),
-  padding: const EdgeInsets.symmetric(
-    horizontal: 28,
-    vertical: 12,
-  ),
-  minimumSize: const Size(0, 42),
-  shape: RoundedRectangleBorder(
-    borderRadius: BorderRadius.circular(30),
-    side: const BorderSide(
-      color: Color(0xFFFFD700),
-      width: 1,
-    ),
-  ),
-),
-  ),
-),
-
               const SizedBox(height: 15),
               LinearProgressIndicator(
                 value: (seviye + 1) / kelimeler.length,
@@ -1693,54 +1700,101 @@ Container(
                   );
                 }),
               ),
-              SizedBox(height: darEkran ? 20 : 32),
-              Container(
-                width: darEkran ? (constraints.maxWidth < 390 ? constraints.maxWidth * 0.82 : 330) : 380,
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: const Color(0xFF21003D),
-                  border: Border.all(color: const Color(0xFFE83BFF), width: 2),
-                  boxShadow: const [
-                    BoxShadow(color: Color(0xFFB000FF), blurRadius: 16),
-                  ],
-                ),
-                child: Wrap(
-                alignment: WrapAlignment.center,
-                spacing: darEkran ? 8 : 10,
-                runSpacing: darEkran ? 8 : 12,
-                children: List.generate(harfler.length, (index) {
-                  bool kullanildi = secilenler.contains(index);
-
-                  return ElevatedButton(
-                    onPressed: kullanildi
-                        ? null
-                        : () => harfSec(index),
- 
-style: ElevatedButton.styleFrom(
-  backgroundColor: const Color(0xFF390875),
-  foregroundColor: Colors.white,
-  elevation: 12,
-  shadowColor: const Color(0xFFB52CFF),
-  minimumSize: Size(darEkran ? 54 : 68, darEkran ? 54 : 68),
-  fixedSize: Size(darEkran ? 54 : 68, darEkran ? 54 : 68),
-  padding: EdgeInsets.zero,
-  shape: const CircleBorder(
-    side: BorderSide(
-      color: Color(0xFFFFD43B),
-      width: 3,
-    ),
-  ),
-  textStyle: const TextStyle(
-    fontSize: 25,
-    fontWeight: FontWeight.bold,
-  ),
-),
-
-                    child: Text(harfler[index]),
-                  );
-                }),
-              ),
+              SizedBox(height: darEkran ? 18 : 28),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  SizedBox(
+                    width: darEkran ? 52 : 68,
+                    child: Column(
+                      children: [
+                        _oyunYanButonu(ikon: Icons.lightbulb, baslik: 'İpucu', alt: '⭐ $yildiz', onTap: ipucuKullan, dar: darEkran),
+                        const SizedBox(height: 12),
+                        _oyunYanButonu(ikon: Icons.text_fields, baslik: 'Harf Aç', alt: '⭐ 3', onTap: ipucuKullan, dar: darEkran),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: LayoutBuilder(
+                      builder: (context, circleConstraints) {
+                        final diameter = circleConstraints.maxWidth.clamp(176.0, darEkran ? 230.0 : 330.0);
+                        final tile = (diameter * 0.235).clamp(40.0, 66.0);
+                        return Center(
+                          child: Container(
+                            width: diameter,
+                            height: diameter,
+                            padding: EdgeInsets.all(darEkran ? 8 : 14),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: const Color(0xFF21003D),
+                              border: Border.all(color: const Color(0xFFE83BFF), width: 2.5),
+                              boxShadow: const [BoxShadow(color: Color(0xFFB000FF), blurRadius: 18, spreadRadius: 2)],
+                            ),
+                            child: Center(
+                              child: Wrap(
+                                alignment: WrapAlignment.center,
+                                spacing: darEkran ? 3 : 8,
+                                runSpacing: darEkran ? 3 : 8,
+                                children: List.generate(harfler.length, (index) {
+                                  final kullanildi = secilenler.contains(index);
+                                  return SizedBox(
+                                    width: tile,
+                                    height: tile,
+                                    child: ElevatedButton(
+                                      onPressed: kullanildi ? null : () => harfSec(index),
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: const Color(0xFFFFC928),
+                                        foregroundColor: const Color(0xFF260044),
+                                        disabledBackgroundColor: const Color(0xFF8A6B9C),
+                                        disabledForegroundColor: Colors.white70,
+                                        elevation: 7,
+                                        padding: EdgeInsets.zero,
+                                        shape: const CircleBorder(side: BorderSide(color: Color(0xFFFFE77A), width: 2)),
+                                        textStyle: TextStyle(fontSize: darEkran ? 20 : 25, fontWeight: FontWeight.w900),
+                                      ),
+                                      child: Text(harfler[index]),
+                                    ),
+                                  );
+                                }),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  SizedBox(
+                    width: darEkran ? 52 : 68,
+                    child: Column(
+                      children: [
+                        _oyunYanButonu(
+                          ikon: Icons.shuffle, baslik: 'Karıştır', alt: '',
+                          onTap: () {
+                            setState(() {
+                              harfler.shuffle();
+                              secilenler.clear();
+                              mesaj = 'Harfler karıştırıldı.';
+                            });
+                          },
+                          dar: darEkran,
+                        ),
+                        const SizedBox(height: 12),
+                        _oyunYanButonu(
+                          ikon: Icons.star, baslik: 'Ekstra', alt: 'Kelime',
+                          onTap: () {
+                            setState(() {
+                              secilenler.clear();
+                              mesaj = 'Bonus kelime oluşturmak için harfleri seç!';
+                            });
+                          },
+                          dar: darEkran,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 18),
               Text(
