@@ -665,98 +665,13 @@ if (Supabase.instance.client.auth.currentSession == null)
                                     ),
                                   ),
                                   
-onPressed: () async {
-  final kullaniciController = TextEditingController();
-  final sifreController = TextEditingController();
-
-  final bilgiler = await showDialog<List<String>>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      title: const Text('Oyuncu Girişi'),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TextField(
-            controller: kullaniciController,
-            autofillHints: const [],
-            enableSuggestions: false,
-            decoration: const InputDecoration(   
-            hintText: 'Kullanıcı adı',
-            ),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: sifreController,
-            obscureText: true,
-            decoration: const InputDecoration(
-              labelText: 'Şifre',
-            ),
-          ),
-        ],
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext),
-          child: const Text('İptal'),
-        ),
-        ElevatedButton(
-          onPressed: () {
-            Navigator.pop(dialogContext, [
-              kullaniciController.text.trim().toLowerCase(),
-              sifreController.text,
-            ]);
-          },
-          child: const Text('Giriş Yap'),
-        ),
-      ],
+onPressed: () {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (_) => const OyunSayfasi(),
     ),
   );
-
-  kullaniciController.dispose();
-  sifreController.dispose();
-
-  if (bilgiler == null) return;
-
-  final kullaniciAdi = bilgiler[0];
-  final sifre = bilgiler[1];
-
-  if (kullaniciAdi.isEmpty || sifre.isEmpty) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Kullanıcı adı ve şifre gerekli.')),
-    );
-    return;
-  }
-
-  final kod = kullaniciAdi.codeUnits
-      .map((c) => c.toRadixString(16).padLeft(2, '0'))
-      .join('-');
-
-  final email = 'u$kod@kelimeyolu.app';
-
-  try {
-    await Supabase.instance.client.auth.signInWithPassword(
-      email: email,
-      password: sifre,
-    );
-
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('oyuncuAdi', kullaniciAdi);
-
-    if (!context.mounted) return;
-
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => const OyunSayfasi(),
-      ),
-    );
-  } catch (e) {
-    if (!context.mounted) return;
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Giriş başarısız: $e')),
-    );
-  }
 },
 
                                   icon: const Icon(Icons.play_arrow),
@@ -1013,29 +928,66 @@ void initState() {
 }
 
 Future<void> ilerlemeyiYukle() async {
-  final kullanici = Supabase.instance.client.auth.currentUser;
-
-  if (kullanici == null) return;
-
   try {
+    // Önce cihazdaki kayıtlı ilerlemeyi yükle
+    final prefs = await SharedPreferences.getInstance();
+
+    int kayitliSehir =
+        prefs.getInt('kelimeYolu_sehirIndex') ?? 0;
+
+    int kayitliSeviye =
+        prefs.getInt('kelimeYolu_seviye') ?? 0;
+
+    int kayitliPuan =
+        prefs.getInt('kelimeYolu_puan') ?? 0;
+
+    int kayitliYildiz =
+        prefs.getInt('kelimeYolu_yildiz') ?? 0;
+
+    // Şehir sınırını kontrol et
+    kayitliSehir = kayitliSehir.clamp(
+      0,
+      sehirBolumleri.length - 1,
+    );
+
+    setState(() {
+      sehirIndex = kayitliSehir;
+      seviye = kayitliSeviye;
+      puan = kayitliPuan;
+      yildiz = kayitliYildiz;
+      yeniSeviye();
+    });
+
+    // Kullanıcı giriş yapmamışsa yerel kayıt yeterli
+    final kullanici =
+        Supabase.instance.client.auth.currentUser;
+
+    if (kullanici == null) return;
+
+    // Giriş yapılmışsa Supabase kaydını kontrol et
     final kayit = await Supabase.instance.client
-     .from('adana_progress')
-.select('completed_level, completed_city')
-.eq('user_id', kullanici.id)
+        .from('adana_progress')
+        .select('completed_level, completed_city')
+        .eq('user_id', kullanici.id)
         .maybeSingle();
 
     if (kayit == null || !mounted) return;
 
-    final kayitliSeviye = kayit['completed_level'] as int;
+    final sunucuSeviye =
+        kayit['completed_level'] as int;
 
-final kayitliSehir = kayit['completed_city'] as int? ?? 0;
+    final sunucuSehir =
+        kayit['completed_city'] as int? ?? 0;
 
     setState(() {
-  sehirIndex = kayitliSehir;
-  seviye = kayitliSeviye;
+      sehirIndex = sunucuSehir.clamp(
+        0,
+        sehirBolumleri.length - 1,
+      );
 
-  yeniSeviye();
-});
+      seviye = sunucuSeviye;
+      yeniSeviye();
+    });
 
   } catch (e) {
     debugPrint('İlerleme yükleme hatası: $e');
@@ -1273,10 +1225,9 @@ await ilerlemeyiKaydet();
   });
 }
 
+
 Future<void> ilerlemeyiKaydet() async {
   final kullanici = Supabase.instance.client.auth.currentUser;
-
-  if (kullanici == null) return;
 
   final bool sehirTamamlandi = seviye == kelimeler.length - 1;
 
@@ -1287,16 +1238,28 @@ Future<void> ilerlemeyiKaydet() async {
       sehirTamamlandi ? 0 : seviye + 1;
 
   try {
-    await Supabase.instance.client.from('adana_progress').upsert({
-      'user_id': kullanici.id,
-      'completed_city': kaydedilecekSehir,
-      'completed_level': kaydedilecekSeviye,
-      'updated_at': DateTime.now().toIso8601String(),
-    });
+    // Önce cihazın hafızasına kaydet
+    final prefs = await SharedPreferences.getInstance();
+
+    await prefs.setInt('kelimeYolu_sehirIndex', kaydedilecekSehir);
+    await prefs.setInt('kelimeYolu_seviye', kaydedilecekSeviye);
+    await prefs.setInt('kelimeYolu_puan', puan);
+    await prefs.setInt('kelimeYolu_yildiz', yildiz);
+
+    // Giriş yapılmışsa Supabase hesabına da kaydet
+    if (kullanici != null) {
+      await Supabase.instance.client.from('adana_progress').upsert({
+        'user_id': kullanici.id,
+        'completed_city': kaydedilecekSehir,
+        'completed_level': kaydedilecekSeviye,
+        'updated_at': DateTime.now().toIso8601String(),
+      });
+    }
   } catch (e) {
     debugPrint('İlerleme kayıt hatası: $e');
   }
 }
+
 
 
   void oyunuYenidenBaslat() {
