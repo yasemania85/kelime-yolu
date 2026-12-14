@@ -1714,14 +1714,16 @@ class SehirlerSayfasi extends StatelessWidget {
 return Card(
   color: const Color(0xFF321052),
   child: ListTile(
-    onTap: () {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => const OyunSayfasi(),
-        ),
-      );
-    },
+    onTap: index == 0
+        ? () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const OyunSayfasi(),
+              ),
+            );
+          }
+        : null,
 
               leading: CircleAvatar(
                 backgroundColor: const Color(0xFFFFCC28),
@@ -1735,7 +1737,7 @@ return Card(
                 ),
               ),
               subtitle: Text(
-                '${sehir.kelimeler.length} kelimelik şehir bölümü',
+                index == 0 ? '20 soruluk genel kültür bölümü' : 'Yeni kelimeler hazırlanıyor',
                 style: const TextStyle(color: Colors.white70),
               ),
               trailing: const Icon(
