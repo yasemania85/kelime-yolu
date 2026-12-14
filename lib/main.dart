@@ -39,45 +39,7 @@ class KelimeYoluApp extends StatelessWidget {
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});
 
-  Widget _oyunYanButonu({
-    required IconData ikon,
-    required String baslik,
-    required String alt,
-    required VoidCallback onTap,
-    required bool dar,
-  }) {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton(
-        onPressed: onTap,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF3B087A),
-          foregroundColor: const Color(0xFFFFD54F),
-          padding: EdgeInsets.symmetric(vertical: dar ? 9 : 13, horizontal: 2),
-          elevation: 7,
-          shadowColor: const Color(0xFFB000FF),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(15),
-            side: const BorderSide(color: Color(0xFFE83BFF), width: 1.5),
-          ),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(ikon, size: dar ? 21 : 27),
-            const SizedBox(height: 3),
-            Text(baslik, textAlign: TextAlign.center,
-              style: TextStyle(fontSize: dar ? 10 : 12, fontWeight: FontWeight.bold)),
-            if (alt.isNotEmpty)
-              Text(alt, textAlign: TextAlign.center,
-                style: TextStyle(fontSize: dar ? 9 : 11, fontWeight: FontWeight.bold)),
-          ],
-        ),
-      ),
-    );
-  }
-
-  @override
+ @override
   Widget build(BuildContext context) {
     return const AnaSayfa();
   }
@@ -1402,6 +1364,45 @@ Future<void> ilerlemeyiKaydet() async {
   yeniSeviye();
 });
   }
+
+  Widget _oyunYanButonu({
+    required IconData ikon,
+    required String baslik,
+    required String alt,
+    required VoidCallback onTap,
+    required bool dar,
+  }) {
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton(
+        onPressed: onTap,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: const Color(0xFF3B087A),
+          foregroundColor: const Color(0xFFFFD54F),
+          padding: EdgeInsets.symmetric(vertical: dar ? 9 : 13, horizontal: 2),
+          elevation: 7,
+          shadowColor: const Color(0xFFB000FF),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(15),
+            side: const BorderSide(color: Color(0xFFE83BFF), width: 1.5),
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(ikon, size: dar ? 21 : 27),
+            const SizedBox(height: 3),
+            Text(baslik, textAlign: TextAlign.center,
+              style: TextStyle(fontSize: dar ? 10 : 12, fontWeight: FontWeight.bold)),
+            if (alt.isNotEmpty)
+              Text(alt, textAlign: TextAlign.center,
+                style: TextStyle(fontSize: dar ? 9 : 11, fontWeight: FontWeight.bold)),
+          ],
+        ),
+      ),
+    );
+  }
+
 
   @override
   Widget build(BuildContext context) {
