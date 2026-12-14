@@ -2208,6 +2208,32 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
     await _ilerlemeyiYukle();
   }
 
+  IconData _bolumIkonu(int index) {
+    const ikonlar = <IconData>[
+      Icons.auto_stories_rounded,
+      Icons.location_city_rounded,
+      Icons.account_balance_rounded,
+      Icons.castle_rounded,
+      Icons.landscape_rounded,
+      Icons.temple_buddhist_rounded,
+      Icons.museum_rounded,
+      Icons.terrain_rounded,
+      Icons.water_rounded,
+      Icons.forest_rounded,
+      Icons.sailing_rounded,
+      Icons.flight_rounded,
+      Icons.rocket_launch_rounded,
+      Icons.science_rounded,
+      Icons.sports_soccer_rounded,
+      Icons.palette_rounded,
+      Icons.theater_comedy_rounded,
+      Icons.restaurant_rounded,
+      Icons.factory_rounded,
+      Icons.explore_rounded,
+    ];
+    return ikonlar[index % ikonlar.length];
+  }
+
   Widget _bolumKarti(int index) {
     final bolum = index < sehirBolumleri.length
         ? sehirBolumleri[index]
@@ -2216,7 +2242,6 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
     final oynanabilir = _bolumOynanabilir(index);
     final aktif = index == _aktifBolumIndex && oynanabilir && !tamamlandi;
     final kilitli = !tamamlandi && !aktif;
-    final baslik = bolum?.ad ?? 'Yeni bölüm';
     final toplamSoru = bolum?.kelimeler.length ?? 20;
     final ilerleme = tamamlandi
         ? toplamSoru
@@ -2230,6 +2255,16 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
             ? const Color(0xFFE83BFF)
             : const Color(0xFF85709A);
 
+    const gorselRenkleri = <List<Color>>[
+      [Color(0xFF5420B8), Color(0xFF172C88)],
+      [Color(0xFF8A2C91), Color(0xFF263A9A)],
+      [Color(0xFF9A5424), Color(0xFF49216F)],
+      [Color(0xFF245B9C), Color(0xFF34206F)],
+      [Color(0xFF176C79), Color(0xFF29206F)],
+      [Color(0xFF6B328D), Color(0xFF1D347B)],
+    ];
+    final gorselRengi = gorselRenkleri[index % gorselRenkleri.length];
+
     return GestureDetector(
       onTap: aktif ? _aktifBolumuAc : null,
       child: AnimatedContainer(
@@ -2239,11 +2274,8 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
           color: kilitli
               ? const Color(0xFF21152F)
               : const Color(0xFF321052),
-          borderRadius: BorderRadius.circular(19),
-          border: Border.all(
-            color: vurgu,
-            width: aktif ? 3 : 2,
-          ),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: vurgu, width: tamamlandi ? 2.5 : 2),
           boxShadow: [
             if (aktif)
               BoxShadow(
@@ -2275,8 +2307,8 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
                   ),
                 ),
                 Container(
-                  width: 29,
-                  height: 29,
+                  width: 30,
+                  height: 30,
                   decoration: BoxDecoration(
                     color: tamamlandi
                         ? const Color(0xFF18B957)
@@ -2300,104 +2332,112 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
             ),
             const SizedBox(height: 7),
             Expanded(
-              child: Container(
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: kilitli
-                        ? const [
-                            Color(0xFF51485B),
-                            Color(0xFF292331),
-                          ]
-                        : const [
-                            Color(0xFF5210A4),
-                            Color(0xFF101A65),
-                          ],
-                  ),
-                ),
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Icon(
-                      index == 0
-                          ? Icons.auto_stories_rounded
-                          : index == 1
-                              ? Icons.location_city_rounded
-                              : Icons.explore_rounded,
-                      size: 62,
-                      color: kilitli
-                          ? Colors.white24
-                          : const Color(0xFFFFD45C),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(15),
+                child: Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: kilitli
+                          ? const [
+                              Color(0xFF51485B),
+                              Color(0xFF292331),
+                            ]
+                          : gorselRengi,
                     ),
-                    if (kilitli)
-                      Container(
-                        decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.32),
-                          borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Positioned(
+                        top: -22,
+                        right: -18,
+                        child: Container(
+                          width: 105,
+                          height: 105,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.white.withOpacity(0.07),
+                          ),
                         ),
                       ),
-                  ],
+                      Positioned(
+                        bottom: -34,
+                        left: -16,
+                        child: Container(
+                          width: 120,
+                          height: 120,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: const Color(0xFFFFD45C).withOpacity(0.10),
+                          ),
+                        ),
+                      ),
+                      Icon(
+                        _bolumIkonu(index),
+                        size: 66,
+                        color: kilitli
+                            ? Colors.white24
+                            : const Color(0xFFFFD45C),
+                        shadows: [
+                          Shadow(
+                            color: Colors.black.withOpacity(0.28),
+                            blurRadius: 12,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                      ),
+                      if (kilitli)
+                        Positioned.fill(
+                          child: Container(
+                            color: Colors.black.withOpacity(0.30),
+                            child: const Center(
+                              child: Icon(
+                                Icons.lock_rounded,
+                                size: 35,
+                                color: Colors.white38,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),
-            const SizedBox(height: 7),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
-              decoration: BoxDecoration(
-                color: kilitli
-                    ? const Color(0xFF51485B)
-                    : const Color(0xFFFFC928),
-                borderRadius: BorderRadius.circular(9),
-              ),
-              child: Text(
-                baslik,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: kilitli
-                      ? Colors.white70
-                      : const Color(0xFF321052),
-                  fontSize: 12,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-            ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(
                   Icons.star_rounded,
                   color: kilitli ? Colors.white38 : const Color(0xFFFFC928),
-                  size: 17,
+                  size: 19,
                 ),
-                const SizedBox(width: 3),
+                const SizedBox(width: 4),
                 Text(
                   '$ilerleme / $toplamSoru',
                   style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
-                    fontSize: 12,
+                    fontSize: 13,
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 7),
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 7),
+              padding: const EdgeInsets.symmetric(vertical: 8),
               decoration: BoxDecoration(
                 color: tamamlandi
                     ? const Color(0xFF17A94C)
                     : aktif
                         ? const Color(0xFFFFC928)
                         : const Color(0xFF51485B),
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(22),
               ),
               child: Text(
                 tamamlandi
