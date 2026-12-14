@@ -1421,10 +1421,10 @@ Future<void> ilerlemeyiKaydet() async {
     }
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F6FF),
-    
+      backgroundColor: const Color(0xFF100020),
+
 appBar: AppBar(
-  backgroundColor: const Color(0xFFF4F6FF),
+  backgroundColor: const Color(0xFF100020),
   elevation: 0,
   centerTitle: false,
   leading: IconButton(
@@ -1461,10 +1461,14 @@ appBar: AppBar(
 ),
 
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            children: [
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final darEkran = constraints.maxWidth < 600;
+            return SingleChildScrollView(
+              padding: EdgeInsets.all(darEkran ? 12 : 20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
            Row(
   mainAxisAlignment: MainAxisAlignment.spaceBetween,
   children: [
@@ -1616,7 +1620,7 @@ Transform.translate(
                 minHeight: 9,
                 borderRadius: BorderRadius.circular(10),
               ),
-              const SizedBox(height: 40),
+              SizedBox(height: darEkran ? 18 : 30),
 
 Container(
   width: double.infinity,
@@ -1655,16 +1659,16 @@ Container(
   ),
 ),
 
-              const SizedBox(height: 35),
+              SizedBox(height: darEkran ? 18 : 28),
               Wrap(
                 alignment: WrapAlignment.center,
-                spacing: 7,
+                spacing: darEkran ? 5 : 7,
                 children: List.generate(cevap.length, (index) {
                   return GestureDetector(
                     onTap: () => harfGeriAl(index),
                     child: Container(
-                      width: 52,
-                      height: 58,
+                      width: darEkran ? (constraints.maxWidth / (cevap.length > 8 ? 9 : cevap.length + 1)).clamp(30.0, 52.0) : 52,
+                      height: darEkran ? 50 : 58,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: Colors.white,
@@ -1689,11 +1693,22 @@ Container(
                   );
                 }),
               ),
-              const SizedBox(height: 40),
-              Wrap(
+              SizedBox(height: darEkran ? 20 : 32),
+              Container(
+                width: darEkran ? (constraints.maxWidth < 390 ? constraints.maxWidth * 0.82 : 330) : 380,
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: const Color(0xFF21003D),
+                  border: Border.all(color: const Color(0xFFE83BFF), width: 2),
+                  boxShadow: const [
+                    BoxShadow(color: Color(0xFFB000FF), blurRadius: 16),
+                  ],
+                ),
+                child: Wrap(
                 alignment: WrapAlignment.center,
-                spacing: 10,
-                runSpacing: 12,
+                spacing: darEkran ? 8 : 10,
+                runSpacing: darEkran ? 8 : 12,
                 children: List.generate(harfler.length, (index) {
                   bool kullanildi = secilenler.contains(index);
 
@@ -1726,7 +1741,8 @@ style: ElevatedButton.styleFrom(
                   );
                 }),
               ),
-              const SizedBox(height: 25),
+              ),
+              const SizedBox(height: 18),
               Text(
                 mesaj,
                 textAlign: TextAlign.center,
@@ -1779,8 +1795,10 @@ const SizedBox(height: 12),
   icon: const Icon(Icons.home_outlined),
   label: const Text('ANA MENÜYE DÖN'),
 ),
-            ],
-          ),
+                ],
+              ),
+            );
+          },
         ),
       ),
     );
