@@ -2651,6 +2651,8 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
             ),
     );
   }
+}
+
 
 class BolumManzaraPainter extends CustomPainter {
   const BolumManzaraPainter({
@@ -2936,4 +2938,3 @@ class BolumManzaraPainter extends CustomPainter {
       oldDelegate.index != index || oldDelegate.kilitli != kilitli;
 }
 
-}
