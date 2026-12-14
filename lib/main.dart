@@ -540,6 +540,8 @@ class _AnaSayfaState extends State<AnaSayfa> {
         ],
       ),
     );
+  }
+
   @override
   Widget build(BuildContext context) {
 
