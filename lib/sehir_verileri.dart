@@ -59,7 +59,7 @@ const List<SehirBolumu> sehirBolumleri = [
     ],
   ),
   SehirBolumu(
-    ad: 'Adana',
+    ad: 'Genel Kültür',
     kelimeler: [
       'BURSA',
       'ERZURUM',
