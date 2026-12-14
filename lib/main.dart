@@ -369,6 +369,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
   static const int _toplamBolumSayisi = 81;
   int _aktifBolumIndex = 0;
   int _tamamlananBolumSayisi = 0;
+  int _anaEkranPuan = 0;
 
   @override
   void initState() {
@@ -387,6 +388,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
     try {
       final prefs = await SharedPreferences.getInstance();
       final kayitliIndex = prefs.getInt('kelimeYolu_sehirIndex') ?? 0;
+      final kayitliPuan = prefs.getInt('enYuksekPuan') ?? 0;
       final tamamlananKaydi = prefs.getInt('kelimeYolu_tamamlananBolum') ?? 0;
       final tamamlanan = tamamlananKaydi > kayitliIndex
           ? tamamlananKaydi
@@ -406,6 +408,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
       setState(() {
         _aktifBolumIndex = hedefIndex;
         _tamamlananBolumSayisi = tamamlanan;
+        _anaEkranPuan = kayitliPuan;
       });
     } catch (e) {
       debugPrint('Ana ekran bölüm bilgisi yüklenemedi: $e');
@@ -607,7 +610,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
                             final isim = kayitliIsim.trim().isNotEmpty
                                 ? kayitliIsim.trim()
                                 : 'Oyuncu';
-                                final puan = prefs?.getInt('enYuksekPuan') ?? 0;
+
 
 
 return Container(
@@ -671,15 +674,15 @@ Expanded(
         child: Row(
           children: [
             CircleAvatar(
-              radius: mobil ? 19 : 25,
+              radius: mobil ? 16 : 25,
               backgroundColor: mor,
               child: Icon(
                 Icons.person,
                 color: Colors.white,
-                size: mobil ? 23 : 30,
+                size: mobil ? 19 : 30,
               ),
             ),
-            const SizedBox(width: 8),
+            SizedBox(width: mobil ? 6 : 8),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -689,7 +692,7 @@ Expanded(
                     'Merhaba,',
                     style: TextStyle(
                       color: Colors.white70,
-                      fontSize: mobil ? 11 : 14,
+                      fontSize: mobil ? 9 : 14,
                     ),
                   ),
                   Text(
@@ -697,7 +700,7 @@ Expanded(
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: mobil ? 14 : 19,
+                      fontSize: mobil ? 12 : 19,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -722,18 +725,6 @@ if (Supabase.instance.client.auth.currentSession == null)
     ),
   ),
                 ],
-              ),
-            ),
-            const Icon(
-              Icons.star,
-              color: Colors.amber,
-            ),
-            const SizedBox(width: 4),
-            Text(
-              '$puan',
-              style: const TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
               ),
             ),
           ],
@@ -795,13 +786,52 @@ if (Supabase.instance.client.auth.currentSession == null)
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text(
-                                'OYUN BÖLÜMLERİ',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w900,
-                                ),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      'OYUN BÖLÜMLERİ',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: mobil ? 16 : 18,
+                                        fontWeight: FontWeight.w900,
+                                      ),
+                                    ),
+                                  ),
+                                  Container(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: mobil ? 10 : 13,
+                                      vertical: mobil ? 6 : 8,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFF3B145F),
+                                      borderRadius: BorderRadius.circular(22),
+                                      border: Border.all(
+                                        color: const Color(0xFFFFC928),
+                                        width: 1.3,
+                                      ),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        const Icon(
+                                          Icons.star_rounded,
+                                          color: Color(0xFFFFC928),
+                                          size: 19,
+                                        ),
+                                        const SizedBox(width: 4),
+                                        Text(
+                                          '$_anaEkranPuan',
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.w900,
+                                            fontSize: mobil ? 13 : 15,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
                               ),
                               const SizedBox(height: 12),
                               _bolumKart(
