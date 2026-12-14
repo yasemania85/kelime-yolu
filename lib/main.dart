@@ -30,7 +30,7 @@ class KelimeYoluApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const AuthGate(),
+      home: const AnaSayfa(),
     );
   }
 }
@@ -41,16 +41,7 @@ class AuthGate extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final client = Supabase.instance.client;
-    return StreamBuilder<AuthState>(
-      stream: client.auth.onAuthStateChange,
-      builder: (context, snapshot) {
-        if (client.auth.currentSession != null) {
-          return const AnaSayfa();
-        }
-        return const AuthScreen();
-      },
-    );
+    return const AnaSayfa();
   }
 }
 
@@ -76,36 +67,7 @@ class _AuthScreenState extends State<AuthScreen> {
     super.dispose();
   }
 
-  Future<void> _signInWithGoogle() async {
-    setState(() {
-      _isLoading = true;
-      _message = null;
-    });
-
-    try {
-      await Supabase.instance.client.auth.signInWithOAuth(
-        OAuthProvider.google,
-        redirectTo: Uri.base.origin,
-      );
-    } on AuthException catch (error) {
-      if (mounted) {
-        setState(() {
-          _message = error.message;
-          _isError = true;
-        });
-      }
-    } catch (_) {
-      if (mounted) {
-        setState(() {
-          _message = 'Google ile giriş başlatılamadı. Lütfen tekrar dene.';
-          _isError = true;
-        });
-      }
-    } finally {
-      if (mounted) setState(() => _isLoading = false);
-    }
-  }
-
+ 
 
 Future<void> _submit() async {
   final kullaniciAdi =
@@ -124,7 +86,7 @@ Future<void> _submit() async {
       .map((c) => c.toRadixString(16).padLeft(2, '0'))
       .join('-');
 
-  final email = '$kod@kelimeyolu.app';
+  final email = 'u$kod@kelimeyolu.app';
 
   setState(() {
     _isLoading = true;
@@ -143,7 +105,7 @@ Future<void> _submit() async {
       if (response.session == null && mounted) {
         setState(() {
           _message =
-              'Kayıt alındı. E-posta doğrulama ayarını kontrol edin.';
+         _message = 'Kayıt oluşturuldu ancak oturum açılamadı. Lütfen tekrar giriş yap.';    
           _isError = false;
         });
       }
@@ -153,6 +115,18 @@ Future<void> _submit() async {
         password: sifre,
       );
     }
+    final session =
+    Supabase.instance.client.auth.currentSession;
+
+if (mounted && session != null) {
+  final prefs = await SharedPreferences.getInstance();
+
+  await prefs.setString('oyuncuAdi', kullaniciAdi);
+
+  if (!mounted) return;
+
+  Navigator.of(context).pop();
+}
   } on AuthException catch (e) {
   if (mounted) {
     setState(() {
@@ -173,7 +147,6 @@ Future<void> _submit() async {
       _isError = true;
     });
   }
-}
   } catch (e) {
     if (mounted) {
       setState(() {
@@ -191,107 +164,191 @@ Future<void> _submit() async {
 }
 
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFF16072F),
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: Card(
-                elevation: 0,
-                color: const Color(0xFF2B1052),
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.auto_awesome, size: 64, color: Color(0xFF536DFE)),
-                      const SizedBox(height: 12),
-                      const Text(
-                        'KELİME YOLU',
-                        style: TextStyle(fontSize: 27, fontWeight: FontWeight.bold, color: Color(0xFF26356D)),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        _isSignUp ? 'Yeni oyuncu hesabı oluştur' : 'Hesabına giriş yap',
-                        style: const TextStyle(fontSize: 17),
-                      ),
-                      const SizedBox(height: 24),
-                      TextField(
-                        controller: _emailController,
-                        keyboardType: TextInputType.emailAddress,
-                        autofillHints: const [AutofillHints.email],
-                        decoration: const InputDecoration(
-                          labelText: 'E-posta',
-                          border: OutlineInputBorder(),
-                          prefixIcon: Icon(Icons.email_outlined),
-                        ),
-                      ),
-                      const SizedBox(height: 14),
-                      TextField(
-                        controller: _passwordController,
-                        obscureText: true,
-                        autofillHints: const [AutofillHints.password],
-                        decoration: const InputDecoration(
-                          labelText: 'Şifre (en az 6 karakter)',
-                          border: OutlineInputBorder(),
-                          prefixIcon: Icon(Icons.lock_outline),
-                        ),
-                        onSubmitted: (_) => _isLoading ? null : _submit(),
-                      ),
-                      if (_message != null) ...[
-                        const SizedBox(height: 14),
-                        Text(
-                          _message!,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(color: _isError ? Colors.red : Colors.green),
-                        ),
-                      ],
-                      const SizedBox(height: 20),
-                      SizedBox(
-                        width: double.infinity,
-                        height: 50,
-                        child: ElevatedButton(
-                          onPressed: _isLoading ? null : _submit,
-                          child: _isLoading
-                              ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2))
-                              : Text(_isSignUp ? 'KAYIT OL' : 'GİRİŞ YAP'),
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      SizedBox(
-                        width: double.infinity,
-                        height: 50,
-                        child: OutlinedButton.icon(
-                          onPressed: _isLoading ? null : _signInWithGoogle,
-                          icon: const Icon(Icons.login),
-                          label: const Text('GOOGLE İLE GİRİŞ YAP'),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      TextButton(
-                        onPressed: _isLoading
-                            ? null
-                            : () => setState(() {
-                                  _isSignUp = !_isSignUp;
-                                  _message = null;
-                                }),
-                        child: Text(_isSignUp ? 'Zaten hesabın var mı? Giriş yap' : 'Hesabın yok mu? Kayıt ol'),
-                      ),
-                    ],
+
+@override
+Widget build(BuildContext context) {
+  return Dialog(
+    backgroundColor: Colors.transparent,
+    insetPadding: const EdgeInsets.symmetric(horizontal: 20),
+    child: Container(
+      constraints: const BoxConstraints(maxWidth: 400),
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        color: const Color(0xFF26094A),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(
+          color: const Color(0xFFFFD12E),
+          width: 2,
+        ),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0xAA9B20FF),
+            blurRadius: 25,
+            spreadRadius: 3,
+          ),
+        ],
+      ),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(
+                  Icons.person,
+                  color: Colors.white,
+                  size: 28,
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  _isSignUp ? 'Kayıt Ol' : 'Giriş Yap',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
                   ),
+                ),
+                const Spacer(),
+                IconButton(
+                  onPressed: () => Navigator.pop(context),
+                  icon: const Icon(
+                    Icons.close,
+                    color: Colors.white,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+
+            Row(
+              children: [
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: () {
+                      setState(() {
+                        _isSignUp = false;
+                        _message = null;
+                      });
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: !_isSignUp
+                          ? const Color(0xFFFFD12E)
+                          : const Color(0xFF42166D),
+                      foregroundColor: Colors.white,
+                    ),
+                    child: const Text('Giriş'),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: () {
+                      setState(() {
+                        _isSignUp = true;
+                        _message = null;
+                      });
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: _isSignUp
+                          ? const Color(0xFFFFD12E)
+                          : const Color(0xFF42166D),
+                      foregroundColor: Colors.white,
+                    ),
+                    child: const Text('Kayıt Ol'),
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 16),
+
+            TextField(
+              controller: _emailController,
+              keyboardType: TextInputType.text,
+              textCapitalization: TextCapitalization.none,
+              autocorrect: false,
+              decoration: InputDecoration(
+                hintText: 'Kullanıcı Adı (Nickname)',
+                prefixIcon: const Icon(
+                  Icons.person,
+                  color: Colors.white70,
+                ),
+                filled: true,
+                fillColor: const Color(0xFF48177A),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
                 ),
               ),
             ),
-          ),
+
+            const SizedBox(height: 12),
+
+            TextField(
+              controller: _passwordController,
+              obscureText: true,
+              autofillHints: const [AutofillHints.password],
+              onSubmitted: (_) =>
+                  _isLoading ? null : _submit(),
+              decoration: InputDecoration(
+                hintText: 'Şifre',
+                prefixIcon: const Icon(
+                  Icons.lock,
+                  color: Colors.white70,
+                ),
+                filled: true,
+                fillColor: const Color(0xFF48177A),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+
+            if (_message != null) ...[
+              const SizedBox(height: 12),
+              Text(
+                _message!,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: _isError
+                      ? Colors.redAccent
+                      : Colors.greenAccent,
+                ),
+              ),
+            ],
+
+            const SizedBox(height: 20),
+
+            SizedBox(
+              width: double.infinity,
+              height: 50,
+              child: ElevatedButton(
+                onPressed: _isLoading ? null : _submit,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFFFFD12E),
+                  foregroundColor: const Color(0xFF321052),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                ),
+                child: _isLoading
+                    ? const CircularProgressIndicator()
+                    : Text(
+                        _isSignUp ? 'KAYIT OL  ›' : 'GİRİŞ YAP  ›',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
+              ),
+            ),
+          ],
         ),
       ),
-    );
-  }
+    ),
+  );
+}
+  
 }
 
 
@@ -366,10 +423,11 @@ class AnaSayfa extends StatelessWidget {
                           future: SharedPreferences.getInstance(),
                           builder: (context, snapshot) {
                             final prefs = snapshot.data;
-                            final isim =
-                                prefs?.getString('oyuncuAdi') ?? 'Oyuncu';
-                            final puan =
-                                prefs?.getInt('enYuksekPuan') ?? 0;
+                            final kayitliIsim = prefs?.getString('oyuncuAdi') ?? '';
+                            final isim = kayitliIsim.trim().isNotEmpty
+                                ? kayitliIsim.trim()
+                                : 'Oyuncu';
+                                final puan = prefs?.getInt('enYuksekPuan') ?? 0;
 
 
 return Container(
@@ -463,30 +521,26 @@ Expanded(
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  OutlinedButton(
-  onPressed: () async {
-    await Supabase.instance.client.auth.signOut();
-  },
-  style: OutlinedButton.styleFrom(
-    foregroundColor: Colors.white,
-    side: const BorderSide(color: Colors.purpleAccent),
-    padding: const EdgeInsets.symmetric(
-      horizontal: 12,
-      vertical: 3,
-    ),
-    minimumSize: const Size(0, 28),
-    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-  ),
-  child: const Text(
-    'ÇIKIŞ',
-    style: TextStyle(
-      fontSize: 11,
-      fontWeight: FontWeight.bold,
-    ),
-  ),
-),  
+                  
                 const SizedBox(height: 5),
-
+if (Supabase.instance.client.auth.currentSession == null)
+  TextButton(
+   onPressed: () {
+  showDialog(
+    context: context,
+    barrierDismissible: true,
+   builder: (context) => const AuthScreen(), 
+  );
+}, 
+    child: const Text(
+      'GİRİŞ YAP',
+      style: TextStyle(
+        color: Colors.amber,
+        fontWeight: FontWeight.bold,
+        fontSize: 12,
+      ),
+    ),
+  ),
                 ],
               ),
             ),
@@ -624,9 +678,10 @@ onPressed: () async {
         children: [
           TextField(
             controller: kullaniciController,
-            decoration: const InputDecoration(
-              labelText: 'Kullanıcı adı',
-              hintText: 'yasemania',
+            autofillHints: const [],
+            enableSuggestions: false,
+            decoration: const InputDecoration(   
+            hintText: 'Kullanıcı adı',
             ),
           ),
           const SizedBox(height: 12),
@@ -1354,36 +1409,122 @@ appBar: AppBar(
           padding: const EdgeInsets.all(20),
           child: Column(
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'SEVİYE ${seviye + 1} / ${kelimeler.length}',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 17,
-                    ),
-                  ),
-                  Text(
-                  '⭐ İPUCU: $yildiz',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 19,
-  color: Color(0xFFFFC928),
-                    ),
-                  ),
-                 Text(
-  'PUAN: $puan',
-  style: const TextStyle(
-    fontWeight: FontWeight.bold,
-    fontSize: 17,
-    color: Color(0xFF536DFE),
-  ),
-), 
-                ],
-              ),
+           Row(
+  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  children: [
+    // SOL: SEVİYE
+    Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 14,
+        vertical: 8,
+      ),
+      decoration: BoxDecoration(
+        color: const Color(0xFF260044),
+        borderRadius: BorderRadius.circular(25),
+        border: Border.all(
+          color: const Color(0xFFFFD21F),
+          width: 1.5,
+        ),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0xFFB000FF),
+            blurRadius: 8,
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(
+            Icons.layers,
+            color: Color(0xFFFFD21F),
+            size: 20,
+          ),
+          const SizedBox(width: 6),
+          Text(
+            'SEVİYE ${seviye + 1} / ${kelimeler.length}',
+            style: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+              fontSize: 15,
+            ),
+          ),
+        ],
+      ),
+    ),
 
+    // ORTA: İPUCU
 Center(
+  child: Transform.translate(
+  offset: const Offset(-25, 0),
+  child: Row(
+    mainAxisSize: MainAxisSize.min,
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+      const Icon(
+        Icons.lightbulb,
+        color: Color(0xFFFFD21F),
+        size: 22,
+      ),
+      const SizedBox(width: 6),
+      Text(
+        'İPUCU: $yildiz',
+        style: const TextStyle(
+          color: Color(0xFF3155D9),
+          fontSize: 17,
+          fontWeight: FontWeight.bold,
+  ),
+  ), // Text kapanışı  // Text kapanışıF
+],   // children kapanışı
+),   // Row kapanışı
+),   // Transform.translate kapanışı
+), // Center kapanışı  // Center kapanışı
+
+    // SAĞ: PUAN
+    Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 14,
+        vertical: 8,
+      ),
+      decoration: BoxDecoration(
+        color: const Color(0xFF260044),
+        borderRadius: BorderRadius.circular(25),
+        border: Border.all(
+          color: const Color(0xFFFFD21F),
+          width: 1.5,
+        ),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0xFFB000FF),
+            blurRadius: 8,
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(
+            Icons.star,
+            color: Color(0xFFFFD21F),
+            size: 21,
+          ),
+          const SizedBox(width: 5),
+          Text(
+            'PUAN: $puan',
+            style: const TextStyle(
+              color: Color(0xFFFFD21F),
+              fontWeight: FontWeight.bold,
+              fontSize: 15,
+            ),
+          ),
+        ],
+      ),
+    ),
+  ],
+),   
+
+Transform.translate(
+  offset: const Offset(24, 0),
   child: ElevatedButton.icon(
     onPressed: yildiz > 0 && !dogruCevap
         ? ipucuKullan
@@ -1391,17 +1532,25 @@ Center(
     icon: const Icon(Icons.lightbulb_outline),
     label: const Text('İPUCU KULLAN (1 ⭐)'),
     style: ElevatedButton.styleFrom(
-      backgroundColor: const Color(0xFF4B168C),
-      foregroundColor: Colors.white,
-      disabledBackgroundColor: Colors.grey.shade300,
-      padding: const EdgeInsets.symmetric(
-        horizontal: 24,
-        vertical: 14,
-      ),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-      ),
+  backgroundColor: const Color(0xFF4B087D),
+  foregroundColor: Colors.white,
+  disabledBackgroundColor: const Color(0xFF4B087D),
+  disabledForegroundColor: Colors.white,
+  elevation: 8,
+  shadowColor: const Color(0xFFB000FF),
+  padding: const EdgeInsets.symmetric(
+    horizontal: 28,
+    vertical: 12,
+  ),
+  minimumSize: const Size(0, 42),
+  shape: RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(30),
+    side: const BorderSide(
+      color: Color(0xFFFFD700),
+      width: 1,
     ),
+  ),
+),
   ),
 ),
 
