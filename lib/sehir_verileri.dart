@@ -58,4 +58,10 @@ const List<SehirBolumu> sehirBolumleri = [
       'Türk kültüründe misafirlere sıkça ikram edilen içecek nedir?',
     ],
   ),
+  SehirBolumu(
+    ad: 'Adana',
+    kelimeler: [],
+    ekKelimeler: [],
+    sorular: [],
+  ),
 ];
