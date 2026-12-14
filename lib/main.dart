@@ -363,7 +363,6 @@ class AnaSayfa extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sehir = sehirBolumleri.first;
 
     return Scaffold(
       backgroundColor: arkaPlan,
@@ -623,16 +622,16 @@ if (Supabase.instance.client.auth.currentSession == null)
                                 ),
                               ),
                               const SizedBox(height: 12),
-                              Text(
-                                sehir.ad.toUpperCase(),
-                                style: const TextStyle(
+                              const Text(
+                                'TÜRKİYE GENEL KÜLTÜR',
+                                style: TextStyle(
                                   color: Colors.white,
-                                  fontSize: 30,
+                                  fontSize: 25,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
                               const Text(
-                                'Tarih, kültür, lezzet ve daha fazlası...',
+                                'Tarih, coğrafya, bilim ve daha fazlası...',
                                 style: TextStyle(color: Colors.white70),
                               ),
                               const SizedBox(height: 15),
@@ -644,7 +643,7 @@ if (Supabase.instance.client.auth.currentSession == null)
                                   ),
                                   const SizedBox(width: 8),
                                   Text(
-                                    '20 kelimelik şehir bölümü',
+                                    '20 soruluk genel kültür bölümü',
                                     style: const TextStyle(
                                       color: Colors.white,
                                     ),
