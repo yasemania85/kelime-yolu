@@ -1536,7 +1536,7 @@ Future<void> sonrakiSeviye() async {
       sehirIndex = sonrakiBolum;
       seviye = 0;
       yeniSeviye();
-      mesaj = '${sehirBolumleri[sehirIndex].ad} bölümüne hoş geldin!';
+      mesaj = '${sehirIndex + 1}. bölüm açıldı!';
     });
     return;
   }
