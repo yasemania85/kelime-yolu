@@ -603,7 +603,7 @@ if (Supabase.instance.client.auth.currentSession == null)
                         ),
                         const SizedBox(height: 22),
                         Container(
-                          padding: const EdgeInsets.all(18),
+                          padding: const EdgeInsets.all(20),
                           decoration: BoxDecoration(
                             color: panel,
                             borderRadius: BorderRadius.circular(22),
@@ -618,70 +618,164 @@ if (Supabase.instance.client.auth.currentSession == null)
                                 '📍 1. BÖLÜM',
                                 style: TextStyle(
                                   color: sari,
+                                  fontSize: 28,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
-                              const SizedBox(height: 12),
+                              const SizedBox(height: 5),
                               const Text(
-                                'TÜRKİYE GENEL KÜLTÜR',
+                                'Tarih, coğrafya, bilim, kültür ve daha fazlası...',
                                 style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 25,
-                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white70,
+                                  fontSize: 15,
                                 ),
                               ),
-                              const Text(
-                                'Tarih, coğrafya, bilim ve daha fazlası...',
-                                style: TextStyle(color: Colors.white70),
-                              ),
-                              const SizedBox(height: 15),
-                              Row(
+                              const SizedBox(height: 14),
+                              const Row(
                                 children: [
-                                  const Icon(
-                                    Icons.star,
-                                    color: sari,
-                                  ),
-                                  const SizedBox(width: 8),
+                                  Icon(Icons.star, color: sari, size: 27),
+                                  SizedBox(width: 8),
                                   Text(
-                                    '20 soruluk genel kültür bölümü',
-                                    style: const TextStyle(
+                                    '20 kelimelik bölüm',
+                                    style: TextStyle(
                                       color: Colors.white,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold,
                                     ),
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 18),
-                              SizedBox(
-                                width: double.infinity,
-                                height: 52,
-                                child: ElevatedButton.icon(
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: sari,
-                                    foregroundColor: Colors.black,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius:
-                                          BorderRadius.circular(30),
-                                    ),
-                                  ),
-                                  
-onPressed: () {
-  Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (_) => const OyunSayfasi(),
-    ),
-  );
-},
+                              const SizedBox(height: 20),
+                              LayoutBuilder(
+                                builder: (context, constraints) {
+                                  final darEkran = constraints.maxWidth < 650;
 
-                                  icon: const Icon(Icons.play_arrow),
-                                  label: const Text(
-                                    'OYUNA BAŞLA',
-                                    style: TextStyle(
-                                      fontSize: 17,
-                                      fontWeight: FontWeight.bold,
+                                  Widget oyunButonu({
+                                    required String baslik,
+                                    required String altBaslik,
+                                    required IconData ikon,
+                                    required Color renk,
+                                    required Color yaziRengi,
+                                    required VoidCallback onPressed,
+                                  }) {
+                                    return SizedBox(
+                                      height: 116,
+                                      child: ElevatedButton(
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor: renk,
+                                          foregroundColor: yaziRengi,
+                                          elevation: 8,
+                                          shadowColor: renk.withOpacity(0.65),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(24),
+                                            side: BorderSide(
+                                              color: Colors.white.withOpacity(0.8),
+                                              width: 1.5,
+                                            ),
+                                          ),
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 8,
+                                            vertical: 10,
+                                          ),
+                                        ),
+                                        onPressed: onPressed,
+                                        child: Column(
+                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          children: [
+                                            Icon(ikon, size: 34),
+                                            const SizedBox(height: 5),
+                                            Text(
+                                              baslik,
+                                              textAlign: TextAlign.center,
+                                              style: const TextStyle(
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.w900,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 3),
+                                            Text(
+                                              altBaslik,
+                                              textAlign: TextAlign.center,
+                                              style: const TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    );
+                                  }
+
+                                  final butonlar = [
+                                    oyunButonu(
+                                      baslik: 'OYUNA BAŞLA',
+                                      altBaslik: 'Tek kişilik oyun',
+                                      ikon: Icons.play_arrow,
+                                      renk: sari,
+                                      yaziRengi: Colors.black,
+                                      onPressed: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (_) => const OyunSayfasi(),
+                                          ),
+                                        );
+                                      },
                                     ),
-                                  ),
-                                ),
+                                    oyunButonu(
+                                      baslik: 'ARKADAŞINLA OYNA',
+                                      altBaslik: 'Arkadaşınla karşılıklı oyna',
+                                      ikon: Icons.people,
+                                      renk: const Color(0xFFD90083),
+                                      yaziRengi: Colors.white,
+                                      onPressed: () {
+                                        ScaffoldMessenger.of(context).showSnackBar(
+                                          const SnackBar(
+                                            content: Text('Arkadaşınla oynama modu hazırlanıyor.'),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                    oyunButonu(
+                                      baslik: 'TURNUVA',
+                                      altBaslik: 'Turnuvalara katıl',
+                                      ikon: Icons.emoji_events,
+                                      renk: const Color(0xFF7900D8),
+                                      yaziRengi: Colors.white,
+                                      onPressed: () {
+                                        ScaffoldMessenger.of(context).showSnackBar(
+                                          const SnackBar(
+                                            content: Text('Turnuva modu hazırlanıyor.'),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ];
+
+                                  if (darEkran) {
+                                    return Column(
+                                      children: [
+                                        for (var i = 0; i < butonlar.length; i++) ...[
+                                          if (i > 0) const SizedBox(height: 10),
+                                          SizedBox(
+                                            width: double.infinity,
+                                            child: butonlar[i],
+                                          ),
+                                        ],
+                                      ],
+                                    );
+                                  }
+
+                                  return Row(
+                                    children: [
+                                      for (var i = 0; i < butonlar.length; i++) ...[
+                                        if (i > 0) const SizedBox(width: 12),
+                                        Expanded(child: butonlar[i]),
+                                      ],
+                                    ],
+                                  );
+                                },
                               ),
                             ],
                           ),
