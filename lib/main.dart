@@ -1711,7 +1711,7 @@ Container(
                       children: [
                         _oyunYanButonu(ikon: Icons.lightbulb, baslik: 'İpucu', alt: '⭐ $yildiz', onTap: ipucuKullan, dar: darEkran),
                         const SizedBox(height: 12),
-                        _oyunYanButonu(ikon: Icons.text_fields, baslik: 'Harf Aç', alt: '⭐ 3', onTap: ipucuKullan, dar: darEkran),
+                        _oyunYanButonu(ikon: Icons.text_fields, baslik: 'Harf Aç', alt: '⭐ 1', onTap: ipucuKullan, dar: darEkran),
                       ],
                     ),
                   ),
@@ -1786,8 +1786,7 @@ Container(
                           ikon: Icons.star, baslik: 'Ekstra', alt: 'Kelime',
                           onTap: () {
                             setState(() {
-                              secilenler.clear();
-                              mesaj = 'Bonus kelime oluşturmak için harfleri seç!';
+                              mesaj = '3 veya daha fazla harfle bonus kelime oluşturup kontrol et!';
                             });
                           },
                           dar: darEkran,
