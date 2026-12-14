@@ -1469,8 +1469,11 @@ appBar: AppBar(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-           Row(
-  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+           Wrap(
+  alignment: WrapAlignment.spaceBetween,
+  crossAxisAlignment: WrapCrossAlignment.center,
+  spacing: 8,
+  runSpacing: 8,
   children: [
     // SOL: SEVİYE
     Container(
@@ -1515,8 +1518,6 @@ appBar: AppBar(
 
     // ORTA: İPUCU
 Center(
-  child: Transform.translate(
-  offset: const Offset(-25, 0),
   child: Row(
     mainAxisSize: MainAxisSize.min,
     mainAxisAlignment: MainAxisAlignment.center,
@@ -1536,9 +1537,8 @@ Center(
   ),
   ), // Text kapanışı  // Text kapanışıF
 ],   // children kapanışı
-),   // Row kapanışı
-),   // Transform.translate kapanışı
-), // Center kapanışı  // Center kapanışı
+), // Row kapanışı
+), // Center kapanışı
 
     // SAĞ: PUAN
     Container(
@@ -1722,8 +1722,8 @@ style: ElevatedButton.styleFrom(
   foregroundColor: Colors.white,
   elevation: 12,
   shadowColor: const Color(0xFFB52CFF),
-  minimumSize: const Size(68, 68),
-  fixedSize: const Size(68, 68),
+  minimumSize: Size(darEkran ? 54 : 68, darEkran ? 54 : 68),
+  fixedSize: Size(darEkran ? 54 : 68, darEkran ? 54 : 68),
   padding: EdgeInsets.zero,
   shape: const CircleBorder(
     side: BorderSide(
