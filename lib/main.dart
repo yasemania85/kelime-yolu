@@ -1137,7 +1137,7 @@ Future<void> ilerlemeyiYukle() async {
 
     setState(() {
       secilenler.add(index);
-      mesaj = '';
+      mesaj = '${secilenler.length} / ${cevap.length} harf seçildi.';
     });
   }
 
@@ -1733,22 +1733,44 @@ Container(
                                 runSpacing: darEkran ? 3 : 8,
                                 children: List.generate(harfler.length, (index) {
                                   final kullanildi = secilenler.contains(index);
-                                  return SizedBox(
-                                    width: tile,
-                                    height: tile,
-                                    child: ElevatedButton(
-                                      onPressed: kullanildi ? null : () => harfSec(index),
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: const Color(0xFFFFC928),
-                                        foregroundColor: const Color(0xFF260044),
-                                        disabledBackgroundColor: const Color(0xFF8A6B9C),
-                                        disabledForegroundColor: Colors.white70,
-                                        elevation: 7,
-                                        padding: EdgeInsets.zero,
-                                        shape: const CircleBorder(side: BorderSide(color: Color(0xFFFFE77A), width: 2)),
-                                        textStyle: TextStyle(fontSize: darEkran ? 20 : 25, fontWeight: FontWeight.w900),
+                                  return Semantics(
+                                    button: true,
+                                    enabled: !kullanildi,
+                                    label: '${harfler[index]} harfini seç',
+                                    child: GestureDetector(
+                                      behavior: HitTestBehavior.opaque,
+                                      onTap: kullanildi ? null : () => harfSec(index),
+                                      child: AnimatedContainer(
+                                        duration: const Duration(milliseconds: 140),
+                                        width: tile,
+                                        height: tile,
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color: kullanildi
+                                              ? const Color(0xFF8A6B9C)
+                                              : const Color(0xFFFFC928),
+                                          shape: BoxShape.circle,
+                                          border: Border.all(
+                                            color: const Color(0xFFFFE77A),
+                                            width: 2,
+                                          ),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: const Color(0xFFB000FF).withOpacity(kullanildi ? 0.15 : 0.45),
+                                              blurRadius: kullanildi ? 3 : 9,
+                                              spreadRadius: kullanildi ? 0 : 1,
+                                            ),
+                                          ],
+                                        ),
+                                        child: Text(
+                                          harfler[index],
+                                          style: TextStyle(
+                                            color: kullanildi ? Colors.white70 : const Color(0xFF260044),
+                                            fontSize: darEkran ? 20 : 25,
+                                            fontWeight: FontWeight.w900,
+                                          ),
+                                        ),
                                       ),
-                                      child: Text(harfler[index]),
                                     ),
                                   );
                                 }),
