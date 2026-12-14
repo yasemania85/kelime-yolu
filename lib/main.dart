@@ -651,12 +651,12 @@ Expanded(
     ),
   ),
 ),
-      const SizedBox(width: 12),
+      SizedBox(width: mobil ? 8 : 12),
       Container(
-        width: mobil ? 145 : 220,
-        padding: const EdgeInsets.symmetric(
-          horizontal: 10,
-          vertical: 10,
+        width: mobil ? 134 : 220,
+        padding: EdgeInsets.symmetric(
+          horizontal: mobil ? 7 : 10,
+          vertical: mobil ? 7 : 10,
         ),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
@@ -674,38 +674,48 @@ Expanded(
         child: Row(
           children: [
             CircleAvatar(
-              radius: mobil ? 16 : 25,
+              radius: mobil ? 14 : 25,
               backgroundColor: mor,
               child: Icon(
                 Icons.person,
                 color: Colors.white,
-                size: mobil ? 19 : 30,
+                size: mobil ? 17 : 30,
               ),
             ),
-            SizedBox(width: mobil ? 6 : 8),
+            SizedBox(width: mobil ? 5 : 8),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    'Merhaba,',
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: mobil ? 9 : 14,
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      'Merhaba,',
+                      maxLines: 1,
+                      style: TextStyle(
+                        color: Colors.white70,
+                        fontSize: mobil ? 9 : 14,
+                      ),
                     ),
                   ),
-                  Text(
-                    isim,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: mobil ? 12 : 19,
-                      fontWeight: FontWeight.bold,
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      isim,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: mobil ? 11 : 19,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                   
-                const SizedBox(height: 5),
+                SizedBox(height: mobil ? 1 : 5),
 if (Supabase.instance.client.auth.currentSession == null)
   TextButton(
    onPressed: () {
@@ -715,12 +725,18 @@ if (Supabase.instance.client.auth.currentSession == null)
    builder: (context) => const AuthScreen(), 
   );
 }, 
-    child: const Text(
+    style: TextButton.styleFrom(
+      padding: EdgeInsets.zero,
+      minimumSize: const Size(0, 22),
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      visualDensity: VisualDensity.compact,
+    ),
+    child: Text(
       'GİRİŞ YAP',
       style: TextStyle(
         color: Colors.amber,
         fontWeight: FontWeight.bold,
-        fontSize: 12,
+        fontSize: mobil ? 9 : 12,
       ),
     ),
   ),
