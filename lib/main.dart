@@ -1508,119 +1508,76 @@ appBar: AppBar(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-           Wrap(
-  alignment: WrapAlignment.spaceBetween,
-  crossAxisAlignment: WrapCrossAlignment.center,
-  spacing: 8,
-  runSpacing: 8,
-  children: [
-    // SOL: SEVİYE
-    Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 14,
-        vertical: 8,
-      ),
-      decoration: BoxDecoration(
-        color: const Color(0xFF260044),
-        borderRadius: BorderRadius.circular(25),
-        border: Border.all(
-          color: const Color(0xFFFFD21F),
-          width: 1.5,
-        ),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0xFFB000FF),
-            blurRadius: 8,
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(
-            Icons.layers,
-            color: Color(0xFFFFD21F),
-            size: 20,
-          ),
-          const SizedBox(width: 6),
-          Text(
-            'SEVİYE ${seviye + 1} / ${kelimeler.length}',
-            style: const TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-              fontSize: 15,
-            ),
-          ),
-        ],
-      ),
-    ),
-
-    // ORTA: İPUCU
-Center(
-  child: Row(
-    mainAxisSize: MainAxisSize.min,
-    mainAxisAlignment: MainAxisAlignment.center,
-    children: [
-      const Icon(
-        Icons.lightbulb,
-        color: Color(0xFFFFD21F),
-        size: 22,
-      ),
-      const SizedBox(width: 6),
-      Text(
-        'İPUCU: $yildiz',
-        style: const TextStyle(
-          color: Color(0xFF3155D9),
-          fontSize: 17,
-          fontWeight: FontWeight.bold,
-  ),
-  ), // Text kapanışı  // Text kapanışıF
-],   // children kapanışı
-), // Row kapanışı
-), // Center kapanışı
-
-    // SAĞ: PUAN
-    Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 14,
-        vertical: 8,
-      ),
-      decoration: BoxDecoration(
-        color: const Color(0xFF260044),
-        borderRadius: BorderRadius.circular(25),
-        border: Border.all(
-          color: const Color(0xFFFFD21F),
-          width: 1.5,
-        ),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0xFFB000FF),
-            blurRadius: 8,
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(
-            Icons.star,
-            color: Color(0xFFFFD21F),
-            size: 21,
-          ),
-          const SizedBox(width: 5),
-          Text(
-            'PUAN: $puan',
-            style: const TextStyle(
-              color: Color(0xFFFFD21F),
-              fontWeight: FontWeight.bold,
-              fontSize: 15,
-            ),
-          ),
-        ],
-      ),
-    ),
-  ],
-),   
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  // SOL: SEVİYE
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: darEkran ? 9 : 14,
+                      vertical: darEkran ? 7 : 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF260044),
+                      borderRadius: BorderRadius.circular(25),
+                      border: Border.all(color: const Color(0xFFFFD21F), width: 1.5),
+                      boxShadow: const [BoxShadow(color: Color(0xFFB000FF), blurRadius: 8)],
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.layers, color: const Color(0xFFFFD21F), size: darEkran ? 16 : 20),
+                        SizedBox(width: darEkran ? 4 : 6),
+                        Text(
+                          'SEVİYE ${seviye + 1} / ${kelimeler.length}',
+                          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: darEkran ? 10 : 15),
+                        ),
+                      ],
+                    ),
+                  ),
+                  // ORTA: İPUCU
+                  Expanded(
+                    child: Center(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.lightbulb, color: const Color(0xFFFFD21F), size: darEkran ? 17 : 22),
+                          const SizedBox(width: 4),
+                          Text(
+                            'İPUCU: $yildiz',
+                            style: TextStyle(color: const Color(0xFF7895FF), fontSize: darEkran ? 11 : 17, fontWeight: FontWeight.bold),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  // SAĞ: PUAN
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: darEkran ? 9 : 14,
+                      vertical: darEkran ? 7 : 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF260044),
+                      borderRadius: BorderRadius.circular(25),
+                      border: Border.all(color: const Color(0xFFFFD21F), width: 1.5),
+                      boxShadow: const [BoxShadow(color: Color(0xFFB000FF), blurRadius: 8)],
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.star, color: const Color(0xFFFFD21F), size: darEkran ? 16 : 21),
+                        const SizedBox(width: 4),
+                        Text(
+                          'PUAN: $puan',
+                          style: TextStyle(color: const Color(0xFFFFD21F), fontWeight: FontWeight.bold, fontSize: darEkran ? 10 : 15),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
 
               const SizedBox(height: 15),
               LinearProgressIndicator(
