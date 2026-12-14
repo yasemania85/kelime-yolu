@@ -2349,56 +2349,22 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
                     ),
                   ),
                   child: Stack(
-                    alignment: Alignment.center,
+                    fit: StackFit.expand,
                     children: [
-                      Positioned(
-                        top: -22,
-                        right: -18,
-                        child: Container(
-                          width: 105,
-                          height: 105,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Colors.white.withOpacity(0.07),
-                          ),
+                      CustomPaint(
+                        painter: BolumManzaraPainter(
+                          index: index,
+                          kilitli: kilitli,
                         ),
-                      ),
-                      Positioned(
-                        bottom: -34,
-                        left: -16,
-                        child: Container(
-                          width: 120,
-                          height: 120,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: const Color(0xFFFFD45C).withOpacity(0.10),
-                          ),
-                        ),
-                      ),
-                      Icon(
-                        _bolumIkonu(index),
-                        size: 66,
-                        color: kilitli
-                            ? Colors.white24
-                            : const Color(0xFFFFD45C),
-                        shadows: [
-                          Shadow(
-                            color: Colors.black.withOpacity(0.28),
-                            blurRadius: 12,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
                       ),
                       if (kilitli)
-                        Positioned.fill(
-                          child: Container(
-                            color: Colors.black.withOpacity(0.30),
-                            child: const Center(
-                              child: Icon(
-                                Icons.lock_rounded,
-                                size: 35,
-                                color: Colors.white38,
-                              ),
+                        Container(
+                          color: Colors.black.withOpacity(0.38),
+                          child: const Center(
+                            child: Icon(
+                              Icons.lock_rounded,
+                              size: 34,
+                              color: Colors.white70,
                             ),
                           ),
                         ),
@@ -2685,4 +2651,289 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
             ),
     );
   }
+
+class BolumManzaraPainter extends CustomPainter {
+  const BolumManzaraPainter({
+    required this.index,
+    required this.kilitli,
+  });
+
+  final int index;
+  final bool kilitli;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    final palettes = <List<Color>>[
+      [const Color(0xFF263B9B), const Color(0xFFFF8C75)],
+      [const Color(0xFF34258E), const Color(0xFFFFB45C)],
+      [const Color(0xFF3A287B), const Color(0xFFFFA45E)],
+      [const Color(0xFF174C9C), const Color(0xFFB9D8FF)],
+      [const Color(0xFF145B78), const Color(0xFF5DD6C4)],
+      [const Color(0xFF55258B), const Color(0xFFFFC66E)],
+    ];
+    final colors = palettes[index % palettes.length];
+    final sky = Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [colors.first, colors.last],
+      ).createShader(rect);
+    canvas.drawRect(rect, sky);
+
+    final sunPaint = Paint()..color = const Color(0xFFFFE5A0).withOpacity(0.85);
+    canvas.drawCircle(
+      Offset(size.width * 0.78, size.height * 0.25),
+      size.height * 0.12,
+      sunPaint,
+    );
+
+    final ground = Paint()..color = const Color(0xFF20154E).withOpacity(0.72);
+    final groundPath = Path()
+      ..moveTo(0, size.height * 0.72)
+      ..quadraticBezierTo(size.width * 0.48, size.height * 0.58, size.width, size.height * 0.73)
+      ..lineTo(size.width, size.height)
+      ..lineTo(0, size.height)
+      ..close();
+    canvas.drawPath(groundPath, ground);
+
+    void drawMountain(double x, double peakY, double width, Color color) {
+      final p = Path()
+        ..moveTo(x, size.height * 0.82)
+        ..lineTo(x + width * 0.48, peakY)
+        ..lineTo(x + width, size.height * 0.82)
+        ..close();
+      canvas.drawPath(p, Paint()..color = color);
+    }
+
+    void drawBalloon(double x, double y, double scale) {
+      final balloonRect = Rect.fromCenter(
+        center: Offset(x, y),
+        width: size.width * 0.13 * scale,
+        height: size.height * 0.34 * scale,
+      );
+      canvas.drawOval(
+        balloonRect,
+        Paint()..color = const Color(0xFFFFD05A),
+      );
+      canvas.drawArc(
+        balloonRect,
+        0.15,
+        2.8,
+        false,
+        Paint()
+          ..color = const Color(0xFF9D315B)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2,
+      );
+      final basket = Rect.fromCenter(
+        center: Offset(x, y + balloonRect.height * 0.62),
+        width: size.width * 0.055 * scale,
+        height: size.height * 0.055 * scale,
+      );
+      canvas.drawLine(
+        Offset(x - balloonRect.width * 0.2, y + balloonRect.height * 0.36),
+        basket.topCenter,
+        Paint()..color = const Color(0xFF6A3A2A)..strokeWidth = 1.3,
+      );
+      canvas.drawLine(
+        Offset(x + balloonRect.width * 0.2, y + balloonRect.height * 0.36),
+        basket.topCenter,
+        Paint()..color = const Color(0xFF6A3A2A)..strokeWidth = 1.3,
+      );
+      canvas.drawRect(basket, Paint()..color = const Color(0xFF6A3A2A));
+    }
+
+    switch (index % 4) {
+      case 0:
+        // İstanbul silüeti, cami kubbeleri, minareler ve Boğaz köprüsü.
+        final water = Paint()..color = const Color(0xFF123D86);
+        canvas.drawRect(
+          Rect.fromLTWH(0, size.height * 0.72, size.width, size.height * 0.28),
+          water,
+        );
+        final building = Paint()..color = const Color(0xFF30205F);
+        canvas.drawRect(
+          Rect.fromLTWH(size.width * 0.08, size.height * 0.53, size.width * 0.48, size.height * 0.22),
+          building,
+        );
+        final dome = Paint()..color = const Color(0xFFFFC95C);
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: Offset(size.width * 0.31, size.height * 0.53),
+            width: size.width * 0.35,
+            height: size.height * 0.30,
+          ),
+          dome,
+        );
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: Offset(size.width * 0.31, size.height * 0.57),
+            width: size.width * 0.30,
+            height: size.height * 0.26,
+          ),
+          Paint()..color = const Color(0xFF293B91),
+        );
+        for (final x in [0.12, 0.23, 0.43, 0.53]) {
+          canvas.drawRRect(
+            RRect.fromRectAndRadius(
+              Rect.fromLTWH(size.width * x, size.height * 0.23, size.width * 0.018, size.height * 0.45),
+              const Radius.circular(3),
+            ),
+            Paint()..color = const Color(0xFFFFD36B),
+          );
+          canvas.drawCircle(
+            Offset(size.width * (x + 0.009), size.height * 0.22),
+            size.width * 0.012,
+            Paint()..color = const Color(0xFFFFD36B),
+          );
+        }
+        final bridge = Paint()
+          ..color = const Color(0xFFFFD36B)
+          ..strokeWidth = 2.2
+          ..style = PaintingStyle.stroke;
+        canvas.drawLine(
+          Offset(size.width * 0.52, size.height * 0.57),
+          Offset(size.width * 0.98, size.height * 0.57),
+          bridge,
+        );
+        canvas.drawLine(
+          Offset(size.width * 0.60, size.height * 0.37),
+          Offset(size.width * 0.60, size.height * 0.73),
+          bridge,
+        );
+        canvas.drawLine(
+          Offset(size.width * 0.88, size.height * 0.37),
+          Offset(size.width * 0.88, size.height * 0.73),
+          bridge,
+        );
+        canvas.drawLine(
+          Offset(size.width * 0.60, size.height * 0.37),
+          Offset(size.width * 0.88, size.height * 0.37),
+          bridge,
+        );
+        for (var i = 0; i < 5; i++) {
+          canvas.drawLine(
+            Offset(size.width * (0.60 + i * 0.07), size.height * 0.37),
+            Offset(size.width * (0.60 + i * 0.07), size.height * 0.57),
+            bridge..strokeWidth = 0.8,
+          );
+        }
+        for (var i = 0; i < 4; i++) {
+          canvas.drawLine(
+            Offset(size.width * (0.08 + i * 0.23), size.height * (0.82 + (i % 2) * 0.07)),
+            Offset(size.width * (0.20 + i * 0.23), size.height * (0.82 + (i % 2) * 0.07)),
+            Paint()..color = const Color(0xFF58CFFF)..strokeWidth = 1.4,
+          );
+        }
+        break;
+      case 1:
+        // Kapadokya vadisi ve sıcak hava balonları.
+        drawMountain(-size.width * 0.05, size.height * 0.34, size.width * 0.55, const Color(0xFFB65D43));
+        drawMountain(size.width * 0.36, size.height * 0.42, size.width * 0.72, const Color(0xFF8D4A54));
+        final rock = Paint()..color = const Color(0xFFE7A45A);
+        for (var i = 0; i < 5; i++) {
+          final x = size.width * (0.08 + i * 0.19);
+          final h = size.height * (0.20 + (i % 3) * 0.035);
+          final p = Path()
+            ..moveTo(x, size.height * 0.82)
+            ..lineTo(x + size.width * 0.045, size.height * 0.82 - h * 0.72)
+            ..lineTo(x + size.width * 0.08, size.height * 0.82 - h)
+            ..lineTo(x + size.width * 0.12, size.height * 0.82 - h * 0.68)
+            ..lineTo(x + size.width * 0.15, size.height * 0.82)
+            ..close();
+          canvas.drawPath(p, rock);
+        }
+        drawBalloon(size.width * 0.27, size.height * 0.34, 1.0);
+        drawBalloon(size.width * 0.60, size.height * 0.25, 0.72);
+        drawBalloon(size.width * 0.82, size.height * 0.43, 0.55);
+        break;
+      case 2:
+        // Efes antik kenti: sütunlar, alınlık ve taş basamaklar.
+        final stone = Paint()..color = const Color(0xFFFFD18A);
+        final darkStone = Paint()..color = const Color(0xFF9A5B3D);
+        final roof = Path()
+          ..moveTo(size.width * 0.12, size.height * 0.43)
+          ..lineTo(size.width * 0.50, size.height * 0.17)
+          ..lineTo(size.width * 0.88, size.height * 0.43)
+          ..close();
+        canvas.drawPath(roof, stone);
+        canvas.drawRect(
+          Rect.fromLTWH(size.width * 0.14, size.height * 0.42, size.width * 0.72, size.height * 0.09),
+          darkStone,
+        );
+        for (var i = 0; i < 6; i++) {
+          final x = size.width * (0.19 + i * 0.12);
+          canvas.drawRect(
+            Rect.fromLTWH(x, size.height * 0.49, size.width * 0.065, size.height * 0.34),
+            stone,
+          );
+          canvas.drawRect(
+            Rect.fromLTWH(x - size.width * 0.012, size.height * 0.48, size.width * 0.09, size.height * 0.035),
+            darkStone,
+          );
+          canvas.drawRect(
+            Rect.fromLTWH(x - size.width * 0.012, size.height * 0.81, size.width * 0.09, size.height * 0.035),
+            darkStone,
+          );
+        }
+        canvas.drawRect(
+          Rect.fromLTWH(size.width * 0.08, size.height * 0.86, size.width * 0.84, size.height * 0.045),
+          darkStone,
+        );
+        break;
+      case 3:
+        // Karlı dağlar, taş kale ve bayrak.
+        drawMountain(-size.width * 0.08, size.height * 0.18, size.width * 0.70, const Color(0xFF8AB7E8));
+        drawMountain(size.width * 0.32, size.height * 0.12, size.width * 0.78, const Color(0xFFD9E9FF));
+        final snow = Paint()..color = const Color(0xFFF5F5FF);
+        final peak = Path()
+          ..moveTo(size.width * 0.15, size.height * 0.39)
+          ..lineTo(size.width * 0.30, size.height * 0.18)
+          ..lineTo(size.width * 0.39, size.height * 0.34)
+          ..lineTo(size.width * 0.48, size.height * 0.14)
+          ..lineTo(size.width * 0.67, size.height * 0.42)
+          ..close();
+        canvas.drawPath(peak, snow);
+        final castle = Paint()..color = const Color(0xFFD69A3D);
+        canvas.drawRect(
+          Rect.fromLTWH(size.width * 0.48, size.height * 0.53, size.width * 0.42, size.height * 0.29),
+          castle,
+        );
+        for (var i = 0; i < 4; i++) {
+          canvas.drawRect(
+            Rect.fromLTWH(size.width * (0.46 + i * 0.12), size.height * 0.47, size.width * 0.09, size.height * 0.10),
+            castle,
+          );
+        }
+        canvas.drawRect(
+          Rect.fromLTWH(size.width * 0.73, size.height * 0.27, 1.5, size.height * 0.23),
+          Paint()..color = const Color(0xFFFFE5A0),
+        );
+        final flag = Path()
+          ..moveTo(size.width * 0.74, size.height * 0.28)
+          ..lineTo(size.width * 0.91, size.height * 0.32)
+          ..lineTo(size.width * 0.74, size.height * 0.39)
+          ..close();
+        canvas.drawPath(flag, Paint()..color = const Color(0xFFE33D52));
+        break;
+    }
+
+    // Alt kenarda kartın görseline derinlik veren hafif ışık.
+    canvas.drawRect(
+      Rect.fromLTWH(0, size.height * 0.88, size.width, size.height * 0.12),
+      Paint()
+        ..shader = LinearGradient(
+          colors: [Colors.transparent, const Color(0xFF16072F).withOpacity(0.30)],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        ).createShader(rect),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant BolumManzaraPainter oldDelegate) =>
+      oldDelegate.index != index || oldDelegate.kilitli != kilitli;
+}
+
 }
