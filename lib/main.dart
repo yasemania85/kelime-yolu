@@ -2130,17 +2130,10 @@ class SehirlerSayfasi extends StatefulWidget {
 
 class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
   static const int _toplamBolumSayisi = 81;
-  static const int _kartSayisiSayfa = 4;
-
-  final PageController _pageController = PageController();
   int _aktifBolumIndex = 0;
   int _tamamlananBolumSayisi = 0;
   int _aktifSeviye = 0;
-  int _sayfaIndex = 0;
   bool _yukleniyor = true;
-
-  int get _sayfaSayisi =>
-      (_toplamBolumSayisi + _kartSayisiSayfa - 1) ~/ _kartSayisiSayfa;
 
   bool _bolumOynanabilir(int index) {
     if (index < 0 || index >= sehirBolumleri.length) return false;
@@ -2153,12 +2146,6 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
   void initState() {
     super.initState();
     _ilerlemeyiYukle();
-  }
-
-  @override
-  void dispose() {
-    _pageController.dispose();
-    super.dispose();
   }
 
   Future<void> _ilerlemeyiYukle() async {
@@ -2189,11 +2176,6 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
         _yukleniyor = false;
       });
 
-      final hedefSayfa = hedefIndex ~/ _kartSayisiSayfa;
-      if (_pageController.hasClients && hedefSayfa != _sayfaIndex) {
-        _pageController.jumpToPage(hedefSayfa);
-        setState(() => _sayfaIndex = hedefSayfa);
-      }
     } catch (e) {
       debugPrint('Bölüm listesi ilerleme bilgisi yüklenemedi: $e');
       if (mounted) setState(() => _yukleniyor = false);
@@ -2497,70 +2479,35 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
                         ),
                       ),
                       const SizedBox(height: 14),
-                      SizedBox(
-                        height: mobil ? 470 : 420,
-                        child: PageView.builder(
-                          controller: _pageController,
-                          itemCount: _sayfaSayisi,
-                          onPageChanged: (page) {
-                            setState(() => _sayfaIndex = page);
-                          },
-                          itemBuilder: (context, page) {
-                            final ilkIndex = page * _kartSayisiSayfa;
-                            final kalan = _toplamBolumSayisi - ilkIndex;
-                            final adet = kalan < _kartSayisiSayfa
-                                ? kalan
-                                : _kartSayisiSayfa;
-
-                            return GridView.count(
-                              physics: const NeverScrollableScrollPhysics(),
-                              padding: const EdgeInsets.all(3),
-                              crossAxisCount: mobil ? 2 : 4,
-                              crossAxisSpacing: 10,
-                              mainAxisSpacing: 10,
-                              childAspectRatio: mobil ? 0.76 : 0.69,
-                              children: List.generate(
-                                adet,
-                                (offset) => _bolumKarti(ilkIndex + offset),
-                              ),
-                            );
-                          },
+                      const SizedBox(height: 5),
+                      const Text(
+                        'Mevcut bölümün ve sıradaki hedefin',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Colors.white70,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                      const SizedBox(height: 7),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          IconButton(
-                            onPressed: _sayfaIndex > 0
-                                ? () => _pageController.previousPage(
-                                      duration: const Duration(milliseconds: 220),
-                                      curve: Curves.easeOut,
-                                    )
-                                : null,
-                            icon: const Icon(Icons.chevron_left_rounded),
-                            color: const Color(0xFFE83BFF),
-                          ),
-                          Text(
-                            'Sayfa ${_sayfaIndex + 1} / $_sayfaSayisi',
-                            style: const TextStyle(
-                              color: Colors.white70,
-                              fontWeight: FontWeight.bold,
+                      const SizedBox(height: 16),
+                      SizedBox(
+                        height: mobil ? 390 : 500,
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Expanded(
+                              child: _bolumKarti(_aktifBolumIndex),
                             ),
-                          ),
-                          IconButton(
-                            onPressed: _sayfaIndex + 1 < _sayfaSayisi
-                                ? () => _pageController.nextPage(
-                                      duration: const Duration(milliseconds: 220),
-                                      curve: Curves.easeOut,
-                                    )
-                                : null,
-                            icon: const Icon(Icons.chevron_right_rounded),
-                            color: const Color(0xFFE83BFF),
-                          ),
-                        ],
+                            if (_aktifBolumIndex + 1 < _toplamBolumSayisi) ...[
+                              SizedBox(width: mobil ? 10 : 18),
+                              Expanded(
+                                child: _bolumKarti(_aktifBolumIndex + 1),
+                              ),
+                            ],
+                          ],
+                        ),
                       ),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 18),
                       Container(
                         width: double.infinity,
                         padding: const EdgeInsets.all(15),
