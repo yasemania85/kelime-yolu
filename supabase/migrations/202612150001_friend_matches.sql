@@ -49,12 +49,12 @@ language sql
 stable
 security definer
 set search_path = public
-as $
+as $fn$
   select exists (
     select 1 from public.friend_match_players
     where match_id = p_match_id and user_id = auth.uid()
   );
-$;
+$fn$;
 
 
 drop policy if exists "Match participants can view matches" on public.friend_matches;
