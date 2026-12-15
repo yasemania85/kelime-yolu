@@ -440,7 +440,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
         ? sehirBolumleri[index]
         : null;
     final aktif = !kilitli && !tamamlandi;
-    final baslik = bolum?.ad ?? 'Yeni bölüm';
+    final baslik = 'Yeni Bölüm';
     final soruSayisi = bolum?.kelimeler.length ?? 20;
     final cerceveRengi = tamamlandi
         ? const Color(0xFF32D66B)
