@@ -43,21 +43,29 @@ alter table public.friend_matches enable row level security;
 alter table public.friend_match_players enable row level security;
 alter table public.friend_match_rounds enable row level security;
 
+create or replace function public.is_friend_match_participant(p_match_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $
+  select exists (
+    select 1 from public.friend_match_players
+    where match_id = p_match_id and user_id = auth.uid()
+  );
+$;
+
+
 drop policy if exists "Match participants can view matches" on public.friend_matches;
 create policy "Match participants can view matches"
 on public.friend_matches for select to authenticated
-using (exists (
-  select 1 from public.friend_match_players p
-  where p.match_id = id and p.user_id = auth.uid()
-));
+using (public.is_friend_match_participant(id));
 
 drop policy if exists "Players can view their match participants" on public.friend_match_players;
 create policy "Players can view their match participants"
 on public.friend_match_players for select to authenticated
-using (exists (
-  select 1 from public.friend_match_players mine
-  where mine.match_id = match_id and mine.user_id = auth.uid()
-));
+using (public.is_friend_match_participant(match_id));
 
 -- Round answers are deliberately not directly readable by clients.
 -- Clients receive only the question text through the RPC below.
