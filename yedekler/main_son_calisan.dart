@@ -39,7 +39,7 @@ class KelimeYoluApp extends StatelessWidget {
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});
 
-  @override
+ @override
   Widget build(BuildContext context) {
     return const AnaSayfa();
   }
@@ -353,17 +353,200 @@ Widget build(BuildContext context) {
 
 
 
-class AnaSayfa extends StatelessWidget {
+class AnaSayfa extends StatefulWidget {
   const AnaSayfa({super.key});
 
+  @override
+  State<AnaSayfa> createState() => _AnaSayfaState();
+}
+
+class _AnaSayfaState extends State<AnaSayfa> {
   static const Color arkaPlan = Color(0xFF16072F);
   static const Color panel = Color(0xFF291052);
   static const Color mor = Color(0xFF8B35F5);
   static const Color sari = Color(0xFFFFC928);
 
+  static const int _toplamBolumSayisi = 81;
+  int _aktifBolumIndex = 0;
+  int _tamamlananBolumSayisi = 0;
+  int _anaEkranPuan = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _ilerlemeyiYukle();
+  }
+
+  bool _bolumOynanabilir(int index) {
+    if (index < 0 || index >= sehirBolumleri.length) return false;
+    final bolum = sehirBolumleri[index];
+    return bolum.kelimeler.isNotEmpty &&
+        bolum.kelimeler.length == bolum.sorular.length;
+  }
+
+  Future<void> _ilerlemeyiYukle() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final kayitliIndex = prefs.getInt('kelimeYolu_sehirIndex') ?? 0;
+      final kayitliPuan = prefs.getInt('enYuksekPuan') ?? 0;
+      final tamamlananKaydi = prefs.getInt('kelimeYolu_tamamlananBolum') ?? 0;
+      final tamamlanan = tamamlananKaydi > kayitliIndex
+          ? tamamlananKaydi
+          : kayitliIndex;
+      var hedefIndex = tamamlanan.clamp(0, _toplamBolumSayisi - 1);
+
+      if (!_bolumOynanabilir(hedefIndex)) {
+        for (var i = hedefIndex; i >= 0; i--) {
+          if (_bolumOynanabilir(i)) {
+            hedefIndex = i;
+            break;
+          }
+        }
+      }
+
+      if (!mounted) return;
+      setState(() {
+        _aktifBolumIndex = hedefIndex;
+        _tamamlananBolumSayisi = tamamlanan;
+        _anaEkranPuan = kayitliPuan;
+      });
+    } catch (e) {
+      debugPrint('Ana ekran bölüm bilgisi yüklenemedi: $e');
+    }
+  }
+
+  Future<void> _oyunaBasla() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const OyunSayfasi()),
+    );
+    await _ilerlemeyiYukle();
+  }
+
+  Future<void> _bolumleriAc() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const SehirlerSayfasi()),
+    );
+    await _ilerlemeyiYukle();
+  }
+
+  Widget _bolumKart(
+    int index, {
+    required bool kilitli,
+    bool tamamlandi = false,
+  }) {
+    final bolum = index < sehirBolumleri.length
+        ? sehirBolumleri[index]
+        : null;
+    final aktif = !kilitli && !tamamlandi;
+    final baslik = 'Yeni Bölüm';
+    final soruSayisi = bolum?.kelimeler.length ?? 20;
+    final cerceveRengi = tamamlandi
+        ? const Color(0xFF32D66B)
+        : aktif
+            ? sari
+            : const Color(0xFF785C91);
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(15),
+      decoration: BoxDecoration(
+        color: kilitli
+            ? const Color(0xFF211333)
+            : const Color(0xFF351064),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: cerceveRengi, width: 2),
+        boxShadow: [
+          if (aktif)
+            BoxShadow(
+              color: sari.withOpacity(0.18),
+              blurRadius: 12,
+              spreadRadius: 1,
+            ),
+          if (tamamlandi)
+            const BoxShadow(
+              color: Color(0x3332D66B),
+              blurRadius: 10,
+            ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${index + 1}. BÖLÜM',
+                  style: TextStyle(
+                    color: tamamlandi
+                        ? const Color(0xFF70F59A)
+                        : aktif
+                            ? sari
+                            : Colors.white70,
+                    fontSize: 19,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  baslik,
+                  style: TextStyle(
+                    color: kilitli ? Colors.white60 : Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  tamamlandi
+                      ? '$soruSayisi / $soruSayisi tamamlandı'
+                      : kilitli
+                          ? 'Önce ${_aktifBolumIndex + 1}. bölümü tamamla'
+                          : '$soruSayisi soruluk bölüm · Oynamaya hazır',
+                  style: TextStyle(
+                    color: kilitli ? Colors.white54 : Colors.white70,
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 10),
+          Container(
+            width: 46,
+            height: 46,
+            decoration: BoxDecoration(
+              color: tamamlandi
+                  ? const Color(0x2232D66B)
+                  : aktif
+                      ? sari.withOpacity(0.16)
+                      : Colors.black26,
+              shape: BoxShape.circle,
+              border: Border.all(color: cerceveRengi, width: 1.5),
+            ),
+            child: Icon(
+              tamamlandi
+                  ? Icons.check_rounded
+                  : kilitli
+                      ? Icons.lock_rounded
+                      : Icons.play_arrow_rounded,
+              color: tamamlandi
+                  ? const Color(0xFF70F59A)
+                  : aktif
+                      ? sari
+                      : Colors.white70,
+              size: 27,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final sehir = sehirBolumleri.first;
 
     return Scaffold(
       backgroundColor: arkaPlan,
@@ -427,7 +610,7 @@ class AnaSayfa extends StatelessWidget {
                             final isim = kayitliIsim.trim().isNotEmpty
                                 ? kayitliIsim.trim()
                                 : 'Oyuncu';
-                                final puan = prefs?.getInt('enYuksekPuan') ?? 0;
+
 
 
 return Container(
@@ -468,12 +651,12 @@ Expanded(
     ),
   ),
 ),
-      const SizedBox(width: 12),
+      SizedBox(width: mobil ? 8 : 12),
       Container(
-        width: mobil ? 145 : 220,
-        padding: const EdgeInsets.symmetric(
-          horizontal: 10,
-          vertical: 10,
+        width: mobil ? 134 : 220,
+        padding: EdgeInsets.symmetric(
+          horizontal: mobil ? 7 : 10,
+          vertical: mobil ? 7 : 10,
         ),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
@@ -491,38 +674,48 @@ Expanded(
         child: Row(
           children: [
             CircleAvatar(
-              radius: mobil ? 19 : 25,
+              radius: mobil ? 14 : 25,
               backgroundColor: mor,
               child: Icon(
                 Icons.person,
                 color: Colors.white,
-                size: mobil ? 23 : 30,
+                size: mobil ? 17 : 30,
               ),
             ),
-            const SizedBox(width: 8),
+            SizedBox(width: mobil ? 5 : 8),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    'Merhaba,',
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: mobil ? 11 : 14,
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      'Merhaba,',
+                      maxLines: 1,
+                      style: TextStyle(
+                        color: Colors.white70,
+                        fontSize: mobil ? 9 : 14,
+                      ),
                     ),
                   ),
-                  Text(
-                    isim,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: mobil ? 14 : 19,
-                      fontWeight: FontWeight.bold,
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      isim,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: mobil ? 11 : 19,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                   
-                const SizedBox(height: 5),
+                SizedBox(height: mobil ? 1 : 5),
 if (Supabase.instance.client.auth.currentSession == null)
   TextButton(
    onPressed: () {
@@ -532,28 +725,22 @@ if (Supabase.instance.client.auth.currentSession == null)
    builder: (context) => const AuthScreen(), 
   );
 }, 
-    child: const Text(
+    style: TextButton.styleFrom(
+      padding: EdgeInsets.zero,
+      minimumSize: const Size(0, 22),
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      visualDensity: VisualDensity.compact,
+    ),
+    child: Text(
       'GİRİŞ YAP',
       style: TextStyle(
         color: Colors.amber,
         fontWeight: FontWeight.bold,
-        fontSize: 12,
+        fontSize: mobil ? 9 : 12,
       ),
     ),
   ),
                 ],
-              ),
-            ),
-            const Icon(
-              Icons.star,
-              color: Colors.amber,
-            ),
-            const SizedBox(width: 4),
-            Text(
-              '$puan',
-              style: const TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
               ),
             ),
           ],
@@ -604,7 +791,7 @@ if (Supabase.instance.client.auth.currentSession == null)
                         ),
                         const SizedBox(height: 22),
                         Container(
-                          padding: const EdgeInsets.all(18),
+                          padding: const EdgeInsets.all(20),
                           decoration: BoxDecoration(
                             color: panel,
                             borderRadius: BorderRadius.circular(22),
@@ -615,74 +802,203 @@ if (Supabase.instance.client.auth.currentSession == null)
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text(
-                                '📍 1. BÖLÜM',
-                                style: TextStyle(
-                                  color: sari,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              const SizedBox(height: 12),
-                              Text(
-                                sehir.ad.toUpperCase(),
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 30,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              const Text(
-                                'Tarih, kültür, lezzet ve daha fazlası...',
-                                style: TextStyle(color: Colors.white70),
-                              ),
-                              const SizedBox(height: 15),
                               Row(
                                 children: [
-                                  const Icon(
-                                    Icons.star,
-                                    color: sari,
+                                  Expanded(
+                                    child: Text(
+                                      'OYUN BÖLÜMLERİ',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: mobil ? 16 : 18,
+                                        fontWeight: FontWeight.w900,
+                                      ),
+                                    ),
                                   ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    '20 kelimelik şehir bölümü',
-                                    style: const TextStyle(
-                                      color: Colors.white,
+                                  Container(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: mobil ? 10 : 13,
+                                      vertical: mobil ? 6 : 8,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFF3B145F),
+                                      borderRadius: BorderRadius.circular(22),
+                                      border: Border.all(
+                                        color: const Color(0xFFFFC928),
+                                        width: 1.3,
+                                      ),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        const Icon(
+                                          Icons.star_rounded,
+                                          color: Color(0xFFFFC928),
+                                          size: 19,
+                                        ),
+                                        const SizedBox(width: 4),
+                                        Text(
+                                          '$_anaEkranPuan',
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.w900,
+                                            fontSize: mobil ? 13 : 15,
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 18),
+                              const SizedBox(height: 12),
+                              _bolumKart(
+                                _aktifBolumIndex,
+                                kilitli: !_bolumOynanabilir(_aktifBolumIndex),
+                                tamamlandi: _aktifBolumIndex < _tamamlananBolumSayisi,
+                              ),
+                              if (_aktifBolumIndex + 1 < _toplamBolumSayisi) ...[
+                                const SizedBox(height: 10),
+                                _bolumKart(
+                                  _aktifBolumIndex + 1,
+                                  kilitli: true,
+                                ),
+                              ],
+                              const SizedBox(height: 12),
                               SizedBox(
                                 width: double.infinity,
-                                height: 52,
-                                child: ElevatedButton.icon(
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: sari,
-                                    foregroundColor: Colors.black,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius:
-                                          BorderRadius.circular(30),
-                                    ),
-                                  ),
-                                  
-onPressed: () {
-  Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (_) => const OyunSayfasi(),
-    ),
-  );
-},
-
-                                  icon: const Icon(Icons.play_arrow),
-                                  label: const Text(
-                                    'OYUNA BAŞLA',
-                                    style: TextStyle(
-                                      fontSize: 17,
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                                child: OutlinedButton.icon(
+                                  onPressed: _bolumleriAc,
+                                  icon: const Icon(Icons.view_list_rounded),
+                                  label: const Text('BÖLÜMLERİ GÖR'),
+                                  style: OutlinedButton.styleFrom(
+                                    foregroundColor: sari,
+                                    side: const BorderSide(color: sari),
                                   ),
                                 ),
+                              ),
+                              const SizedBox(height: 20),
+                              LayoutBuilder(
+                                builder: (context, constraints) {
+                                  final darEkran = constraints.maxWidth < 650;
+
+                                  Widget oyunButonu({
+                                    required String baslik,
+                                    required String altBaslik,
+                                    required IconData ikon,
+                                    required Color renk,
+                                    required Color yaziRengi,
+                                    required VoidCallback onPressed,
+                                  }) {
+                                    return SizedBox(
+                                      height: 116,
+                                      child: ElevatedButton(
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor: renk,
+                                          foregroundColor: yaziRengi,
+                                          elevation: 8,
+                                          shadowColor: renk.withOpacity(0.65),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(24),
+                                            side: BorderSide(
+                                              color: Colors.white.withOpacity(0.8),
+                                              width: 1.5,
+                                            ),
+                                          ),
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 8,
+                                            vertical: 10,
+                                          ),
+                                        ),
+                                        onPressed: onPressed,
+                                        child: Column(
+                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          children: [
+                                            Icon(ikon, size: 34),
+                                            const SizedBox(height: 5),
+                                            Text(
+                                              baslik,
+                                              textAlign: TextAlign.center,
+                                              style: const TextStyle(
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.w900,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 3),
+                                            Text(
+                                              altBaslik,
+                                              textAlign: TextAlign.center,
+                                              style: const TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    );
+                                  }
+
+                                  final butonlar = [
+                                    oyunButonu(
+                                      baslik: 'OYUNA BAŞLA',
+                                      altBaslik: 'Tek kişilik oyun',
+                                      ikon: Icons.play_arrow,
+                                      renk: sari,
+                                      yaziRengi: Colors.black,
+                                      onPressed: _oyunaBasla,
+                                    ),
+                                    oyunButonu(
+                                      baslik: 'ARKADAŞINLA OYNA',
+                                      altBaslik: 'Arkadaşınla karşılıklı oyna',
+                                      ikon: Icons.people,
+                                      renk: const Color(0xFFD90083),
+                                      yaziRengi: Colors.white,
+                                      onPressed: () {
+                                        ScaffoldMessenger.of(context).showSnackBar(
+                                          const SnackBar(
+                                            content: Text('Arkadaşınla oynama modu hazırlanıyor.'),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                    oyunButonu(
+                                      baslik: 'TURNUVA',
+                                      altBaslik: 'Turnuvalara katıl',
+                                      ikon: Icons.emoji_events,
+                                      renk: const Color(0xFF7900D8),
+                                      yaziRengi: Colors.white,
+                                      onPressed: () {
+                                        ScaffoldMessenger.of(context).showSnackBar(
+                                          const SnackBar(
+                                            content: Text('Turnuva modu hazırlanıyor.'),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ];
+
+                                  if (darEkran) {
+                                    return Column(
+                                      children: [
+                                        for (var i = 0; i < butonlar.length; i++) ...[
+                                          if (i > 0) const SizedBox(height: 10),
+                                          SizedBox(
+                                            width: double.infinity,
+                                            child: butonlar[i],
+                                          ),
+                                        ],
+                                      ],
+                                    );
+                                  }
+
+                                  return Row(
+                                    children: [
+                                      for (var i = 0; i < butonlar.length; i++) ...[
+                                        if (i > 0) const SizedBox(width: 12),
+                                        Expanded(child: butonlar[i]),
+                                      ],
+                                    ],
+                                  );
+                                },
                               ),
                             ],
                           ),
@@ -899,6 +1215,27 @@ Set<String> bulunanEkKelimeler = {};
   bool oyunBitti = false;
   String mesaj = '';
 
+  bool _bolumOynanabilir(int index) {
+    if (index < 0 || index >= sehirBolumleri.length) return false;
+    final bolum = sehirBolumleri[index];
+    return bolum.kelimeler.isNotEmpty &&
+        bolum.sorular.length == bolum.kelimeler.length;
+  }
+
+  int? _sonrakiOynanabilirBolum(int mevcutIndex) {
+    for (int i = mevcutIndex + 1; i < sehirBolumleri.length; i++) {
+      if (_bolumOynanabilir(i)) return i;
+    }
+    return null;
+  }
+
+  int get _sonOynanabilirBolumIndex {
+    for (int i = sehirBolumleri.length - 1; i >= 0; i--) {
+      if (_bolumOynanabilir(i)) return i;
+    }
+    return 0;
+  }
+
   String get cevap => kelimeler[seviye];
 
 String get soru => sehirBolumleri[sehirIndex].sorular[seviye];
@@ -929,68 +1266,88 @@ void initState() {
 
 Future<void> ilerlemeyiYukle() async {
   try {
-    // Önce cihazdaki kayıtlı ilerlemeyi yükle
     final prefs = await SharedPreferences.getInstance();
 
-    int kayitliSehir =
-        prefs.getInt('kelimeYolu_sehirIndex') ?? 0;
+    final kayitliSehir = prefs.getInt('kelimeYolu_sehirIndex') ?? 0;
+    final tamamlananKaydi = prefs.getInt('kelimeYolu_tamamlananBolum') ?? 0;
+    final tamamlanan = tamamlananKaydi > kayitliSehir
+        ? tamamlananKaydi
+        : kayitliSehir;
 
-    int kayitliSeviye =
-        prefs.getInt('kelimeYolu_seviye') ?? 0;
+    // Oyun tamamlandıysa ancak yeni bölüm içeriği eklendiyse devam etmeye izin ver.
+    final tamamlandi = prefs.getBool('kelimeYolu_oyunTamamlandi') ?? false;
+    if (tamamlandi && !_bolumOynanabilir(tamamlanan)) {
+      if (!mounted) return;
+      setState(() {
+        oyunBitti = true;
+      });
+      return;
+    }
+    if (tamamlandi && _bolumOynanabilir(tamamlanan)) {
+      await prefs.setBool('kelimeYolu_oyunTamamlandi', false);
+    }
 
-    int kayitliPuan =
-        prefs.getInt('kelimeYolu_puan') ?? 0;
+    final kayitliSeviye = prefs.getInt('kelimeYolu_seviye') ?? 0;
+    final kayitliPuan = prefs.getInt('kelimeYolu_puan') ?? 0;
+    final kayitliYildiz = prefs.getInt('kelimeYolu_yildiz') ?? 0;
 
-    int kayitliYildiz =
-        prefs.getInt('kelimeYolu_yildiz') ?? 0;
+    var guvenliSehir = tamamlanan.clamp(0, sehirBolumleri.length - 1);
+    if (!_bolumOynanabilir(guvenliSehir)) {
+      for (var i = guvenliSehir; i >= 0; i--) {
+        if (_bolumOynanabilir(i)) {
+          guvenliSehir = i;
+          break;
+        }
+      }
+    }
+    final sonSeviye = sehirBolumleri[guvenliSehir].kelimeler.length - 1;
+    final guvenliSeviye = guvenliSehir == kayitliSehir
+        ? kayitliSeviye.clamp(0, sonSeviye)
+        : 0;
 
-    // Şehir sınırını kontrol et
-    kayitliSehir = kayitliSehir.clamp(
-      0,
-      sehirBolumleri.length - 1,
-    );
-
+    if (!mounted) return;
     setState(() {
-      sehirIndex = kayitliSehir;
-      seviye = kayitliSeviye;
+      sehirIndex = guvenliSehir;
+      seviye = guvenliSeviye;
       puan = kayitliPuan;
       yildiz = kayitliYildiz;
+      oyunBitti = false;
       yeniSeviye();
     });
 
-    // Kullanıcı giriş yapmamışsa yerel kayıt yeterli
-    final kullanici =
-        Supabase.instance.client.auth.currentUser;
+    // Bulut kaydı yalnızca geçerli oturum ve oynanabilir bölüm varsa uygulanır.
+    try {
+      final session = Supabase.instance.client.auth.currentSession;
+      if (session == null) return;
 
-    if (kullanici == null) return;
+      final kayit = await Supabase.instance.client
+          .from('adana_progress')
+          .select('completed_level, completed_city')
+          .eq('user_id', session.user.id)
+          .maybeSingle();
 
-    // Giriş yapılmışsa Supabase kaydını kontrol et
-    final kayit = await Supabase.instance.client
-        .from('adana_progress')
-        .select('completed_level, completed_city')
-        .eq('user_id', kullanici.id)
-        .maybeSingle();
+      if (kayit == null || !mounted) return;
 
-    if (kayit == null || !mounted) return;
+      final rawSehir = kayit['completed_city'];
+      final rawSeviye = kayit['completed_level'];
+      final sunucuSehir = rawSehir is num ? rawSehir.toInt() : 0;
+      if (!_bolumOynanabilir(sunucuSehir)) return;
 
-    final sunucuSeviye =
-        kayit['completed_level'] as int;
+      final sunucuSonSeviye =
+          sehirBolumleri[sunucuSehir].kelimeler.length - 1;
+      final sunucuSeviye = (rawSeviye is num ? rawSeviye.toInt() : 0)
+          .clamp(0, sunucuSonSeviye);
 
-    final sunucuSehir =
-        kayit['completed_city'] as int? ?? 0;
-
-    setState(() {
-      sehirIndex = sunucuSehir.clamp(
-        0,
-        sehirBolumleri.length - 1,
-      );
-
-      seviye = sunucuSeviye;
-      yeniSeviye();
-    });
-
+      setState(() {
+        sehirIndex = sunucuSehir;
+        seviye = sunucuSeviye;
+        yeniSeviye();
+      });
+    } catch (e) {
+      debugPrint('Bulut ilerlemesi alınamadı; yerel kayıt kullanılacak: $e');
+    }
   } catch (e) {
-    debugPrint('İlerleme yükleme hatası: $e');
+    debugPrint('Yerel ilerleme yükleme hatası: $e');
   }
 }
 
@@ -1009,14 +1366,15 @@ Future<void> ilerlemeyiYukle() async {
   }
 
   void harfSec(int index) {
-    if (dogruCevap || secilenler.contains(index)) return;
+    if (!mounted || dogruCevap) return;
+    if (index < 0 || index >= harfler.length) return;
+    if (secilenler.contains(index)) return;
+    if (secilenler.length >= cevap.length) return;
 
-    if (secilenler.length < cevap.length) {
-      setState(() {
-        secilenler.add(index);
-        mesaj = '';
-      });
-    }
+    setState(() {
+      secilenler.add(index);
+      mesaj = '${secilenler.length} / ${cevap.length} harf seçildi.';
+    });
   }
 
 void ipucuKullan() {
@@ -1191,34 +1549,44 @@ Future<void> liderlikTablosunaKaydet() async {
 
  
 Future<void> sonrakiSeviye() async {
-  // Şehrin son kelimesine gelindiyse
   if (seviye == kelimeler.length - 1) {
+    final prefs = await SharedPreferences.getInstance();
+    final yeniTamamlanan = sehirIndex + 1;
+    final oncekiTamamlanan =
+        prefs.getInt('kelimeYolu_tamamlananBolum') ?? 0;
+    if (yeniTamamlanan > oncekiTamamlanan) {
+      await prefs.setInt('kelimeYolu_tamamlananBolum', yeniTamamlanan);
+    }
 
-    // Türkiye'deki son şehre de ulaşıldıysa oyun bitsin
-    if (sehirIndex == sehirBolumleri.length - 1) {
+    final sonrakiBolum = _sonrakiOynanabilirBolum(sehirIndex);
+
+    if (sonrakiBolum == null) {
+      await ilerlemeyiKaydet();
       await liderlikTablosunaKaydet();
+      await prefs.setBool('kelimeYolu_oyunTamamlandi', true);
 
       if (!mounted) return;
-
       setState(() {
         oyunBitti = true;
+        mesaj = 'Tebrikler! Bölümü tamamladın. Yeni bölüm yakında açılacak!';
       });
       return;
     }
-await ilerlemeyiKaydet();
 
-    // Sonraki şehre geç
+    await prefs.setBool('kelimeYolu_oyunTamamlandi', false);
+    await prefs.setInt('kelimeYolu_sehirIndex', sonrakiBolum);
+    await prefs.setInt('kelimeYolu_seviye', 0);
+
+    if (!mounted) return;
     setState(() {
-      sehirIndex++;
+      sehirIndex = sonrakiBolum;
       seviye = 0;
       yeniSeviye();
-      mesaj = '${sehirBolumleri[sehirIndex].ad} bölümüne hoş geldin!';
+      mesaj = '${sehirIndex + 1}. bölüm açıldı!';
     });
-
     return;
   }
 
-  // Aynı şehirde sonraki kelimeye geç
   setState(() {
     seviye++;
     yeniSeviye();
@@ -1227,50 +1595,97 @@ await ilerlemeyiKaydet();
 
 
 Future<void> ilerlemeyiKaydet() async {
-  final kullanici = Supabase.instance.client.auth.currentUser;
+  final bolumTamamlandi = seviye == kelimeler.length - 1;
+  final sonrakiBolum = bolumTamamlandi
+      ? _sonrakiOynanabilirBolum(sehirIndex)
+      : null;
 
-  final bool sehirTamamlandi = seviye == kelimeler.length - 1;
-
-  final int kaydedilecekSehir =
-      sehirTamamlandi ? sehirIndex + 1 : sehirIndex;
-
-  final int kaydedilecekSeviye =
-      sehirTamamlandi ? 0 : seviye + 1;
+  // Bir sonraki oynanabilir bölüm yoksa boş bölüm numarasını kaydetme.
+  final kaydedilecekSehir = bolumTamamlandi && sonrakiBolum != null
+      ? sonrakiBolum
+      : sehirIndex;
+  final kaydedilecekSeviye = bolumTamamlandi && sonrakiBolum != null
+      ? 0
+      : (bolumTamamlandi ? seviye : seviye + 1);
 
   try {
-    // Önce cihazın hafızasına kaydet
     final prefs = await SharedPreferences.getInstance();
-
     await prefs.setInt('kelimeYolu_sehirIndex', kaydedilecekSehir);
     await prefs.setInt('kelimeYolu_seviye', kaydedilecekSeviye);
     await prefs.setInt('kelimeYolu_puan', puan);
     await prefs.setInt('kelimeYolu_yildiz', yildiz);
 
-    // Giriş yapılmışsa Supabase hesabına da kaydet
-    if (kullanici != null) {
+    final session = Supabase.instance.client.auth.currentSession;
+    if (session != null) {
       await Supabase.instance.client.from('adana_progress').upsert({
-        'user_id': kullanici.id,
+        'user_id': session.user.id,
         'completed_city': kaydedilecekSehir,
         'completed_level': kaydedilecekSeviye,
         'updated_at': DateTime.now().toIso8601String(),
       });
     }
   } catch (e) {
-    debugPrint('İlerleme kayıt hatası: $e');
+    // Yerel kayıt tamamlandı; bulut senkronu başarısız olsa da oyun sürer.
+    debugPrint('İlerleme kayıt/senkron hatası: $e');
   }
 }
 
 
 
-  void oyunuYenidenBaslat() {
+  Future<void> oyunuYenidenBaslat() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('kelimeYolu_oyunTamamlandi', false);
+    await prefs.setInt('kelimeYolu_sehirIndex', 0);
+    await prefs.setInt('kelimeYolu_seviye', 0);
+    await prefs.setInt('kelimeYolu_puan', 0);
+    if (!mounted) return;
     setState(() {
-  sehirIndex = 0;
-  seviye = 0;
-  puan = 0;
-  oyunBitti = false;
-  yeniSeviye();
-});
+      sehirIndex = 0;
+      seviye = 0;
+      puan = 0;
+      oyunBitti = false;
+      yeniSeviye();
+    });
   }
+
+  Widget _oyunYanButonu({
+    required IconData ikon,
+    required String baslik,
+    required String alt,
+    required VoidCallback onTap,
+    required bool dar,
+  }) {
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton(
+        onPressed: onTap,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: const Color(0xFF3B087A),
+          foregroundColor: const Color(0xFFFFD54F),
+          padding: EdgeInsets.symmetric(vertical: dar ? 9 : 13, horizontal: 2),
+          elevation: 7,
+          shadowColor: const Color(0xFFB000FF),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(15),
+            side: const BorderSide(color: Color(0xFFE83BFF), width: 1.5),
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(ikon, size: dar ? 21 : 27),
+            const SizedBox(height: 3),
+            Text(baslik, textAlign: TextAlign.center,
+              style: TextStyle(fontSize: dar ? 10 : 12, fontWeight: FontWeight.bold)),
+            if (alt.isNotEmpty)
+              Text(alt, textAlign: TextAlign.center,
+                style: TextStyle(fontSize: dar ? 9 : 11, fontWeight: FontWeight.bold)),
+          ],
+        ),
+      ),
+    );
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -1298,9 +1713,9 @@ Future<void> ilerlemeyiKaydet() async {
                   ),
                 ),
                 const SizedBox(height: 15),
-                const Text(
-                  '10 seviyeyi de tamamladın!',
-                  style: TextStyle(fontSize: 18),
+                Text(
+                  '${kelimeler.length} kelimeyi de tamamladın!',
+                  style: const TextStyle(fontSize: 18),
                 ),
                 const SizedBox(height: 20),
                 Text(
@@ -1328,10 +1743,10 @@ Future<void> ilerlemeyiKaydet() async {
     }
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F6FF),
-    
+      backgroundColor: const Color(0xFF100020),
+
 appBar: AppBar(
-  backgroundColor: const Color(0xFFF4F6FF),
+  backgroundColor: const Color(0xFF100020),
   elevation: 0,
   centerTitle: false,
   leading: IconButton(
@@ -1368,154 +1783,84 @@ appBar: AppBar(
 ),
 
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            children: [
-           Row(
-  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  children: [
-    // SOL: SEVİYE
-    Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 14,
-        vertical: 8,
-      ),
-      decoration: BoxDecoration(
-        color: const Color(0xFF260044),
-        borderRadius: BorderRadius.circular(25),
-        border: Border.all(
-          color: const Color(0xFFFFD21F),
-          width: 1.5,
-        ),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0xFFB000FF),
-            blurRadius: 8,
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(
-            Icons.layers,
-            color: Color(0xFFFFD21F),
-            size: 20,
-          ),
-          const SizedBox(width: 6),
-          Text(
-            'SEVİYE ${seviye + 1} / ${kelimeler.length}',
-            style: const TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-              fontSize: 15,
-            ),
-          ),
-        ],
-      ),
-    ),
-
-    // ORTA: İPUCU
-Center(
-  child: Transform.translate(
-  offset: const Offset(-25, 0),
-  child: Row(
-    mainAxisSize: MainAxisSize.min,
-    mainAxisAlignment: MainAxisAlignment.center,
-    children: [
-      const Icon(
-        Icons.lightbulb,
-        color: Color(0xFFFFD21F),
-        size: 22,
-      ),
-      const SizedBox(width: 6),
-      Text(
-        'İPUCU: $yildiz',
-        style: const TextStyle(
-          color: Color(0xFF3155D9),
-          fontSize: 17,
-          fontWeight: FontWeight.bold,
-  ),
-  ), // Text kapanışı  // Text kapanışıF
-],   // children kapanışı
-),   // Row kapanışı
-),   // Transform.translate kapanışı
-), // Center kapanışı  // Center kapanışı
-
-    // SAĞ: PUAN
-    Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 14,
-        vertical: 8,
-      ),
-      decoration: BoxDecoration(
-        color: const Color(0xFF260044),
-        borderRadius: BorderRadius.circular(25),
-        border: Border.all(
-          color: const Color(0xFFFFD21F),
-          width: 1.5,
-        ),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0xFFB000FF),
-            blurRadius: 8,
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(
-            Icons.star,
-            color: Color(0xFFFFD21F),
-            size: 21,
-          ),
-          const SizedBox(width: 5),
-          Text(
-            'PUAN: $puan',
-            style: const TextStyle(
-              color: Color(0xFFFFD21F),
-              fontWeight: FontWeight.bold,
-              fontSize: 15,
-            ),
-          ),
-        ],
-      ),
-    ),
-  ],
-),   
-
-Transform.translate(
-  offset: const Offset(24, 0),
-  child: ElevatedButton.icon(
-    onPressed: yildiz > 0 && !dogruCevap
-        ? ipucuKullan
-        : null,
-    icon: const Icon(Icons.lightbulb_outline),
-    label: const Text('İPUCU KULLAN (1 ⭐)'),
-    style: ElevatedButton.styleFrom(
-  backgroundColor: const Color(0xFF4B087D),
-  foregroundColor: Colors.white,
-  disabledBackgroundColor: const Color(0xFF4B087D),
-  disabledForegroundColor: Colors.white,
-  elevation: 8,
-  shadowColor: const Color(0xFFB000FF),
-  padding: const EdgeInsets.symmetric(
-    horizontal: 28,
-    vertical: 12,
-  ),
-  minimumSize: const Size(0, 42),
-  shape: RoundedRectangleBorder(
-    borderRadius: BorderRadius.circular(30),
-    side: const BorderSide(
-      color: Color(0xFFFFD700),
-      width: 1,
-    ),
-  ),
-),
-  ),
-),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final darEkran = constraints.maxWidth < 600;
+            return SingleChildScrollView(
+              padding: EdgeInsets.all(darEkran ? 12 : 20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  // SOL: SEVİYE
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: darEkran ? 9 : 14,
+                      vertical: darEkran ? 7 : 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF260044),
+                      borderRadius: BorderRadius.circular(25),
+                      border: Border.all(color: const Color(0xFFFFD21F), width: 1.5),
+                      boxShadow: const [BoxShadow(color: Color(0xFFB000FF), blurRadius: 8)],
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.layers, color: const Color(0xFFFFD21F), size: darEkran ? 16 : 20),
+                        SizedBox(width: darEkran ? 4 : 6),
+                        Text(
+                          'SEVİYE ${seviye + 1} / ${kelimeler.length}',
+                          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: darEkran ? 10 : 15),
+                        ),
+                      ],
+                    ),
+                  ),
+                  // ORTA: İPUCU
+                  Expanded(
+                    child: Center(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.lightbulb, color: const Color(0xFFFFD21F), size: darEkran ? 17 : 22),
+                          const SizedBox(width: 4),
+                          Text(
+                            'İPUCU: $yildiz',
+                            style: TextStyle(color: const Color(0xFF7895FF), fontSize: darEkran ? 11 : 17, fontWeight: FontWeight.bold),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  // SAĞ: PUAN
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: darEkran ? 9 : 14,
+                      vertical: darEkran ? 7 : 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF260044),
+                      borderRadius: BorderRadius.circular(25),
+                      border: Border.all(color: const Color(0xFFFFD21F), width: 1.5),
+                      boxShadow: const [BoxShadow(color: Color(0xFFB000FF), blurRadius: 8)],
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.star, color: const Color(0xFFFFD21F), size: darEkran ? 16 : 21),
+                        const SizedBox(width: 4),
+                        Text(
+                          'PUAN: $puan',
+                          style: TextStyle(color: const Color(0xFFFFD21F), fontWeight: FontWeight.bold, fontSize: darEkran ? 10 : 15),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
 
               const SizedBox(height: 15),
               LinearProgressIndicator(
@@ -1523,7 +1868,7 @@ Transform.translate(
                 minHeight: 9,
                 borderRadius: BorderRadius.circular(10),
               ),
-              const SizedBox(height: 40),
+              SizedBox(height: darEkran ? 18 : 30),
 
 Container(
   width: double.infinity,
@@ -1562,16 +1907,16 @@ Container(
   ),
 ),
 
-              const SizedBox(height: 35),
+              SizedBox(height: darEkran ? 18 : 28),
               Wrap(
                 alignment: WrapAlignment.center,
-                spacing: 7,
+                spacing: darEkran ? 5 : 7,
                 children: List.generate(cevap.length, (index) {
                   return GestureDetector(
                     onTap: () => harfGeriAl(index),
                     child: Container(
-                      width: 52,
-                      height: 58,
+                      width: darEkran ? (constraints.maxWidth / (cevap.length > 8 ? 9 : cevap.length + 1)).clamp(30.0, 52.0) : 52,
+                      height: darEkran ? 50 : 58,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: Colors.white,
@@ -1596,44 +1941,124 @@ Container(
                   );
                 }),
               ),
-              const SizedBox(height: 40),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 10,
-                runSpacing: 12,
-                children: List.generate(harfler.length, (index) {
-                  bool kullanildi = secilenler.contains(index);
-
-                  return ElevatedButton(
-                    onPressed: kullanildi
-                        ? null
-                        : () => harfSec(index),
- 
-style: ElevatedButton.styleFrom(
-  backgroundColor: const Color(0xFF390875),
-  foregroundColor: Colors.white,
-  elevation: 12,
-  shadowColor: const Color(0xFFB52CFF),
-  minimumSize: const Size(68, 68),
-  fixedSize: const Size(68, 68),
-  padding: EdgeInsets.zero,
-  shape: const CircleBorder(
-    side: BorderSide(
-      color: Color(0xFFFFD43B),
-      width: 3,
-    ),
-  ),
-  textStyle: const TextStyle(
-    fontSize: 25,
-    fontWeight: FontWeight.bold,
-  ),
-),
-
-                    child: Text(harfler[index]),
-                  );
-                }),
+              SizedBox(height: darEkran ? 18 : 28),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  SizedBox(
+                    width: darEkran ? 52 : 68,
+                    child: Column(
+                      children: [
+                        _oyunYanButonu(ikon: Icons.lightbulb, baslik: 'İpucu', alt: '⭐ $yildiz', onTap: ipucuKullan, dar: darEkran),
+                        const SizedBox(height: 12),
+                        _oyunYanButonu(ikon: Icons.text_fields, baslik: 'Harf Aç', alt: '⭐ 1', onTap: ipucuKullan, dar: darEkran),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: LayoutBuilder(
+                      builder: (context, circleConstraints) {
+                        final diameter = circleConstraints.maxWidth.clamp(176.0, darEkran ? 230.0 : 330.0);
+                        final tile = (diameter * 0.235).clamp(40.0, 66.0);
+                        return Center(
+                          child: Container(
+                            width: diameter,
+                            height: diameter,
+                            padding: EdgeInsets.all(darEkran ? 8 : 14),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: const Color(0xFF21003D),
+                              border: Border.all(color: const Color(0xFFE83BFF), width: 2.5),
+                              boxShadow: const [BoxShadow(color: Color(0xFFB000FF), blurRadius: 18, spreadRadius: 2)],
+                            ),
+                            child: Center(
+                              child: Wrap(
+                                alignment: WrapAlignment.center,
+                                spacing: darEkran ? 3 : 8,
+                                runSpacing: darEkran ? 3 : 8,
+                                children: List.generate(harfler.length, (index) {
+                                  final kullanildi = secilenler.contains(index);
+                                  return Semantics(
+                                    button: true,
+                                    enabled: !kullanildi,
+                                    label: '${harfler[index]} harfini seç',
+                                    child: GestureDetector(
+                                      behavior: HitTestBehavior.opaque,
+                                      onTap: kullanildi ? null : () => harfSec(index),
+                                      child: AnimatedContainer(
+                                        duration: const Duration(milliseconds: 140),
+                                        width: tile,
+                                        height: tile,
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color: kullanildi
+                                              ? const Color(0xFF8A6B9C)
+                                              : const Color(0xFFFFC928),
+                                          shape: BoxShape.circle,
+                                          border: Border.all(
+                                            color: const Color(0xFFFFE77A),
+                                            width: 2,
+                                          ),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: const Color(0xFFB000FF).withOpacity(kullanildi ? 0.15 : 0.45),
+                                              blurRadius: kullanildi ? 3 : 9,
+                                              spreadRadius: kullanildi ? 0 : 1,
+                                            ),
+                                          ],
+                                        ),
+                                        child: Text(
+                                          harfler[index],
+                                          style: TextStyle(
+                                            color: kullanildi ? Colors.white70 : const Color(0xFF260044),
+                                            fontSize: darEkran ? 20 : 25,
+                                            fontWeight: FontWeight.w900,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                }),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  SizedBox(
+                    width: darEkran ? 52 : 68,
+                    child: Column(
+                      children: [
+                        _oyunYanButonu(
+                          ikon: Icons.shuffle, baslik: 'Karıştır', alt: '',
+                          onTap: () {
+                            setState(() {
+                              harfler.shuffle();
+                              secilenler.clear();
+                              mesaj = 'Harfler karıştırıldı.';
+                            });
+                          },
+                          dar: darEkran,
+                        ),
+                        const SizedBox(height: 12),
+                        _oyunYanButonu(
+                          ikon: Icons.star, baslik: 'Ekstra', alt: 'Kelime',
+                          onTap: () {
+                            setState(() {
+                              mesaj = '3 veya daha fazla harfle bonus kelime oluşturup kontrol et!';
+                            });
+                          },
+                          dar: darEkran,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 25),
+              const SizedBox(height: 18),
               Text(
                 mesaj,
                 textAlign: TextAlign.center,
@@ -1686,67 +2111,944 @@ const SizedBox(height: 12),
   icon: const Icon(Icons.home_outlined),
   label: const Text('ANA MENÜYE DÖN'),
 ),
-            ],
-          ),
+                ],
+              ),
+            );
+          },
         ),
       ),
     );
   }
 }
 
-class SehirlerSayfasi extends StatelessWidget {
+class SehirlerSayfasi extends StatefulWidget {
   const SehirlerSayfasi({super.key});
+
+  @override
+  State<SehirlerSayfasi> createState() => _SehirlerSayfasiState();
+}
+
+class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
+  static const int _toplamBolumSayisi = 81;
+  static const int _kartSayisiSayfa = 4;
+
+  final PageController _pageController = PageController();
+  int _aktifBolumIndex = 0;
+  int _tamamlananBolumSayisi = 0;
+  int _aktifSeviye = 0;
+  int _sayfaIndex = 0;
+  bool _yukleniyor = true;
+
+  int get _sayfaSayisi =>
+      (_toplamBolumSayisi + _kartSayisiSayfa - 1) ~/ _kartSayisiSayfa;
+
+  bool _bolumOynanabilir(int index) {
+    if (index < 0 || index >= sehirBolumleri.length) return false;
+    final bolum = sehirBolumleri[index];
+    return bolum.kelimeler.isNotEmpty &&
+        bolum.kelimeler.length == bolum.sorular.length;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _ilerlemeyiYukle();
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _ilerlemeyiYukle() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final kayitliIndex = prefs.getInt('kelimeYolu_sehirIndex') ?? 0;
+      final tamamlananKaydi = prefs.getInt('kelimeYolu_tamamlananBolum') ?? 0;
+      final tamamlanan = tamamlananKaydi > kayitliIndex
+          ? tamamlananKaydi
+          : kayitliIndex;
+      var hedefIndex = tamamlanan.clamp(0, _toplamBolumSayisi - 1);
+
+      if (!_bolumOynanabilir(hedefIndex)) {
+        for (var i = hedefIndex; i >= 0; i--) {
+          if (_bolumOynanabilir(i)) {
+            hedefIndex = i;
+            break;
+          }
+        }
+      }
+
+      final seviyeKaydi = prefs.getInt('kelimeYolu_seviye') ?? 0;
+      if (!mounted) return;
+      setState(() {
+        _aktifBolumIndex = hedefIndex;
+        _tamamlananBolumSayisi = tamamlanan;
+        _aktifSeviye = hedefIndex == kayitliIndex ? seviyeKaydi : 0;
+        _yukleniyor = false;
+      });
+
+      final hedefSayfa = hedefIndex ~/ _kartSayisiSayfa;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !_pageController.hasClients) return;
+        _pageController.jumpToPage(hedefSayfa);
+        if (_sayfaIndex != hedefSayfa) {
+          setState(() => _sayfaIndex = hedefSayfa);
+        }
+      });
+    } catch (e) {
+      debugPrint('Bölüm listesi ilerleme bilgisi yüklenemedi: $e');
+      if (mounted) setState(() => _yukleniyor = false);
+    }
+  }
+
+  Future<void> _aktifBolumuAc() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const OyunSayfasi()),
+    );
+    await _ilerlemeyiYukle();
+  }
+
+  IconData _bolumIkonu(int index) {
+    const ikonlar = <IconData>[
+      Icons.auto_stories_rounded,
+      Icons.location_city_rounded,
+      Icons.account_balance_rounded,
+      Icons.castle_rounded,
+      Icons.landscape_rounded,
+      Icons.temple_buddhist_rounded,
+      Icons.museum_rounded,
+      Icons.terrain_rounded,
+      Icons.water_rounded,
+      Icons.forest_rounded,
+      Icons.sailing_rounded,
+      Icons.flight_rounded,
+      Icons.rocket_launch_rounded,
+      Icons.science_rounded,
+      Icons.sports_soccer_rounded,
+      Icons.palette_rounded,
+      Icons.theater_comedy_rounded,
+      Icons.restaurant_rounded,
+      Icons.factory_rounded,
+      Icons.explore_rounded,
+    ];
+    return ikonlar[index % ikonlar.length];
+  }
+
+  Widget _bolumManzara(int index) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final w = constraints.maxWidth;
+        final h = constraints.maxHeight;
+        final scene = index % 4;
+        final column = scene % 2;
+        final row = scene ~/ 2;
+
+        return ClipRect(
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Positioned(
+                left: -column * w,
+                top: -row * h,
+                width: w * 2,
+                height: h * 2,
+                child: Image.asset(
+                  'assets/images/kelime_yolu_bolum_atlasi.jpg',
+                  fit: BoxFit.fill,
+                  filterQuality: FilterQuality.high,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _bolumKarti(int index) {
+    final bolum = index < sehirBolumleri.length
+        ? sehirBolumleri[index]
+        : null;
+    final tamamlandi = index < _tamamlananBolumSayisi;
+    final oynanabilir = _bolumOynanabilir(index);
+    final aktif = index == _aktifBolumIndex && oynanabilir && !tamamlandi;
+    final kilitli = !tamamlandi && !aktif;
+    final toplamSoru = bolum?.kelimeler.length ?? 20;
+    final ilerleme = tamamlandi
+        ? toplamSoru
+        : aktif
+            ? _aktifSeviye.clamp(0, toplamSoru)
+            : 0;
+
+    final vurgu = tamamlandi
+        ? const Color(0xFFFFC928)
+        : aktif
+            ? const Color(0xFFE83BFF)
+            : const Color(0xFF85709A);
+
+    const gorselRenkleri = <List<Color>>[
+      [Color(0xFF5420B8), Color(0xFF172C88)],
+      [Color(0xFF8A2C91), Color(0xFF263A9A)],
+      [Color(0xFF9A5424), Color(0xFF49216F)],
+      [Color(0xFF245B9C), Color(0xFF34206F)],
+      [Color(0xFF176C79), Color(0xFF29206F)],
+      [Color(0xFF6B328D), Color(0xFF1D347B)],
+    ];
+    final gorselRengi = gorselRenkleri[index % gorselRenkleri.length];
+
+    return GestureDetector(
+      onTap: aktif ? _aktifBolumuAc : null,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        padding: const EdgeInsets.all(9),
+        decoration: BoxDecoration(
+          color: kilitli
+              ? const Color(0xFF21152F)
+              : const Color(0xFF321052),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: vurgu, width: tamamlandi ? 2.5 : 2),
+          boxShadow: [
+            if (aktif)
+              BoxShadow(
+                color: const Color(0xFFE83BFF).withOpacity(0.30),
+                blurRadius: 16,
+                spreadRadius: 1,
+              ),
+            if (tamamlandi)
+              const BoxShadow(
+                color: Color(0x55FFC928),
+                blurRadius: 12,
+              ),
+          ],
+        ),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    '${index + 1}. Bölüm',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: kilitli ? Colors.white70 : Colors.white,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                ),
+                Container(
+                  width: 30,
+                  height: 30,
+                  decoration: BoxDecoration(
+                    color: tamamlandi
+                        ? const Color(0xFF18B957)
+                        : aktif
+                            ? const Color(0xFF8B35F5)
+                            : const Color(0xFF3B3048),
+                    shape: BoxShape.circle,
+                    border: Border.all(color: vurgu, width: 1.5),
+                  ),
+                  child: Icon(
+                    tamamlandi
+                        ? Icons.check_rounded
+                        : kilitli
+                            ? Icons.lock_rounded
+                            : Icons.play_arrow_rounded,
+                    color: Colors.white,
+                    size: 18,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 7),
+            Expanded(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(15),
+                child: Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: kilitli
+                          ? const [
+                              Color(0xFF51485B),
+                              Color(0xFF292331),
+                            ]
+                          : gorselRengi,
+                    ),
+                  ),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      if (kilitli)
+                        ColorFiltered(
+                          colorFilter: const ColorFilter.matrix([
+                            0.2126, 0.7152, 0.0722, 0, 0,
+                            0.2126, 0.7152, 0.0722, 0, 0,
+                            0.2126, 0.7152, 0.0722, 0, 0,
+                            0, 0, 0, 1, 0,
+                          ]),
+                          child: _bolumManzara(index),
+                        )
+                      else
+                        _bolumManzara(index),
+                      if (kilitli)
+                        Container(
+                          color: Colors.black.withOpacity(0.38),
+                          child: const Center(
+                            child: Icon(
+                              Icons.lock_rounded,
+                              size: 34,
+                              color: Colors.white70,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.star_rounded,
+                  color: kilitli ? Colors.white38 : const Color(0xFFFFC928),
+                  size: 19,
+                ),
+                const SizedBox(width: 4),
+                Text(
+                  '$ilerleme / $toplamSoru',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 7),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              decoration: BoxDecoration(
+                color: tamamlandi
+                    ? const Color(0xFF17A94C)
+                    : aktif
+                        ? const Color(0xFFFFC928)
+                        : const Color(0xFF51485B),
+                borderRadius: BorderRadius.circular(22),
+              ),
+              child: Text(
+                tamamlandi
+                    ? 'Tamamlandı'
+                    : aktif
+                        ? '▶  Oyna'
+                        : 'Kilitli',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: aktif
+                      ? const Color(0xFF321052)
+                      : Colors.white,
+                  fontWeight: FontWeight.w900,
+                  fontSize: 12,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF16072F),
       appBar: AppBar(
-        title: const Text('Türkiye Şehirleri'),
         backgroundColor: const Color(0xFF16072F),
         foregroundColor: Colors.white,
-      ),
-      body: ListView.builder(
-        padding: const EdgeInsets.all(16),
-        itemCount: sehirBolumleri.length,
-        itemBuilder: (context, index) {
-          final sehir = sehirBolumleri[index];
-
-return Card(
-  color: const Color(0xFF321052),
-  child: ListTile(
-    onTap: () {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => const OyunSayfasi(),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_rounded),
+          onPressed: () => Navigator.pop(context),
         ),
-      );
-    },
-
-              leading: CircleAvatar(
-                backgroundColor: const Color(0xFFFFCC28),
-                child: Text('${index + 1}'),
-              ),
-              title: Text(
-                sehir.ad,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              subtitle: Text(
-                '${sehir.kelimeler.length} kelimelik şehir bölümü',
-                style: const TextStyle(color: Colors.white70),
-              ),
-              trailing: const Icon(
-                Icons.arrow_forward_ios,
-                color: Colors.white,
-              ),
+        title: Image.asset(
+          'assets/images/kelime_yolu_logo.png',
+          height: 48,
+          fit: BoxFit.contain,
+        ),
+        centerTitle: true,
+        actions: const [
+          Padding(
+            padding: EdgeInsets.only(right: 12),
+            child: Center(
+              child: Icon(Icons.person_outline_rounded, color: Color(0xFFFFC928)),
             ),
-          );
-        },
+          ),
+        ],
       ),
+      body: _yukleniyor
+          ? const Center(child: CircularProgressIndicator())
+          : LayoutBuilder(
+              builder: (context, constraints) {
+                final mobil = constraints.maxWidth < 700;
+                final bolumIlerlemesi = _tamamlananBolumSayisi.clamp(
+                  0,
+                  _toplamBolumSayisi,
+                );
+
+                return SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 22),
+                  child: Column(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 22,
+                          vertical: 12,
+                        ),
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            colors: [
+                              Color(0xFFFFD34D),
+                              Color(0xFFFFA900),
+                            ],
+                          ),
+                          borderRadius: BorderRadius.circular(18),
+                          boxShadow: const [
+                            BoxShadow(
+                              color: Color(0x66FFC928),
+                              blurRadius: 14,
+                            ),
+                          ],
+                        ),
+                        child: const Text(
+                          'BÖLÜM SEÇİMİ',
+                          style: TextStyle(
+                            color: Color(0xFF321052),
+                            fontSize: 21,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      Builder(
+                        builder: (context) {
+                          final kartGenisligi =
+                              (constraints.maxWidth - 32 - 24) / 4;
+                          final kartYuksekligi =
+                              (kartGenisligi / 0.66).clamp(230.0, 285.0);
+                          final kartOrani = kartGenisligi / kartYuksekligi;
+
+                          return Column(
+                            children: [
+                              SizedBox(
+                                height: kartYuksekligi,
+                                child: PageView.builder(
+                                  controller: _pageController,
+                                  itemCount: _sayfaSayisi,
+                                  onPageChanged: (page) {
+                                    setState(() => _sayfaIndex = page);
+                                  },
+                                  itemBuilder: (context, page) {
+                                    final ilkIndex = page * _kartSayisiSayfa;
+                                    final kalan = _toplamBolumSayisi - ilkIndex;
+                                    final adet = kalan < _kartSayisiSayfa
+                                        ? kalan
+                                        : _kartSayisiSayfa;
+
+                                    return GridView.count(
+                                      physics: const NeverScrollableScrollPhysics(),
+                                      padding: const EdgeInsets.all(3),
+                                      crossAxisCount: 4,
+                                      crossAxisSpacing: 6,
+                                      mainAxisSpacing: 6,
+                                      childAspectRatio: kartOrani,
+                                      children: List.generate(
+                                        adet,
+                                        (offset) => _bolumKarti(ilkIndex + offset),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                              const SizedBox(height: 7),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  IconButton(
+                                    onPressed: _sayfaIndex > 0
+                                        ? () => _pageController.previousPage(
+                                              duration: const Duration(milliseconds: 220),
+                                              curve: Curves.easeOut,
+                                            )
+                                        : null,
+                                    icon: const Icon(Icons.chevron_left_rounded),
+                                    color: const Color(0xFFE83BFF),
+                                  ),
+                                  Text(
+                                    'Sayfa ${_sayfaIndex + 1} / $_sayfaSayisi',
+                                    style: const TextStyle(
+                                      color: Colors.white70,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Row(
+                                    children: List.generate(
+                                      5,
+                                      (dot) => Container(
+                                        width: 7,
+                                        height: 7,
+                                        margin: const EdgeInsets.symmetric(horizontal: 3),
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: dot == (_sayfaIndex % 5)
+                                              ? const Color(0xFFFFC928)
+                                              : Colors.white38,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  IconButton(
+                                    onPressed: _sayfaIndex + 1 < _sayfaSayisi
+                                        ? () => _pageController.nextPage(
+                                              duration: const Duration(milliseconds: 220),
+                                              curve: Curves.easeOut,
+                                            )
+                                        : null,
+                                    icon: const Icon(Icons.chevron_right_rounded),
+                                    color: const Color(0xFFE83BFF),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 18),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(15),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF2D0A54),
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(
+                            color: const Color(0xFFB000FF),
+                            width: 1.5,
+                          ),
+                        ),
+                        child: Column(
+                          children: [
+                            Row(
+                              children: [
+                                const Icon(
+                                  Icons.star_rounded,
+                                  color: Color(0xFFFFC928),
+                                  size: 32,
+                                ),
+                                const SizedBox(width: 8),
+                                const Expanded(
+                                  child: Text(
+                                    'Bölüm İlerlemesi',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w900,
+                                    ),
+                                  ),
+                                ),
+                                Text(
+                                  '$bolumIlerlemesi / $_toplamBolumSayisi Tamamlandı',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 10),
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(12),
+                              child: LinearProgressIndicator(
+                                value: bolumIlerlemesi / _toplamBolumSayisi,
+                                minHeight: 12,
+                                backgroundColor: const Color(0xFF633078),
+                                valueColor: const AlwaysStoppedAnimation(
+                                  Color(0xFFFFC928),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 18),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 58,
+                        child: ElevatedButton.icon(
+                          onPressed: _bolumOynanabilir(_aktifBolumIndex) &&
+                                  _aktifBolumIndex >= _tamamlananBolumSayisi
+                              ? _aktifBolumuAc
+                              : null,
+                          icon: const Icon(Icons.play_arrow_rounded, size: 30),
+                          label: const Text(
+                            'OYUNA BAŞLA',
+                            style: TextStyle(
+                              fontSize: 19,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFFFFC928),
+                            foregroundColor: const Color(0xFF321052),
+                            disabledBackgroundColor: const Color(0xFF51485B),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(30),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: () {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('Arkadaşınla oynama modu hazırlanıyor.'),
+                                  ),
+                                );
+                              },
+                              icon: const Icon(Icons.people_alt_rounded),
+                              label: const Text('Arkadaşınla Oyna'),
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: Colors.white,
+                                side: const BorderSide(color: Color(0xFFE83BFF)),
+                                padding: const EdgeInsets.symmetric(vertical: 13),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: () {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('Turnuva modu hazırlanıyor.'),
+                                  ),
+                                );
+                              },
+                              icon: const Icon(Icons.emoji_events_rounded),
+                              label: const Text('Turnuva'),
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: Colors.white,
+                                side: const BorderSide(color: Color(0xFFE83BFF)),
+                                padding: const EdgeInsets.symmetric(vertical: 13),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
     );
   }
 }
+
+
+class BolumManzaraPainter extends CustomPainter {
+  const BolumManzaraPainter({
+    required this.index,
+    required this.kilitli,
+  });
+
+  final int index;
+  final bool kilitli;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    final palettes = <List<Color>>[
+      [const Color(0xFF263B9B), const Color(0xFFFF8C75)],
+      [const Color(0xFF34258E), const Color(0xFFFFB45C)],
+      [const Color(0xFF3A287B), const Color(0xFFFFA45E)],
+      [const Color(0xFF174C9C), const Color(0xFFB9D8FF)],
+      [const Color(0xFF145B78), const Color(0xFF5DD6C4)],
+      [const Color(0xFF55258B), const Color(0xFFFFC66E)],
+    ];
+    final colors = palettes[index % palettes.length];
+    final sky = Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [colors.first, colors.last],
+      ).createShader(rect);
+    canvas.drawRect(rect, sky);
+
+    final sunPaint = Paint()..color = const Color(0xFFFFE5A0).withOpacity(0.85);
+    canvas.drawCircle(
+      Offset(size.width * 0.78, size.height * 0.25),
+      size.height * 0.12,
+      sunPaint,
+    );
+
+    final ground = Paint()..color = const Color(0xFF20154E).withOpacity(0.72);
+    final groundPath = Path()
+      ..moveTo(0, size.height * 0.72)
+      ..quadraticBezierTo(size.width * 0.48, size.height * 0.58, size.width, size.height * 0.73)
+      ..lineTo(size.width, size.height)
+      ..lineTo(0, size.height)
+      ..close();
+    canvas.drawPath(groundPath, ground);
+
+    void drawMountain(double x, double peakY, double width, Color color) {
+      final p = Path()
+        ..moveTo(x, size.height * 0.82)
+        ..lineTo(x + width * 0.48, peakY)
+        ..lineTo(x + width, size.height * 0.82)
+        ..close();
+      canvas.drawPath(p, Paint()..color = color);
+    }
+
+    void drawBalloon(double x, double y, double scale) {
+      final balloonRect = Rect.fromCenter(
+        center: Offset(x, y),
+        width: size.width * 0.13 * scale,
+        height: size.height * 0.34 * scale,
+      );
+      canvas.drawOval(
+        balloonRect,
+        Paint()..color = const Color(0xFFFFD05A),
+      );
+      canvas.drawArc(
+        balloonRect,
+        0.15,
+        2.8,
+        false,
+        Paint()
+          ..color = const Color(0xFF9D315B)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2,
+      );
+      final basket = Rect.fromCenter(
+        center: Offset(x, y + balloonRect.height * 0.62),
+        width: size.width * 0.055 * scale,
+        height: size.height * 0.055 * scale,
+      );
+      canvas.drawLine(
+        Offset(x - balloonRect.width * 0.2, y + balloonRect.height * 0.36),
+        basket.topCenter,
+        Paint()..color = const Color(0xFF6A3A2A)..strokeWidth = 1.3,
+      );
+      canvas.drawLine(
+        Offset(x + balloonRect.width * 0.2, y + balloonRect.height * 0.36),
+        basket.topCenter,
+        Paint()..color = const Color(0xFF6A3A2A)..strokeWidth = 1.3,
+      );
+      canvas.drawRect(basket, Paint()..color = const Color(0xFF6A3A2A));
+    }
+
+    switch (index % 4) {
+      case 0:
+        // İstanbul silüeti, cami kubbeleri, minareler ve Boğaz köprüsü.
+        final water = Paint()..color = const Color(0xFF123D86);
+        canvas.drawRect(
+          Rect.fromLTWH(0, size.height * 0.72, size.width, size.height * 0.28),
+          water,
+        );
+        final building = Paint()..color = const Color(0xFF30205F);
+        canvas.drawRect(
+          Rect.fromLTWH(size.width * 0.08, size.height * 0.53, size.width * 0.48, size.height * 0.22),
+          building,
+        );
+        final dome = Paint()..color = const Color(0xFFFFC95C);
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: Offset(size.width * 0.31, size.height * 0.53),
+            width: size.width * 0.35,
+            height: size.height * 0.30,
+          ),
+          dome,
+        );
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: Offset(size.width * 0.31, size.height * 0.57),
+            width: size.width * 0.30,
+            height: size.height * 0.26,
+          ),
+          Paint()..color = const Color(0xFF293B91),
+        );
+        for (final x in [0.12, 0.23, 0.43, 0.53]) {
+          canvas.drawRRect(
+            RRect.fromRectAndRadius(
+              Rect.fromLTWH(size.width * x, size.height * 0.23, size.width * 0.018, size.height * 0.45),
+              const Radius.circular(3),
+            ),
+            Paint()..color = const Color(0xFFFFD36B),
+          );
+          canvas.drawCircle(
+            Offset(size.width * (x + 0.009), size.height * 0.22),
+            size.width * 0.012,
+            Paint()..color = const Color(0xFFFFD36B),
+          );
+        }
+        final bridge = Paint()
+          ..color = const Color(0xFFFFD36B)
+          ..strokeWidth = 2.2
+          ..style = PaintingStyle.stroke;
+        canvas.drawLine(
+          Offset(size.width * 0.52, size.height * 0.57),
+          Offset(size.width * 0.98, size.height * 0.57),
+          bridge,
+        );
+        canvas.drawLine(
+          Offset(size.width * 0.60, size.height * 0.37),
+          Offset(size.width * 0.60, size.height * 0.73),
+          bridge,
+        );
+        canvas.drawLine(
+          Offset(size.width * 0.88, size.height * 0.37),
+          Offset(size.width * 0.88, size.height * 0.73),
+          bridge,
+        );
+        canvas.drawLine(
+          Offset(size.width * 0.60, size.height * 0.37),
+          Offset(size.width * 0.88, size.height * 0.37),
+          bridge,
+        );
+        for (var i = 0; i < 5; i++) {
+          canvas.drawLine(
+            Offset(size.width * (0.60 + i * 0.07), size.height * 0.37),
+            Offset(size.width * (0.60 + i * 0.07), size.height * 0.57),
+            bridge..strokeWidth = 0.8,
+          );
+        }
+        for (var i = 0; i < 4; i++) {
+          canvas.drawLine(
+            Offset(size.width * (0.08 + i * 0.23), size.height * (0.82 + (i % 2) * 0.07)),
+            Offset(size.width * (0.20 + i * 0.23), size.height * (0.82 + (i % 2) * 0.07)),
+            Paint()..color = const Color(0xFF58CFFF)..strokeWidth = 1.4,
+          );
+        }
+        break;
+      case 1:
+        // Kapadokya vadisi ve sıcak hava balonları.
+        drawMountain(-size.width * 0.05, size.height * 0.34, size.width * 0.55, const Color(0xFFB65D43));
+        drawMountain(size.width * 0.36, size.height * 0.42, size.width * 0.72, const Color(0xFF8D4A54));
+        final rock = Paint()..color = const Color(0xFFE7A45A);
+        for (var i = 0; i < 5; i++) {
+          final x = size.width * (0.08 + i * 0.19);
+          final h = size.height * (0.20 + (i % 3) * 0.035);
+          final p = Path()
+            ..moveTo(x, size.height * 0.82)
+            ..lineTo(x + size.width * 0.045, size.height * 0.82 - h * 0.72)
+            ..lineTo(x + size.width * 0.08, size.height * 0.82 - h)
+            ..lineTo(x + size.width * 0.12, size.height * 0.82 - h * 0.68)
+            ..lineTo(x + size.width * 0.15, size.height * 0.82)
+            ..close();
+          canvas.drawPath(p, rock);
+        }
+        drawBalloon(size.width * 0.27, size.height * 0.34, 1.0);
+        drawBalloon(size.width * 0.60, size.height * 0.25, 0.72);
+        drawBalloon(size.width * 0.82, size.height * 0.43, 0.55);
+        break;
+      case 2:
+        // Efes antik kenti: sütunlar, alınlık ve taş basamaklar.
+        final stone = Paint()..color = const Color(0xFFFFD18A);
+        final darkStone = Paint()..color = const Color(0xFF9A5B3D);
+        final roof = Path()
+          ..moveTo(size.width * 0.12, size.height * 0.43)
+          ..lineTo(size.width * 0.50, size.height * 0.17)
+          ..lineTo(size.width * 0.88, size.height * 0.43)
+          ..close();
+        canvas.drawPath(roof, stone);
+        canvas.drawRect(
+          Rect.fromLTWH(size.width * 0.14, size.height * 0.42, size.width * 0.72, size.height * 0.09),
+          darkStone,
+        );
+        for (var i = 0; i < 6; i++) {
+          final x = size.width * (0.19 + i * 0.12);
+          canvas.drawRect(
+            Rect.fromLTWH(x, size.height * 0.49, size.width * 0.065, size.height * 0.34),
+            stone,
+          );
+          canvas.drawRect(
+            Rect.fromLTWH(x - size.width * 0.012, size.height * 0.48, size.width * 0.09, size.height * 0.035),
+            darkStone,
+          );
+          canvas.drawRect(
+            Rect.fromLTWH(x - size.width * 0.012, size.height * 0.81, size.width * 0.09, size.height * 0.035),
+            darkStone,
+          );
+        }
+        canvas.drawRect(
+          Rect.fromLTWH(size.width * 0.08, size.height * 0.86, size.width * 0.84, size.height * 0.045),
+          darkStone,
+        );
+        break;
+      case 3:
+        // Karlı dağlar, taş kale ve bayrak.
+        drawMountain(-size.width * 0.08, size.height * 0.18, size.width * 0.70, const Color(0xFF8AB7E8));
+        drawMountain(size.width * 0.32, size.height * 0.12, size.width * 0.78, const Color(0xFFD9E9FF));
+        final snow = Paint()..color = const Color(0xFFF5F5FF);
+        final peak = Path()
+          ..moveTo(size.width * 0.15, size.height * 0.39)
+          ..lineTo(size.width * 0.30, size.height * 0.18)
+          ..lineTo(size.width * 0.39, size.height * 0.34)
+          ..lineTo(size.width * 0.48, size.height * 0.14)
+          ..lineTo(size.width * 0.67, size.height * 0.42)
+          ..close();
+        canvas.drawPath(peak, snow);
+        final castle = Paint()..color = const Color(0xFFD69A3D);
+        canvas.drawRect(
+          Rect.fromLTWH(size.width * 0.48, size.height * 0.53, size.width * 0.42, size.height * 0.29),
+          castle,
+        );
+        for (var i = 0; i < 4; i++) {
+          canvas.drawRect(
+            Rect.fromLTWH(size.width * (0.46 + i * 0.12), size.height * 0.47, size.width * 0.09, size.height * 0.10),
+            castle,
+          );
+        }
+        canvas.drawRect(
+          Rect.fromLTWH(size.width * 0.73, size.height * 0.27, 1.5, size.height * 0.23),
+          Paint()..color = const Color(0xFFFFE5A0),
+        );
+        final flag = Path()
+          ..moveTo(size.width * 0.74, size.height * 0.28)
+          ..lineTo(size.width * 0.91, size.height * 0.32)
+          ..lineTo(size.width * 0.74, size.height * 0.39)
+          ..close();
+        canvas.drawPath(flag, Paint()..color = const Color(0xFFE33D52));
+        break;
+    }
+
+    // Alt kenarda kartın görseline derinlik veren hafif ışık.
+    canvas.drawRect(
+      Rect.fromLTWH(0, size.height * 0.88, size.width, size.height * 0.12),
+      Paint()
+        ..shader = LinearGradient(
+          colors: [Colors.transparent, const Color(0xFF16072F).withOpacity(0.30)],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        ).createShader(rect),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant BolumManzaraPainter oldDelegate) =>
+      oldDelegate.index != index || oldDelegate.kilitli != kilitli;
+}
+
