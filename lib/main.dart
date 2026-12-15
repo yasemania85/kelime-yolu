@@ -2237,6 +2237,37 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
     return ikonlar[index % ikonlar.length];
   }
 
+  Widget _bolumManzara(int index) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final w = constraints.maxWidth;
+        final h = constraints.maxHeight;
+        final scene = index % 4;
+        final column = scene % 2;
+        final row = scene ~/ 2;
+
+        return ClipRect(
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Positioned(
+                left: -column * w,
+                top: -row * h,
+                width: w * 2,
+                height: h * 2,
+                child: Image.asset(
+                  'assets/images/kelime_yolu_bolum_atlasi.jpg',
+                  fit: BoxFit.fill,
+                  filterQuality: FilterQuality.high,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   Widget _bolumKarti(int index) {
     final bolum = index < sehirBolumleri.length
         ? sehirBolumleri[index]
@@ -2362,22 +2393,10 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
                             0.2126, 0.7152, 0.0722, 0, 0,
                             0, 0, 0, 1, 0,
                           ]),
-                          child: CustomPaint(
-                          painter: BolumManzaraPainter(
-                            index: index,
-                            kilitli: kilitli,
-                          ),
-                          child: const SizedBox.expand(),
-                        ),
+                          child: _bolumManzara(index),
                         )
                       else
-                        CustomPaint(
-                          painter: BolumManzaraPainter(
-                            index: index,
-                            kilitli: kilitli,
-                          ),
-                          child: const SizedBox.expand(),
-                        ),
+                        _bolumManzara(index),
                       if (kilitli)
                         Container(
                           color: Colors.black.withOpacity(0.38),
@@ -2523,7 +2542,7 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
                           final kartGenisligi =
                               (constraints.maxWidth - 32 - 24) / 4;
                           final kartYuksekligi =
-                              (kartGenisligi / 0.66).clamp(142.0, 225.0);
+                              (kartGenisligi / 0.66).clamp(230.0, 285.0);
                           final kartOrani = kartGenisligi / kartYuksekligi;
 
                           return Column(
