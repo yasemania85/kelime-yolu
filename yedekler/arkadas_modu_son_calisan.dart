@@ -120,10 +120,14 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
       questions.add({'question': section.sorular[i], 'answer': section.kelimeler[i]});
     }
     try {
-      await db.rpc('create_friend_match', params: {
+      final matchId = await db.rpc('create_friend_match', params: {
         'p_friend_id': friend['id'], 'p_section_index': index, 'p_questions': questions,
       });
-      mesaj('Maç daveti gönderildi.');
+      if (!mounted) return;
+      mesaj('Maç daveti gönderildi. Arkadaşın katılınca maç başlayacak.');
+      await Navigator.push(context, MaterialPageRoute(
+        builder: (_) => ArkadasMacSayfasi(matchId: matchId.toString()),
+      ));
       await yukle();
     } catch (e) { mesaj('Davet gönderilemedi: ' + e.toString()); }
   }
@@ -235,14 +239,19 @@ class _ArkadasMacSayfasiState extends State<ArkadasMacSayfasi> {
         loading = false;
       });
       if (data['status'] == 'completed') timer?.cancel();
-      if (data['winner_id'] != null || seconds == 0) advanceRound();
+      if (data['status'] == 'active' && (data['winner_id'] != null || seconds == 0)) advanceRound();
     } catch (e) {
       if (mounted) setState(() => loading = false);
     }
   }
 
   void tick() {
-    if (!mounted || state == null || state!['status'] != 'active') return;
+    if (!mounted || state == null) return;
+    if (state!['status'] == 'pending') {
+      refreshState();
+      return;
+    }
+    if (state!['status'] != 'active') return;
     if (seconds > 0) setState(() => seconds--);
     if (seconds == 0 || state!['winner_id'] != null) advanceRound();
     else if (seconds % 2 == 0) refreshState();
@@ -313,7 +322,14 @@ class _ArkadasMacSayfasiState extends State<ArkadasMacSayfasi> {
     return Scaffold(
       backgroundColor: const Color(0xFF16072F),
       appBar: AppBar(title: const Text('ARKADAŞ MAÇI'), backgroundColor: const Color(0xFF291052), foregroundColor: Colors.white),
-      body: Padding(padding: const EdgeInsets.all(16), child: Column(children: [
+      body: state?['status'] == 'pending'
+        ? const Center(child: Padding(
+            padding: EdgeInsets.all(24),
+            child: Text('Davet gönderildi. Arkadaşının maça katılması bekleniyor...',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
+          ))
+        : Padding(padding: const EdgeInsets.all(16), child: Column(children: [
         Row(children: [
           scoreCard(me.isEmpty ? 'Sen' : me.first['display_name'].toString(), me.isEmpty ? 0 : me.first['score'] as int),
           scoreCard(opponent.isEmpty ? 'Arkadaşın' : opponent.first['display_name'].toString(), opponent.isEmpty ? 0 : opponent.first['score'] as int),
