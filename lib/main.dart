@@ -120,10 +120,15 @@ Future<void> _submit() async {
     Supabase.instance.client.auth.currentSession;
 
 if (mounted && session != null) {
-  await Supabase.instance.client.from('profiles').upsert({
-    'id': session.user.id,
-    'display_name': kullaniciAdi,
-  }, onConflict: 'id');
+  try {
+    await Supabase.instance.client.from('profiles').upsert({
+      'id': session.user.id,
+      'display_name': kullaniciAdi,
+    }, onConflict: 'id');
+  } catch (e) {
+    // Profile sync is optional until the profile migration is applied.
+    debugPrint('Oyuncu profili senkronize edilemedi: $e');
+  }
 
   final prefs = await SharedPreferences.getInstance();
 
