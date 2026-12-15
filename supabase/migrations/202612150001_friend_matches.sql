@@ -137,22 +137,34 @@ begin
   select * into v_match from public.friend_matches
   where id = p_match_id for update;
   if not found then raise exception 'Maç bulunamadı.'; end if;
+  if auth.uid() = v_match.created_by then
+    raise exception 'Maç davetini yalnızca davet edilen arkadaşın kabul edebilir.';
+  end if;
   if not exists (select 1 from public.friend_match_players where match_id = p_match_id and user_id = auth.uid()) then
     raise exception 'Bu maça katılma yetkin yok.';
   end if;
-  if v_match.status = 'pending' then
-    update public.friend_matches
-    set status = 'active', started_at = now()
-    where id = p_match_id;
-    update public.friend_match_rounds
-    set started_at = now()
-    where match_id = p_match_id and round_no = 1;
+  if not exists (
+    select 1 from public.friend_requests
+    where status = 'accepted'
+      and ((sender_id = v_match.created_by and receiver_id = auth.uid())
+        or (sender_id = auth.uid() and receiver_id = v_match.created_by))
+  ) then raise exception 'Maçı oluşturan oyuncu arkadaş listende değil.'; end if;
+  if v_match.status <> 'pending' then
+    raise exception 'Bu maç daveti artık beklemede değil.';
   end if;
+
+  update public.friend_matches
+  set status = 'active', started_at = now()
+  where id = p_match_id;
+  update public.friend_match_rounds
+  set started_at = now()
+  where match_id = p_match_id and round_no = 1;
+
   select question_text into v_question from public.friend_match_rounds
-  where match_id = p_match_id and round_no = v_match.current_round;
+  where match_id = p_match_id and round_no = 1;
   return jsonb_build_object(
     'status', 'active',
-    'current_round', v_match.current_round,
+    'current_round', 1,
     'total_rounds', v_match.total_rounds,
     'question', v_question,
     'round_started_at', now()
