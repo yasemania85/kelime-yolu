@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import 'sehir_verileri.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -2362,16 +2363,16 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
                             0.2126, 0.7152, 0.0722, 0, 0,
                             0, 0, 0, 1, 0,
                           ]),
-                          child: Image.asset(
-                            'assets/images/bolum_karti_arka_plan.jpg',
+                          child: SvgPicture.asset(
+                            'assets/images/bolum_karti_arka_plan.svg',
                             width: double.infinity,
                             height: double.infinity,
                             fit: BoxFit.cover,
                           ),
                         )
                       else
-                        Image.asset(
-                          'assets/images/bolum_karti_arka_plan.jpg',
+                        SvgPicture.asset(
+                          'assets/images/bolum_karti_arka_plan.svg',
                           width: double.infinity,
                           height: double.infinity,
                           fit: BoxFit.cover,
