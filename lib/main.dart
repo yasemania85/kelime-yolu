@@ -2130,10 +2130,17 @@ class SehirlerSayfasi extends StatefulWidget {
 
 class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
   static const int _toplamBolumSayisi = 81;
+  static const int _kartSayisiSayfa = 4;
+
+  final PageController _pageController = PageController();
   int _aktifBolumIndex = 0;
   int _tamamlananBolumSayisi = 0;
   int _aktifSeviye = 0;
+  int _sayfaIndex = 0;
   bool _yukleniyor = true;
+
+  int get _sayfaSayisi =>
+      (_toplamBolumSayisi + _kartSayisiSayfa - 1) ~/ _kartSayisiSayfa;
 
   bool _bolumOynanabilir(int index) {
     if (index < 0 || index >= sehirBolumleri.length) return false;
@@ -2146,6 +2153,12 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
   void initState() {
     super.initState();
     _ilerlemeyiYukle();
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
   }
 
   Future<void> _ilerlemeyiYukle() async {
@@ -2176,6 +2189,14 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
         _yukleniyor = false;
       });
 
+      final hedefSayfa = hedefIndex ~/ _kartSayisiSayfa;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !_pageController.hasClients) return;
+        _pageController.jumpToPage(hedefSayfa);
+        if (_sayfaIndex != hedefSayfa) {
+          setState(() => _sayfaIndex = hedefSayfa);
+        }
+      });
     } catch (e) {
       debugPrint('Bölüm listesi ilerleme bilgisi yüklenemedi: $e');
       if (mounted) setState(() => _yukleniyor = false);
@@ -2333,12 +2354,28 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      CustomPaint(
-                        painter: BolumManzaraPainter(
-                          index: index,
-                          kilitli: kilitli,
+                      if (kilitli)
+                        ColorFiltered(
+                          colorFilter: const ColorFilter.matrix([
+                            0.2126, 0.7152, 0.0722, 0, 0,
+                            0.2126, 0.7152, 0.0722, 0, 0,
+                            0.2126, 0.7152, 0.0722, 0, 0,
+                            0, 0, 0, 1, 0,
+                          ]),
+                          child: Image.asset(
+                            'assets/images/bolum_karti_arka_plan.jpg',
+                            width: double.infinity,
+                            height: double.infinity,
+                            fit: BoxFit.cover,
+                          ),
+                        )
+                      else
+                        Image.asset(
+                          'assets/images/bolum_karti_arka_plan.jpg',
+                          width: double.infinity,
+                          height: double.infinity,
+                          fit: BoxFit.cover,
                         ),
-                      ),
                       if (kilitli)
                         Container(
                           color: Colors.black.withOpacity(0.38),
@@ -2479,33 +2516,100 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
                         ),
                       ),
                       const SizedBox(height: 14),
-                      const SizedBox(height: 5),
-                      const Text(
-                        'Mevcut bölümün ve sıradaki hedefin',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.white70,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      SizedBox(
-                        height: mobil ? 390 : 500,
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Expanded(
-                              child: _bolumKarti(_aktifBolumIndex),
-                            ),
-                            if (_aktifBolumIndex + 1 < _toplamBolumSayisi) ...[
-                              SizedBox(width: mobil ? 10 : 18),
-                              Expanded(
-                                child: _bolumKarti(_aktifBolumIndex + 1),
+                      Builder(
+                        builder: (context) {
+                          final kartGenisligi =
+                              (constraints.maxWidth - 32 - 24) / 4;
+                          final kartYuksekligi =
+                              (kartGenisligi / 0.66).clamp(142.0, 225.0);
+                          final kartOrani = kartGenisligi / kartYuksekligi;
+
+                          return Column(
+                            children: [
+                              SizedBox(
+                                height: kartYuksekligi,
+                                child: PageView.builder(
+                                  controller: _pageController,
+                                  itemCount: _sayfaSayisi,
+                                  onPageChanged: (page) {
+                                    setState(() => _sayfaIndex = page);
+                                  },
+                                  itemBuilder: (context, page) {
+                                    final ilkIndex = page * _kartSayisiSayfa;
+                                    final kalan = _toplamBolumSayisi - ilkIndex;
+                                    final adet = kalan < _kartSayisiSayfa
+                                        ? kalan
+                                        : _kartSayisiSayfa;
+
+                                    return GridView.count(
+                                      physics: const NeverScrollableScrollPhysics(),
+                                      padding: const EdgeInsets.all(3),
+                                      crossAxisCount: 4,
+                                      crossAxisSpacing: 6,
+                                      mainAxisSpacing: 6,
+                                      childAspectRatio: kartOrani,
+                                      children: List.generate(
+                                        adet,
+                                        (offset) => _bolumKarti(ilkIndex + offset),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                              const SizedBox(height: 7),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  IconButton(
+                                    onPressed: _sayfaIndex > 0
+                                        ? () => _pageController.previousPage(
+                                              duration: const Duration(milliseconds: 220),
+                                              curve: Curves.easeOut,
+                                            )
+                                        : null,
+                                    icon: const Icon(Icons.chevron_left_rounded),
+                                    color: const Color(0xFFE83BFF),
+                                  ),
+                                  Text(
+                                    'Sayfa ${_sayfaIndex + 1} / $_sayfaSayisi',
+                                    style: const TextStyle(
+                                      color: Colors.white70,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Row(
+                                    children: List.generate(
+                                      5,
+                                      (dot) => Container(
+                                        width: 7,
+                                        height: 7,
+                                        margin: const EdgeInsets.symmetric(horizontal: 3),
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: dot == (_sayfaIndex % 5)
+                                              ? const Color(0xFFFFC928)
+                                              : Colors.white38,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  IconButton(
+                                    onPressed: _sayfaIndex + 1 < _sayfaSayisi
+                                        ? () => _pageController.nextPage(
+                                              duration: const Duration(milliseconds: 220),
+                                              curve: Curves.easeOut,
+                                            )
+                                        : null,
+                                    icon: const Icon(Icons.chevron_right_rounded),
+                                    color: const Color(0xFFE83BFF),
+                                  ),
+                                ],
                               ),
                             ],
-                          ],
-                        ),
+                          );
+                        },
                       ),
                       const SizedBox(height: 18),
                       Container(
@@ -2590,6 +2694,48 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
                             ),
                           ),
                         ),
+                      ),
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: () {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('Arkadaşınla oynama modu hazırlanıyor.'),
+                                  ),
+                                );
+                              },
+                              icon: const Icon(Icons.people_alt_rounded),
+                              label: const Text('Arkadaşınla Oyna'),
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: Colors.white,
+                                side: const BorderSide(color: Color(0xFFE83BFF)),
+                                padding: const EdgeInsets.symmetric(vertical: 13),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: () {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('Turnuva modu hazırlanıyor.'),
+                                  ),
+                                );
+                              },
+                              icon: const Icon(Icons.emoji_events_rounded),
+                              label: const Text('Turnuva'),
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: Colors.white,
+                                side: const BorderSide(color: Color(0xFFE83BFF)),
+                                padding: const EdgeInsets.symmetric(vertical: 13),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
