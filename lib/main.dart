@@ -2738,11 +2738,17 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
                         children: [
                           Expanded(
                             child: OutlinedButton.icon(
-                              onPressed: () {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('Arkadaşınla oynama modu hazırlanıyor.'),
-                                  ),
+                              onPressed: () async {
+                                final session = Supabase.instance.client.auth.currentSession;
+                                if (session == null) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(content: Text('Arkadaşınla oynamak için önce giriş yap.')),
+                                  );
+                                  return;
+                                }
+                                await Navigator.push(
+                                  context,
+                                  MaterialPageRoute(builder: (_) => const ArkadasModuSayfasi()),
                                 );
                               },
                               icon: const Icon(Icons.people_alt_rounded),
