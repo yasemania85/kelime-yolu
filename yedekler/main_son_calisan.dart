@@ -5,6 +5,7 @@ import 'sehir_verileri.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'turkce_sozluk.dart';
+import 'arkadas_modu.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -119,6 +120,16 @@ Future<void> _submit() async {
     Supabase.instance.client.auth.currentSession;
 
 if (mounted && session != null) {
+  try {
+    await Supabase.instance.client.from('profiles').upsert({
+      'id': session.user.id,
+      'display_name': kullaniciAdi,
+    }, onConflict: 'id');
+  } catch (e) {
+    // Profile sync is optional until the profile migration is applied.
+    debugPrint('Oyuncu profili senkronize edilemedi: $e');
+  }
+
   final prefs = await SharedPreferences.getInstance();
 
   await prefs.setString('oyuncuAdi', kullaniciAdi);
@@ -952,11 +963,17 @@ if (Supabase.instance.client.auth.currentSession == null)
                                       ikon: Icons.people,
                                       renk: const Color(0xFFD90083),
                                       yaziRengi: Colors.white,
-                                      onPressed: () {
-                                        ScaffoldMessenger.of(context).showSnackBar(
-                                          const SnackBar(
-                                            content: Text('Arkadaşınla oynama modu hazırlanıyor.'),
-                                          ),
+                                      onPressed: () async {
+                                        final session = Supabase.instance.client.auth.currentSession;
+                                        if (session == null) {
+                                          ScaffoldMessenger.of(context).showSnackBar(
+                                            const SnackBar(content: Text('Arkadaşınla oynamak için önce kayıt ol veya giriş yap.')),
+                                          );
+                                          return;
+                                        }
+                                        await Navigator.push(
+                                          context,
+                                          MaterialPageRoute(builder: (_) => const ArkadasModuSayfasi()),
                                         );
                                       },
                                     ),
