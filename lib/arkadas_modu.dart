@@ -1,0 +1,345 @@
+import 'dart:async';
+import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'sehir_verileri.dart';
+
+class ArkadasModuSayfasi extends StatefulWidget {
+  const ArkadasModuSayfasi({super.key});
+  @override
+  State<ArkadasModuSayfasi> createState() => _ArkadasModuSayfasiState();
+}
+
+class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
+  final db = Supabase.instance.client;
+  final arama = TextEditingController();
+  bool yukleniyor = true;
+  List<Map<String, dynamic>> arkadaslar = [];
+  List<Map<String, dynamic>> istekler = [];
+  List<Map<String, dynamic>> davetler = [];
+  List<Map<String, dynamic>> sonuclar = [];
+
+  String? get uid => db.auth.currentUser?.id;
+
+  @override
+  void initState() { super.initState(); yukle(); }
+  @override
+  void dispose() { arama.dispose(); super.dispose(); }
+
+  void mesaj(String value) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(value)));
+  }
+
+  Future<void> yukle() async {
+    final me = uid;
+    if (me == null) { setState(() => yukleniyor = false); return; }
+    try {
+      final requests = await db.from('friend_requests').select('id,sender_id,receiver_id')
+          .eq('receiver_id', me).eq('status', 'pending');
+      final accepted = await db.from('friend_requests').select('sender_id,receiver_id')
+          .eq('status', 'accepted').or('sender_id.eq.' + me + ',receiver_id.eq.' + me);
+      final ids = <String>[];
+      for (final row in accepted) {
+        final other = row['sender_id'] == me ? row['receiver_id'] : row['sender_id'];
+        ids.add(other.toString());
+      }
+      List<Map<String, dynamic>> friends = [];
+      if (ids.isNotEmpty) {
+        final profiles = await db.from('profiles').select('id,display_name').inFilter('id', ids);
+        friends = profiles.map((e) => Map<String, dynamic>.from(e)).toList();
+      }
+      final pending = await db.from('friend_matches')
+          .select('id,created_by,section_index,total_rounds')
+          .eq('status', 'pending').order('created_at');
+      final invites = <Map<String, dynamic>>[];
+      for (final match in pending) {
+        final players = await db.from('friend_match_players').select('user_id').eq('match_id', match['id']);
+        final playerIds = players.map((p) => p['user_id'].toString()).toSet();
+        if (playerIds.contains(me) && match['created_by'] != me) {
+          final owner = await db.from('profiles').select('display_name')
+              .eq('id', match['created_by']).maybeSingle();
+          invites.add({...Map<String, dynamic>.from(match), 'creator_name': owner?['display_name'] ?? 'Arkadaşın'});
+        }
+      }
+      if (!mounted) return;
+      setState(() {
+        istekler = requests.map((e) => Map<String, dynamic>.from(e)).toList();
+        arkadaslar = friends;
+        davetler = invites;
+        yukleniyor = false;
+      });
+    } catch (e) {
+      if (mounted) setState(() => yukleniyor = false);
+      mesaj('Arkadaş bilgileri yüklenemedi: ' + e.toString());
+    }
+  }
+
+  Future<void> ara() async {
+    final q = arama.text.trim();
+    if (q.length < 2) { mesaj('En az 2 karakter yaz.'); return; }
+    try {
+      final rows = await db.from('profiles').select('id,display_name')
+          .ilike('display_name', '%' + q + '%').neq('id', uid ?? '').limit(15);
+      if (!mounted) return;
+      setState(() => sonuclar = rows.map((e) => Map<String, dynamic>.from(e)).toList());
+      if (sonuclar.isEmpty) mesaj('Oyuncu bulunamadı.');
+    } catch (e) { mesaj('Arama yapılamadı: ' + e.toString()); }
+  }
+
+  Future<void> istekGonder(String id) async {
+    try {
+      await db.from('friend_requests').insert({'sender_id': uid, 'receiver_id': id});
+      setState(() => sonuclar.removeWhere((e) => e['id'] == id));
+      mesaj('Arkadaşlık isteği gönderildi.');
+    } catch (_) { mesaj('İstek gönderilemedi. Daha önce istek gönderilmiş olabilir.'); }
+  }
+
+  Future<void> istekCevapla(String id, bool kabul) async {
+    try {
+      await db.from('friend_requests').update({'status': kabul ? 'accepted' : 'rejected'}).eq('id', id);
+      await yukle();
+    } catch (e) { mesaj('İstek güncellenemedi: ' + e.toString()); }
+  }
+
+  Future<void> macDaveti(Map<String, dynamic> friend) async {
+    final index = await showDialog<int>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        backgroundColor: const Color(0xFF291052),
+        title: const Text('Bölüm seç', style: TextStyle(color: Colors.white)),
+        children: List.generate(sehirBolumleri.length, (i) => SimpleDialogOption(
+          onPressed: () => Navigator.pop(context, i),
+          child: Text((i + 1).toString() + '. Bölüm', style: const TextStyle(color: Colors.white)),
+        )),
+      ),
+    );
+    if (index == null) return;
+    final section = sehirBolumleri[index];
+    final questions = <Map<String, String>>[];
+    for (var i = 0; i < section.sorular.length; i++) {
+      questions.add({'question': section.sorular[i], 'answer': section.kelimeler[i]});
+    }
+    try {
+      await db.rpc('create_friend_match', params: {
+        'p_friend_id': friend['id'], 'p_section_index': index, 'p_questions': questions,
+      });
+      mesaj('Maç daveti gönderildi.');
+      await yukle();
+    } catch (e) { mesaj('Davet gönderilemedi: ' + e.toString()); }
+  }
+
+  Future<void> davetiKabulEt(Map<String, dynamic> invite) async {
+    try {
+      await db.rpc('accept_friend_match', params: {'p_match_id': invite['id']});
+      if (!mounted) return;
+      await Navigator.push(context, MaterialPageRoute(
+        builder: (_) => ArkadasMacSayfasi(matchId: invite['id'].toString())));
+      await yukle();
+    } catch (e) { mesaj('Maç açılamadı: ' + e.toString()); }
+  }
+
+  Widget baslik(String text) => Padding(
+    padding: const EdgeInsets.only(top: 20, bottom: 8),
+    child: Text(text, style: const TextStyle(color: Color(0xFFFFD34F), fontWeight: FontWeight.w900)),
+  );
+
+  Widget bos(String text) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 8),
+    child: Text(text, style: const TextStyle(color: Colors.white54)));
+
+  Widget satir(String name, String action, VoidCallback tap, {VoidCallback? reject}) => Card(
+    color: const Color(0xFF32105A),
+    child: ListTile(
+      leading: const Icon(Icons.person, color: Color(0xFFE83BFF)),
+      title: Text(name, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+      trailing: reject == null ? TextButton(onPressed: tap, child: Text(action))
+        : Row(mainAxisSize: MainAxisSize.min, children: [
+            TextButton(onPressed: tap, child: const Text('Kabul')),
+            IconButton(onPressed: reject, icon: const Icon(Icons.close, color: Colors.redAccent)),
+          ]),
+    ));
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF16072F),
+      appBar: AppBar(title: const Text('ARKADAŞINLA OYNA'),
+        backgroundColor: const Color(0xFF291052), foregroundColor: Colors.white),
+      body: yukleniyor ? const Center(child: CircularProgressIndicator())
+        : RefreshIndicator(onRefresh: yukle, child: ListView(padding: const EdgeInsets.all(16), children: [
+          baslik('OYUNCU ARA'),
+          Row(children: [
+            Expanded(child: TextField(controller: arama, style: const TextStyle(color: Colors.white),
+              decoration: const InputDecoration(hintText: 'Kullanıcı adını yaz', hintStyle: TextStyle(color: Colors.white54)))),
+            IconButton(onPressed: ara, icon: const Icon(Icons.search, color: Color(0xFFFFD34F))),
+          ]),
+          ...sonuclar.map((p) => satir(p['display_name'].toString(), 'İstek gönder', () => istekGonder(p['id'].toString()))),
+          baslik('GELEN ARKADAŞLIK İSTEKLERİ'),
+          if (istekler.isEmpty) bos('Bekleyen istek yok.'),
+          ...istekler.map((r) => FutureBuilder(
+            future: db.from('profiles').select('display_name').eq('id', r['sender_id']).maybeSingle(),
+            builder: (context, snap) => satir(snap.data?['display_name']?.toString() ?? 'Oyuncu', 'Kabul',
+              () => istekCevapla(r['id'].toString(), true),
+              reject: () => istekCevapla(r['id'].toString(), false)))),
+          baslik('MAÇ DAVETLERİ'),
+          if (davetler.isEmpty) bos('Bekleyen maç daveti yok.'),
+          ...davetler.map((d) => satir(
+            (d['creator_name'] ?? 'Arkadaşın').toString() + ' · ' + ((d['section_index'] as num).toInt() + 1).toString() + '. Bölüm',
+            'Maça katıl', () => davetiKabulEt(d))),
+          baslik('ARKADAŞLARIM'),
+          if (arkadaslar.isEmpty) bos('Henüz arkadaş eklemedin.'),
+          ...arkadaslar.map((p) => satir(p['display_name'].toString(), 'Maça davet et', () => macDaveti(p))),
+          const Padding(padding: EdgeInsets.only(top: 20),
+            child: Text('Her soru için 30 saniye. İlk doğru cevap 1 puan kazandırır.',
+              textAlign: TextAlign.center, style: TextStyle(color: Colors.white70))),
+        ])),
+    );
+  }
+}
+
+class ArkadasMacSayfasi extends StatefulWidget {
+  const ArkadasMacSayfasi({super.key, required this.matchId});
+  final String matchId;
+  @override
+  State<ArkadasMacSayfasi> createState() => _ArkadasMacSayfasiState();
+}
+
+class _ArkadasMacSayfasiState extends State<ArkadasMacSayfasi> {
+  final db = Supabase.instance.client;
+  final answer = TextEditingController();
+  Timer? timer;
+  Map<String, dynamic>? state;
+  bool loading = true, sending = false, advancing = false;
+  int seconds = 30;
+  String? feedback;
+
+  @override
+  void initState() {
+    super.initState();
+    refreshState();
+    timer = Timer.periodic(const Duration(seconds: 1), (_) => tick());
+  }
+  @override
+  void dispose() { timer?.cancel(); answer.dispose(); super.dispose(); }
+
+  Future<void> refreshState() async {
+    try {
+      final raw = await db.rpc('get_friend_match_state', params: {'p_match_id': widget.matchId});
+      final data = Map<String, dynamic>.from(raw as Map);
+      final started = DateTime.parse(data['round_started_at'].toString()).toLocal();
+      final elapsed = DateTime.now().difference(started).inSeconds;
+      if (!mounted) return;
+      setState(() {
+        state = data;
+        seconds = (30 - elapsed).clamp(0, 30).toInt();
+        loading = false;
+      });
+      if (data['status'] == 'completed') timer?.cancel();
+      if (data['winner_id'] != null || seconds == 0) advanceRound();
+    } catch (e) {
+      if (mounted) setState(() => loading = false);
+    }
+  }
+
+  void tick() {
+    if (!mounted || state == null || state!['status'] != 'active') return;
+    if (seconds > 0) setState(() => seconds--);
+    if (seconds == 0 || state!['winner_id'] != null) advanceRound();
+    else if (seconds % 2 == 0) refreshState();
+  }
+
+  Future<void> submitAnswer() async {
+    if (sending || seconds == 0 || state?['winner_id'] != null || answer.text.trim().isEmpty) return;
+    setState(() => sending = true);
+    try {
+      final raw = await db.rpc('submit_friend_match_answer', params: {
+        'p_match_id': widget.matchId, 'p_answer': answer.text.trim(),
+      });
+      final result = Map<String, dynamic>.from(raw as Map);
+      if (!mounted) return;
+      setState(() {
+        feedback = result['result'] == 'correct' ? 'Doğru! Bu sorunun puanı senin!'
+          : result['result'] == 'wrong' ? 'Yanlış cevap, tekrar dene.' : 'Soru süresi doldu.';
+        if (result['result'] == 'wrong') answer.clear();
+      });
+      await refreshState();
+    } catch (e) {
+      if (mounted) setState(() => feedback = 'Cevap gönderilemedi.');
+    } finally { if (mounted) setState(() => sending = false); }
+  }
+
+  Future<void> advanceRound() async {
+    if (advancing || state == null || state!['status'] != 'active') return;
+    advancing = true;
+    try {
+      final raw = await db.rpc('advance_friend_match', params: {'p_match_id': widget.matchId});
+      final result = Map<String, dynamic>.from(raw as Map);
+      if (result['result'] == 'next' && mounted) {
+        answer.clear();
+        setState(() => feedback = null);
+      }
+      await refreshState();
+    } catch (_) { await refreshState(); }
+    finally { advancing = false; }
+  }
+
+  Widget scoreCard(String name, int score) => Expanded(child: Container(
+    padding: const EdgeInsets.all(12), margin: const EdgeInsets.symmetric(horizontal: 4),
+    decoration: BoxDecoration(color: const Color(0xFF32105A), borderRadius: BorderRadius.circular(14)),
+    child: Column(children: [
+      Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white)),
+      Text(score.toString() + ' ⭐', style: const TextStyle(color: Color(0xFFFFD34F), fontSize: 22, fontWeight: FontWeight.w900)),
+    ])));
+
+  @override
+  Widget build(BuildContext context) {
+    final players = (state?['players'] as List?) ?? [];
+    final me = players.where((p) => p['user_id'] == db.auth.currentUser?.id).toList();
+    final opponent = players.where((p) => p['user_id'] != db.auth.currentUser?.id).toList();
+    if (loading && state == null) return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    if (state?['status'] == 'completed') {
+      final sorted = [...players]..sort((a,b) => (b['score'] as int).compareTo(a['score'] as int));
+      final tied = sorted.length > 1 && sorted[0]['score'] == sorted[1]['score'];
+      return Scaffold(backgroundColor: const Color(0xFF16072F), body: Center(child: Column(
+        mainAxisAlignment: MainAxisAlignment.center, children: [
+          const Icon(Icons.emoji_events, color: Color(0xFFFFD34F), size: 90),
+          Text(tied ? 'BERABERE!' : sorted.first['user_id'] == db.auth.currentUser?.id ? 'KAZANDIN!' : 'MAÇ BİTTİ',
+            style: const TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.bold)),
+          ...sorted.map((p) => Text(p['display_name'].toString() + ' · ' + p['score'].toString() + ' doğru',
+            style: const TextStyle(color: Colors.white, fontSize: 18))),
+          ElevatedButton(onPressed: () => Navigator.pop(context), child: const Text('GERİ DÖN')),
+        ])));
+    }
+    return Scaffold(
+      backgroundColor: const Color(0xFF16072F),
+      appBar: AppBar(title: const Text('ARKADAŞ MAÇI'), backgroundColor: const Color(0xFF291052), foregroundColor: Colors.white),
+      body: Padding(padding: const EdgeInsets.all(16), child: Column(children: [
+        Row(children: [
+          scoreCard(me.isEmpty ? 'Sen' : me.first['display_name'].toString(), me.isEmpty ? 0 : me.first['score'] as int),
+          scoreCard(opponent.isEmpty ? 'Arkadaşın' : opponent.first['display_name'].toString(), opponent.isEmpty ? 0 : opponent.first['score'] as int),
+        ]),
+        const SizedBox(height: 24),
+        Text('SORU ' + (state?['current_round'] ?? 1).toString() + ' / ' + (state?['total_rounds'] ?? 20).toString(),
+          style: const TextStyle(color: Color(0xFFFFD34F), fontWeight: FontWeight.w900)),
+        const SizedBox(height: 12),
+        Text(seconds.toString(), style: const TextStyle(color: Colors.white, fontSize: 38, fontWeight: FontWeight.w900)),
+        const SizedBox(height: 18),
+        Container(width: double.infinity, padding: const EdgeInsets.all(22),
+          decoration: BoxDecoration(color: const Color(0xFF32105A), borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: const Color(0xFFE83BFF))),
+          child: Text(state?['question']?.toString() ?? 'Soru yükleniyor...',
+            textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold))),
+        const SizedBox(height: 18),
+        TextField(controller: answer, textCapitalization: TextCapitalization.characters,
+          textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 20),
+          decoration: const InputDecoration(hintText: 'Cevabını yaz', hintStyle: TextStyle(color: Colors.white54))),
+        const SizedBox(height: 12),
+        SizedBox(width: double.infinity, child: ElevatedButton(
+          onPressed: sending || seconds == 0 || state?['winner_id'] != null ? null : submitAnswer,
+          child: Text(sending ? 'GÖNDERİLİYOR' : 'CEVABI GÖNDER'))),
+        if (feedback != null) Padding(padding: const EdgeInsets.all(10),
+          child: Text(feedback!, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold))),
+      ])),
+    );
+  }
+}
