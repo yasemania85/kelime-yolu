@@ -16,6 +16,8 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
   List<Map<String, dynamic>> arkadaslar = [];
   List<Map<String, dynamic>> istekler = [];
   List<Map<String, dynamic>> davetler = [];
+  List<Map<String, dynamic>> gidenDavetler = [];
+  List<Map<String, dynamic>> aktifMaclar = [];
   List<Map<String, dynamic>> sonuclar = [];
 
   String? get uid => db.auth.currentUser?.id;
@@ -48,17 +50,25 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
         final profiles = await db.from('profiles').select('id,display_name').inFilter('id', ids);
         friends = profiles.map((e) => Map<String, dynamic>.from(e)).toList();
       }
-      final pending = await db.from('friend_matches')
-          .select('id,created_by,section_index,total_rounds')
-          .eq('status', 'pending').order('created_at');
+      final matches = await db.from('friend_matches')
+          .select('id,created_by,section_index,total_rounds,status')
+          .inFilter('status', ['pending', 'active']).order('created_at');
       final invites = <Map<String, dynamic>>[];
-      for (final match in pending) {
+      final outgoing = <Map<String, dynamic>>[];
+      final active = <Map<String, dynamic>>[];
+      for (final match in matches) {
         final players = await db.from('friend_match_players').select('user_id').eq('match_id', match['id']);
         final playerIds = players.map((p) => p['user_id'].toString()).toSet();
-        if (playerIds.contains(me) && match['created_by'] != me) {
-          final owner = await db.from('profiles').select('display_name')
-              .eq('id', match['created_by']).maybeSingle();
-          invites.add({...Map<String, dynamic>.from(match), 'creator_name': owner?['display_name'] ?? 'Arkadaşın'});
+        if (!playerIds.contains(me)) continue;
+        final otherId = playerIds.firstWhere((id) => id != me, orElse: () => me);
+        final other = await db.from('profiles').select('display_name').eq('id', otherId).maybeSingle();
+        final item = {...Map<String, dynamic>.from(match), 'other_name': other?['display_name'] ?? 'Arkadaşın'};
+        if (match['status'] == 'active') {
+          active.add(item);
+        } else if (match['created_by'] == me) {
+          outgoing.add(item);
+        } else {
+          invites.add(item);
         }
       }
       if (!mounted) return;
@@ -66,6 +76,8 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
         istekler = requests.map((e) => Map<String, dynamic>.from(e)).toList();
         arkadaslar = friends;
         davetler = invites;
+        gidenDavetler = outgoing;
+        aktifMaclar = active;
         yukleniyor = false;
       });
     } catch (e) {
@@ -185,11 +197,29 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
             builder: (context, snap) => satir(snap.data?['display_name']?.toString() ?? 'Oyuncu', 'Kabul',
               () => istekCevapla(r['id'].toString(), true),
               reject: () => istekCevapla(r['id'].toString(), false)))),
-          baslik('MAÇ DAVETLERİ'),
+          baslik('GELEN MAÇ DAVETLERİ'),
           if (davetler.isEmpty) bos('Bekleyen maç daveti yok.'),
           ...davetler.map((d) => satir(
-            (d['creator_name'] ?? 'Arkadaşın').toString() + ' · ' + ((d['section_index'] as num).toInt() + 1).toString() + '. Bölüm',
+            (d['other_name'] ?? 'Arkadaşın').toString() + ' · ' + ((d['section_index'] as num).toInt() + 1).toString() + '. Bölüm',
             'Maça katıl', () => davetiKabulEt(d))),
+          baslik('GÖNDERDİĞİM DAVETLER'),
+          if (gidenDavetler.isEmpty) bos('Bekleyen gönderilmiş davetin yok.'),
+          ...gidenDavetler.map((d) => satir(
+            (d['other_name'] ?? 'Arkadaşın').toString() + ' · ' + ((d['section_index'] as num).toInt() + 1).toString() + '. Bölüm',
+            'Bekleme odası', () async {
+              await Navigator.push(context, MaterialPageRoute(
+                builder: (_) => ArkadasMacSayfasi(matchId: d['id'].toString())));
+              await yukle();
+            })),
+          baslik('DEVAM EDEN MAÇLAR'),
+          if (aktifMaclar.isEmpty) bos('Devam eden maçın yok.'),
+          ...aktifMaclar.map((d) => satir(
+            (d['other_name'] ?? 'Arkadaşın').toString() + ' · ' + ((d['section_index'] as num).toInt() + 1).toString() + '. Bölüm',
+            'Maça dön', () async {
+              await Navigator.push(context, MaterialPageRoute(
+                builder: (_) => ArkadasMacSayfasi(matchId: d['id'].toString())));
+              await yukle();
+            })),
           baslik('ARKADAŞLARIM'),
           if (arkadaslar.isEmpty) bos('Henüz arkadaş eklemedin.'),
           ...arkadaslar.map((p) => satir(p['display_name'].toString(), 'Maça davet et', () => macDaveti(p))),
