@@ -333,7 +333,6 @@ class ArkadasMacSayfasi extends StatefulWidget {
 
 class _ArkadasMacSayfasiState extends State<ArkadasMacSayfasi> {
   final db = Supabase.instance.client;
-  final answer = TextEditingController();
   Timer? timer;
   Map<String, dynamic>? state;
   bool loading = true, sending = false, advancing = false;
@@ -347,7 +346,7 @@ class _ArkadasMacSayfasiState extends State<ArkadasMacSayfasi> {
     timer = Timer.periodic(const Duration(seconds: 1), (_) => tick());
   }
   @override
-  void dispose() { timer?.cancel(); answer.dispose(); super.dispose(); }
+  void dispose() { timer?.cancel(); super.dispose(); }
 
   Future<void> refreshState() async {
     try {
@@ -381,7 +380,7 @@ class _ArkadasMacSayfasiState extends State<ArkadasMacSayfasi> {
   }
 
   Future<void> submitAnswer() async {
-    if (sending || seconds == 0 || state?['winner_id'] != null || answer.text.trim().isEmpty) return;
+    if (sending || seconds == 0 || state?['winner_id'] != null || secilenCevap.isEmpty) return;
     setState(() => sending = true);
     try {
       final raw = await db.rpc('submit_friend_match_answer', params: {
