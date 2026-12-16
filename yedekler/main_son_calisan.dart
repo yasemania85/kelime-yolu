@@ -96,6 +96,25 @@ Future<void> _submit() async {
 
   try {
     if (_isSignUp) {
+      // Nicknames are unique regardless of letter case.
+      // Check existing friend-search profiles before creating the auth user.
+      final existingProfiles = await Supabase.instance.client
+          .from('profiles')
+          .select('id')
+          .ilike('display_name', kullaniciAdi)
+          .limit(1);
+
+      if (existingProfiles.isNotEmpty) {
+        if (mounted) {
+          setState(() {
+            _message =
+                'Bu nickname zaten kullanılıyor. Lütfen farklı bir nickname seç.';
+            _isError = true;
+          });
+        }
+        return;
+      }
+
       final response =
           await Supabase.instance.client.auth.signUp(
         email: email,
