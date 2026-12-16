@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'sehir_verileri.dart';
@@ -172,34 +173,41 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
   }
 
   Future<void> macDaveti(Map<String, dynamic> friend) async {
-    final index = await showDialog<int>(
-      context: context,
-      builder: (context) => SimpleDialog(
-        backgroundColor: const Color(0xFF291052),
-        title: const Text('Bölüm seç', style: TextStyle(color: Colors.white)),
-        children: List.generate(sehirBolumleri.length, (i) => SimpleDialogOption(
-          onPressed: () => Navigator.pop(context, i),
-          child: Text((i + 1).toString() + '. Bölüm', style: const TextStyle(color: Colors.white)),
-        )),
-      ),
-    );
-    if (index == null) return;
-    final section = sehirBolumleri[index];
+    // Build a mixed 20-question set from every available city/section.
     final questions = <Map<String, String>>[];
-    for (var i = 0; i < section.sorular.length; i++) {
-      questions.add({'question': section.sorular[i], 'answer': section.kelimeler[i]});
+    for (final section in sehirBolumleri) {
+      final count = math.min(section.sorular.length, section.kelimeler.length);
+      for (var i = 0; i < count; i++) {
+        questions.add({
+          'question': section.sorular[i],
+          'answer': section.kelimeler[i],
+        });
+      }
     }
+    if (questions.isEmpty) {
+      mesaj('Maç soruları henüz hazır değil.');
+      return;
+    }
+    questions.shuffle(math.Random());
+    final mixedQuestions = questions.take(math.min(20, questions.length)).toList();
+
     try {
       final matchId = await db.rpc('create_friend_match', params: {
-        'p_friend_id': friend['id'], 'p_section_index': index, 'p_questions': questions,
+        'p_friend_id': friend['id'],
+        // 0 is retained for compatibility with the existing database schema;
+        // the actual round questions are mixed across all sections.
+        'p_section_index': 0,
+        'p_questions': mixedQuestions,
       });
       if (!mounted) return;
-      mesaj('Maç daveti gönderildi. Arkadaşın katılınca maç başlayacak.');
+      mesaj('Karışık sorulu maç daveti gönderildi. Arkadaşının katılması bekleniyor.');
       await Navigator.push(context, MaterialPageRoute(
         builder: (_) => ArkadasMacSayfasi(matchId: matchId.toString()),
       ));
       await yukle();
-    } catch (e) { mesaj('Davet gönderilemedi: ' + e.toString()); }
+    } catch (e) {
+      mesaj('Davet gönderilemedi: ' + e.toString());
+    }
   }
 
   Future<void> davetiKabulEt(Map<String, dynamic> invite) async {
@@ -285,12 +293,12 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
           baslik('GELEN MAÇ DAVETLERİ'),
           if (davetler.isEmpty) bos('Bekleyen maç daveti yok.'),
           ...davetler.map((d) => satir(
-            (d['other_name'] ?? 'Arkadaşın').toString() + ' · ' + ((d['section_index'] as num).toInt() + 1).toString() + '. Bölüm',
+            (d['other_name'] ?? 'Arkadaşın').toString() + ' · Karışık Sorular',
             'Maça katıl', () => davetiKabulEt(d))),
           baslik('GÖNDERDİĞİM DAVETLER'),
           if (gidenDavetler.isEmpty) bos('Bekleyen gönderilmiş davetin yok.'),
           ...gidenDavetler.map((d) => satir(
-            (d['other_name'] ?? 'Arkadaşın').toString() + ' · ' + ((d['section_index'] as num).toInt() + 1).toString() + '. Bölüm',
+            (d['other_name'] ?? 'Arkadaşın').toString() + ' · Karışık Sorular',
             'Bekleme odası', () async {
               await Navigator.push(context, MaterialPageRoute(
                 builder: (_) => ArkadasMacSayfasi(matchId: d['id'].toString())));
@@ -299,7 +307,7 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
           baslik('DEVAM EDEN MAÇLAR'),
           if (aktifMaclar.isEmpty) bos('Devam eden maçın yok.'),
           ...aktifMaclar.map((d) => satir(
-            (d['other_name'] ?? 'Arkadaşın').toString() + ' · ' + ((d['section_index'] as num).toInt() + 1).toString() + '. Bölüm',
+            (d['other_name'] ?? 'Arkadaşın').toString() + ' · Karışık Sorular',
             'Maça dön', () async {
               await Navigator.push(context, MaterialPageRoute(
                 builder: (_) => ArkadasMacSayfasi(matchId: d['id'].toString())));
