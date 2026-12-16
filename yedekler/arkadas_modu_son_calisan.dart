@@ -55,11 +55,33 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
       veriYukleniyor = false;
       return;
     }
+
+    // Load incoming friend requests first so an unrelated friends/matches
+    // query failure cannot hide requests addressed to this account.
     try {
-      final requests = await db.from('friend_requests').select('id,sender_id,receiver_id')
-          .eq('receiver_id', me).eq('status', 'pending');
-      final accepted = await db.from('friend_requests').select('sender_id,receiver_id')
-          .eq('status', 'accepted').or('sender_id.eq.' + me + ',receiver_id.eq.' + me);
+      final requests = await db.from('friend_requests')
+          .select('id,sender_id,receiver_id')
+          .eq('receiver_id', me)
+          .eq('status', 'pending');
+      if (mounted) {
+        setState(() {
+          istekler = requests.map((e) => Map<String, dynamic>.from(e)).toList();
+          yukleniyor = false;
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => yukleniyor = false);
+        mesaj('Gelen arkadaşlık istekleri yüklenemedi: ' + e.toString());
+      }
+    }
+
+    // Accepted friendships are independent from incoming requests.
+    try {
+      final accepted = await db.from('friend_requests')
+          .select('sender_id,receiver_id')
+          .eq('status', 'accepted')
+          .or('sender_id.eq.' + me + ',receiver_id.eq.' + me);
       final ids = <String>[];
       for (final row in accepted) {
         final other = row['sender_id'] == me ? row['receiver_id'] : row['sender_id'];
@@ -67,9 +89,17 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
       }
       List<Map<String, dynamic>> friends = [];
       if (ids.isNotEmpty) {
-        final profiles = await db.from('profiles').select('id,display_name').inFilter('id', ids);
+        final profiles = await db.from('profiles')
+            .select('id,display_name').inFilter('id', ids);
         friends = profiles.map((e) => Map<String, dynamic>.from(e)).toList();
       }
+      if (mounted) setState(() => arkadaslar = friends);
+    } catch (e) {
+      if (mounted) mensajeAmigoError(e);
+    }
+
+    // Match invitations are also loaded independently.
+    try {
       final matches = await db.from('friend_matches')
           .select('id,created_by,section_index,total_rounds,status')
           .inFilter('status', ['pending', 'active']).order('created_at');
@@ -77,12 +107,15 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
       final outgoing = <Map<String, dynamic>>[];
       final active = <Map<String, dynamic>>[];
       for (final match in matches) {
-        final players = await db.from('friend_match_players').select('user_id').eq('match_id', match['id']);
+        final players = await db.from('friend_match_players')
+            .select('user_id').eq('match_id', match['id']);
         final playerIds = players.map((p) => p['user_id'].toString()).toSet();
         if (!playerIds.contains(me)) continue;
         final otherId = playerIds.firstWhere((id) => id != me, orElse: () => me);
-        final other = await db.from('profiles').select('display_name').eq('id', otherId).maybeSingle();
-        final item = {...Map<String, dynamic>.from(match), 'other_name': other?['display_name'] ?? 'Arkadaşın'};
+        final other = await db.from('profiles')
+            .select('display_name').eq('id', otherId).maybeSingle();
+        final item = {...Map<String, dynamic>.from(match),
+          'other_name': other?['display_name'] ?? 'Arkadaşın'};
         if (match['status'] == 'active') {
           active.add(item);
         } else if (match['created_by'] == me) {
@@ -91,22 +124,25 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
           invites.add(item);
         }
       }
-      if (!mounted) return;
-      setState(() {
-        istekler = requests.map((e) => Map<String, dynamic>.from(e)).toList();
-        arkadaslar = friends;
-        davetler = invites;
-        gidenDavetler = outgoing;
-        aktifMaclar = active;
-        yukleniyor = false;
-      });
+      if (mounted) {
+        setState(() {
+          davetler = invites;
+          gidenDavetler = outgoing;
+          aktifMaclar = active;
+        });
+      }
     } catch (e) {
-      if (mounted) setState(() => yukleniyor = false);
-      mesaj('Arkadaş bilgileri yüklenemedi: ' + e.toString());
+      if (mounted) mesaj('Maç davetleri yüklenemedi: ' + e.toString());
     } finally {
       veriYukleniyor = false;
     }
   }
+
+  void mensajeAmigoError(Object e) {
+    mensaje('Arkadaş listesi yüklenemedi: ' + e.toString());
+  }
+
+  void mensaje(String value) => mesaj(value);
 
   Future<void> ara() async {
     final q = arama.text.trim();
