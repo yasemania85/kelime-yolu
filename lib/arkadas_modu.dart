@@ -168,9 +168,26 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
     child: ListTile(
       leading: const Icon(Icons.person, color: Color(0xFFE83BFF)),
       title: Text(name, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-      trailing: reject == null ? TextButton(onPressed: tap, child: Text(action))
+      trailing: reject == null
+        ? ElevatedButton(
+            onPressed: tap,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFFFFD34F),
+              foregroundColor: const Color(0xFF210B3D),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              textStyle: const TextStyle(fontWeight: FontWeight.w900),
+            ),
+            child: Text(action),
+          )
         : Row(mainAxisSize: MainAxisSize.min, children: [
-            TextButton(onPressed: tap, child: const Text('Kabul')),
+            ElevatedButton(
+              onPressed: tap,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFFFD34F),
+                foregroundColor: const Color(0xFF210B3D),
+              ),
+              child: const Text('KABUL'),
+            ),
             IconButton(onPressed: reject, icon: const Icon(Icons.close, color: Colors.redAccent)),
           ]),
     ));
@@ -189,7 +206,7 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
               decoration: const InputDecoration(hintText: 'Kullanıcı adını yaz', hintStyle: TextStyle(color: Colors.white54)))),
             IconButton(onPressed: ara, icon: const Icon(Icons.search, color: Color(0xFFFFD34F))),
           ]),
-          ...sonuclar.map((p) => satir(p['display_name'].toString(), 'İstek gönder', () => istekGonder(p['id'].toString()))),
+          ...sonuclar.map((p) => satir(p['display_name'].toString(), 'ARKADAŞ EKLE', () => istekGonder(p['id'].toString()))),
           baslik('GELEN ARKADAŞLIK İSTEKLERİ'),
           if (istekler.isEmpty) bos('Bekleyen istek yok.'),
           ...istekler.map((r) => FutureBuilder(
@@ -222,7 +239,7 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
             })),
           baslik('ARKADAŞLARIM'),
           if (arkadaslar.isEmpty) bos('Henüz arkadaş eklemedin.'),
-          ...arkadaslar.map((p) => satir(p['display_name'].toString(), 'Maça davet et', () => macDaveti(p))),
+          ...arkadaslar.map((p) => satir(p['display_name'].toString(), 'OYNA', () => macDaveti(p))),
           const Padding(padding: EdgeInsets.only(top: 20),
             child: Text('Her soru için 30 saniye. İlk doğru cevap 1 puan kazandırır.',
               textAlign: TextAlign.center, style: TextStyle(color: Colors.white70))),
