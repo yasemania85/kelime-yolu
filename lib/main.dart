@@ -575,6 +575,22 @@ class _AnaSayfaState extends State<AnaSayfa> {
     );
   }
 
+  Future<void> _altKartAc(String baslik) async {
+    if (baslik == 'Skor Tablosu') {
+      await Navigator.push(context, MaterialPageRoute(builder: (_) => const LiderlikTablosuSayfasi()));
+    } else if (baslik == 'Liderler') {
+      await Navigator.push(context, MaterialPageRoute(builder: (_) => const LiderlerSayfasi()));
+    } else if (baslik == 'Başarılarım') {
+      await Navigator.push(context, MaterialPageRoute(builder: (_) => const BasarilarimSayfasi()));
+    } else if (baslik == 'Arkadaşlarım') {
+      if (Supabase.instance.client.auth.currentSession == null) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Arkadaşlarını görmek için önce giriş yap.')));
+        return;
+      }
+      await Navigator.push(context, MaterialPageRoute(builder: (_) => const ArkadasModuSayfasi()));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
 
@@ -1053,21 +1069,25 @@ if (Supabase.instance.client.auth.currentSession == null)
                               Icons.bar_chart,
                               'Skor Tablosu',
                               const Color(0xFF087FEA),
+                              () => _altKartAc('Skor Tablosu'),
                             ),
                             _kart(
                               Icons.emoji_events,
                               'Liderler',
                               const Color(0xFFD51C91),
+                              () => _altKartAc('Liderler'),
                             ),
                             _kart(
                               Icons.workspace_premium,
                               'Başarılarım',
                               const Color(0xFF00A982),
+                              () => _altKartAc('Başarılarım'),
                             ),
                             _kart(
                               Icons.people,
                               'Arkadaşlarım',
                               const Color(0xFF7826D9),
+                              () => _altKartAc('Arkadaşlarım'),
                             ),
                           ],
                         ),
@@ -1131,8 +1151,12 @@ static Widget _menu(
     IconData icon,
     String yazi,
     Color renk,
+    VoidCallback onTap,
   ) {
-    return Container(
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(17),
+      child: Container(
       decoration: BoxDecoration(
         color: renk,
         borderRadius: BorderRadius.circular(17),
@@ -1151,6 +1175,90 @@ static Widget _menu(
             ),
           ),
         ],
+      ),
+      ),
+    );
+  }
+}
+
+
+class LiderlerSayfasi extends StatelessWidget {
+  const LiderlerSayfasi({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final sorgu = Supabase.instance.client.from('leaderboard').select('player_name, score').order('score', ascending: false).limit(3);
+    return Scaffold(
+      backgroundColor: const Color(0xFF16072F),
+      appBar: AppBar(title: const Text('LİDERLER'), backgroundColor: const Color(0xFF291052), foregroundColor: Colors.white),
+      body: FutureBuilder(
+        future: sorgu,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) return const Center(child: CircularProgressIndicator());
+          if (snapshot.hasError) return Center(child: Text('Liderler yüklenemedi: ${snapshot.error}', style: const TextStyle(color: Colors.white)));
+          final rows = snapshot.data ?? [];
+          if (rows.isEmpty) return const Center(child: Text('Henüz liderlik puanı yok.', style: TextStyle(color: Colors.white70)));
+          return ListView(padding: const EdgeInsets.all(18), children: [
+            const Text('İLK 3 OYUNCU', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFFFFC928), fontSize: 20, fontWeight: FontWeight.w900)),
+            const SizedBox(height: 16),
+            ...List.generate(rows.length, (i) => Card(
+              color: const Color(0xFF32105A),
+              child: ListTile(
+                leading: Text(['🥇','🥈','🥉'][i], style: const TextStyle(fontSize: 28)),
+                title: Text(rows[i]['player_name'].toString(), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                trailing: Text('${rows[i]['score']} ⭐', style: const TextStyle(color: Color(0xFFFFC928), fontWeight: FontWeight.w900)),
+              ),
+            )),
+          ]);
+        },
+      ),
+    );
+  }
+}
+
+class BasarilarimSayfasi extends StatelessWidget {
+  const BasarilarimSayfasi({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF16072F),
+      appBar: AppBar(title: const Text('BAŞARILARIM'), backgroundColor: const Color(0xFF291052), foregroundColor: Colors.white),
+      body: FutureBuilder<SharedPreferences>(
+        future: SharedPreferences.getInstance(),
+        builder: (context, snapshot) {
+          if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
+          final prefs = snapshot.data!;
+          final score = prefs.getInt('enYuksekPuan') ?? 0;
+          final completed = prefs.getInt('kelimeYolu_tamamlananBolum') ?? 0;
+          final items = [
+            ('İlk Adım', 'Kelime Yolu macerana başladın.', true, Icons.flag),
+            ('Bölüm Kaşifi', '$completed bölüm tamamlandı.', completed >= 1, Icons.explore),
+            ('Beş Bölüm Ustası', '5 bölümü tamamla.', completed >= 5, Icons.military_tech),
+            ('On Bölüm Efsanesi', '10 bölümü tamamla.', completed >= 10, Icons.workspace_premium),
+            ('Puan Avcısı', '100 puana ulaş.', score >= 100, Icons.stars),
+            ('Yüksek Skor', '500 puana ulaş.', score >= 500, Icons.emoji_events),
+          ];
+          return ListView(padding: const EdgeInsets.all(18), children: [
+            Card(color: const Color(0xFF32105A), child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(children: [
+                const Text('GENEL İLERLEMEN', style: TextStyle(color: Color(0xFFFFC928), fontWeight: FontWeight.w900)),
+                const SizedBox(height: 8),
+                Text('$completed / 81 bölüm tamamlandı', style: const TextStyle(color: Colors.white, fontSize: 18)),
+                Text('En yüksek puan: $score', style: const TextStyle(color: Colors.white70)),
+              ]),
+            )),
+            const SizedBox(height: 12),
+            ...items.map((item) => Card(
+              color: const Color(0xFF32105A),
+              child: ListTile(
+                leading: Icon(item.$4, color: item.$3 ? const Color(0xFFFFC928) : Colors.white30),
+                title: Text(item.$1, style: TextStyle(color: item.$3 ? Colors.white : Colors.white54)),
+                subtitle: Text(item.$2, style: const TextStyle(color: Colors.white60)),
+                trailing: Icon(item.$3 ? Icons.check_circle : Icons.lock, color: item.$3 ? Colors.greenAccent : Colors.white30),
+              ),
+            )),
+          ]);
+        },
       ),
     );
   }
