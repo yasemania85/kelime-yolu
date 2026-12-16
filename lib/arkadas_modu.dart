@@ -19,13 +19,27 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
   List<Map<String, dynamic>> gidenDavetler = [];
   List<Map<String, dynamic>> aktifMaclar = [];
   List<Map<String, dynamic>> sonuclar = [];
+  Timer? yenilemeTimer;
+  bool veriYukleniyor = false;
 
   String? get uid => db.auth.currentUser?.id;
 
   @override
-  void initState() { super.initState(); yukle(); }
+  void initState() {
+    super.initState();
+    yukle();
+    // Keep incoming friend requests and match invitations fresh while this
+    // screen remains open on the recipient's device.
+    yenilemeTimer = Timer.periodic(const Duration(seconds: 5), (_) {
+      if (mounted && !veriYukleniyor) yukle();
+    });
+  }
   @override
-  void dispose() { arama.dispose(); super.dispose(); }
+  void dispose() {
+    yenilemeTimer?.cancel();
+    arama.dispose();
+    super.dispose();
+  }
 
   void mesaj(String value) {
     if (!mounted) return;
@@ -33,8 +47,14 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
   }
 
   Future<void> yukle() async {
+    if (veriYukleniyor) return;
+    veriYukleniyor = true;
     final me = uid;
-    if (me == null) { setState(() => yukleniyor = false); return; }
+    if (me == null) {
+      if (mounted) setState(() => yukleniyor = false);
+      veriYukleniyor = false;
+      return;
+    }
     try {
       final requests = await db.from('friend_requests').select('id,sender_id,receiver_id')
           .eq('receiver_id', me).eq('status', 'pending');
@@ -83,6 +103,8 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
     } catch (e) {
       if (mounted) setState(() => yukleniyor = false);
       mesaj('Arkadaş bilgileri yüklenemedi: ' + e.toString());
+    } finally {
+      veriYukleniyor = false;
     }
   }
 
@@ -196,8 +218,18 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF16072F),
-      appBar: AppBar(title: const Text('ARKADAŞINLA OYNA'),
-        backgroundColor: const Color(0xFF291052), foregroundColor: Colors.white),
+      appBar: AppBar(
+        title: const Text('ARKADAŞINLA OYNA'),
+        backgroundColor: const Color(0xFF291052),
+        foregroundColor: Colors.white,
+        actions: [
+          IconButton(
+            tooltip: 'İstekleri yenile',
+            onPressed: veriYukleniyor ? null : yukle,
+            icon: const Icon(Icons.refresh),
+          ),
+        ],
+      ),
       body: yukleniyor ? const Center(child: CircularProgressIndicator())
         : RefreshIndicator(onRefresh: yukle, child: ListView(padding: const EdgeInsets.all(16), children: [
           baslik('OYUNCU ARA'),
