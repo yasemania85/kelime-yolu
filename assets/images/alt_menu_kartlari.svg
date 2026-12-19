@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="819" height="237" viewBox="0 0 819 237">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#210039"/><stop offset="1" stop-color="#100020"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#079cff"/><stop offset=".55" stop-color="#0753d9"/><stop offset="1" stop-color="#062c9b"/></linearGradient>
+ <linearGradient id="pink" x2="0" y2="1"><stop stop-color="#ff39b7"/><stop offset=".55" stop-color="#c90070"/><stop offset="1" stop-color="#65004d"/></linearGradient>
+ <linearGradient id="green" x2="0" y2="1"><stop stop-color="#00df87"/><stop offset=".55" stop-color="#008b49"/><stop offset="1" stop-color="#00502e"/></linearGradient>
+ <linearGradient id="purple" x2="0" y2="1"><stop stop-color="#a500ff"/><stop offset=".55" stop-color="#6200c8"/><stop offset="1" stop-color="#30005f"/></linearGradient>
+ <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="819" height="237" rx="12" fill="url(#bg)"/>
+<g filter="url(#glow)" stroke-width="2.5">
+ <rect x="12" y="51" width="194" height="146" rx="22" fill="url(#blue)" stroke="#20eaff"/>
+ <rect x="216" y="51" width="194" height="146" rx="22" fill="url(#pink)" stroke="#ff58d4"/>
+ <rect x="421" y="51" width="193" height="146" rx="22" fill="url(#green)" stroke="#39ff9d"/>
+ <rect x="624" y="51" width="187" height="146" rx="22" fill="url(#purple)" stroke="#e45bff"/>
+</g>
+<g fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700">
+ <g transform="translate(109 104)" fill="white"><rect x="-25" y="-1" width="12" height="27" rx="2"/><rect x="-5" y="-15" width="12" height="41" rx="2"/><rect x="15" y="-32" width="12" height="58" rx="2"/></g>
+ <text x="109" y="158" font-size="23">Skor Tablosu</text>
+ <g transform="translate(313 100)" stroke="#ffd65a" stroke-width="5" fill="none"><path d="M-30 -35 L30 25 M30 -35 L-30 25"/></g>
+ <g fill="#fff"><circle cx="269" cy="101" r="13"/><rect x="250" y="114" width="38" height="19" rx="9"/><circle cx="357" cy="101" r="13"/><rect x="338" y="114" width="38" height="19" rx="9"/></g>
+ <text x="313" y="158" font-size="23">Maçlarım</text>
+ <g transform="translate(517 105)" fill="#ffd34b" stroke="#fff0a0" stroke-width="2"><path d="M-31 -29 H31 V-10 Q31 12 0 20 Q-31 12 -31 -10Z"/><path d="M-31 -22 H-47 Q-46 2 -25 4 M31 -22 H47 Q46 2 25 4" fill="none" stroke-width="6"/><path d="M-5 20 H5 V34 H-5Z M-23 34 H23 V40 H-23Z"/></g>
+ <text x="517" y="158" font-size="23">Turnuvalarım</text>
+ <g transform="translate(718 103)" fill="#fff"><circle cx="-22" cy="-10" r="13"/><circle cx="0" cy="-25" r="15"/><circle cx="23" cy="-10" r="13"/><path d="M-46 25 Q-46 1 -22 1 Q2 1 2 25Z M-31 28 Q-31 -1 0 -1 Q31 -1 31 28Z M-2 25 Q-2 1 22 1 Q46 1 46 25Z"/></g>
+ <text x="718" y="158" font-size="23">Arkadaşlarım</text>
+</g>
+<g fill="none" stroke="#fff" stroke-opacity=".5"><path d="M12 182 Q109 216 206 182 M216 182 Q313 216 410 182 M421 182 Q517 216 614 182 M624 182 Q718 216 811 182"/></g>
+</svg>
