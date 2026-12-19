@@ -1202,75 +1202,190 @@ class _LiderlerSayfasiState extends State<LiderlerSayfasi> {
   void initState() { super.initState(); matches = loadMatches(); }
 
   Future<List<Map<String,dynamic>>> loadMatches() async {
-    if (uid == null) return [];
-    final rows = await db.from('friend_match_results')
-      .select('match_id,player_one_id,player_one_name,player_one_score,player_two_id,player_two_name,player_two_score,winner_id,is_draw,completed_at')
-      .or('player_one_id.eq.$uid,player_two_id.eq.$uid')
-      .order('completed_at', ascending: false).limit(100);
-    return rows.map((e) => Map<String,dynamic>.from(e)).toList();
+    final me = uid;
+    if (me == null) return [];
+    final mine = await db.from('friend_match_players')
+      .select('match_id').eq('user_id', me);
+    final ids = mine.map((e) => e['match_id'].toString()).toSet().toList();
+    if (ids.isEmpty) return [];
+    final matchRows = await db.from('friend_matches')
+      .select('id,section_index,status,current_round,total_rounds,created_at,finished_at')
+      .inFilter('id', ids).order('created_at', ascending: false).limit(100);
+    final playerRows = await db.from('friend_match_players')
+      .select('match_id,user_id,score,profiles(display_name)')
+      .inFilter('match_id', ids);
+    final playersByMatch = <String,List<Map<String,dynamic>>>{};
+    for (final row in playerRows) {
+      final p = Map<String,dynamic>.from(row);
+      (playersByMatch[p['match_id'].toString()] ??= []).add(p);
+    }
+    return matchRows.map((row) {
+      final m = Map<String,dynamic>.from(row);
+      m['players'] = playersByMatch[m['id'].toString()] ?? [];
+      return m;
+    }).toList();
   }
 
-  Future<void> refresh() async { setState(() => matches = loadMatches()); await matches; }
+  Future<void> refresh() async {
+    final next = loadMatches();
+    setState(() => matches = next);
+    await next;
+  }
 
   @override
   Widget build(BuildContext context) {
-    const gold = Color(0xFFFFC928);
-    const panel = Color(0xFF32105A);
+    const gold = Color(0xFFFFD45A);
+    const neon = Color(0xFFE34CFF);
+    const bg = Color(0xFF130522);
+    const panel = Color(0xFF291044);
     return Scaffold(
-      backgroundColor: const Color(0xFF16072F),
-      appBar: AppBar(title: const Text('MAÇLARIM'), backgroundColor: const Color(0xFF291052),
-        foregroundColor: Colors.white, actions: [IconButton(onPressed: refresh, icon: const Icon(Icons.refresh))]),
+      backgroundColor: bg,
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF32145B),
+        foregroundColor: Colors.white,
+        elevation: 0,
+        title: const Text('MAÇLARIM', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1)),
+        actions: [IconButton(tooltip: 'Yenile', onPressed: refresh, icon: const Icon(Icons.refresh_rounded))],
+      ),
       body: FutureBuilder<List<Map<String,dynamic>>>(
         future: matches,
-        builder: (context,snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) return const Center(child: CircularProgressIndicator(color: gold));
-          if (snapshot.hasError) return Center(child: Padding(padding: const EdgeInsets.all(22),
-            child: Text('Maç geçmişi yüklenemedi. Supabase maç sonuçları tablosunu kontrol edin.\n${snapshot.error}',
-              textAlign: TextAlign.center, style: const TextStyle(color: Colors.white70))));
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator(color: gold));
+          }
+          if (snapshot.hasError) {
+            return Center(child: Padding(padding: const EdgeInsets.all(24), child: Column(
+              mainAxisSize: MainAxisSize.min, children: [
+                const Icon(Icons.cloud_off_rounded, color: neon, size: 46),
+                const SizedBox(height: 12),
+                const Text('Maç bilgileri şu anda yüklenemiyor.', textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 17)),
+                const SizedBox(height: 8),
+                Text(snapshot.error.toString(), textAlign: TextAlign.center,
+                  style: const TextStyle(color: Colors.white54, fontSize: 11)),
+                const SizedBox(height: 14),
+                OutlinedButton.icon(onPressed: refresh, icon: const Icon(Icons.refresh),
+                  label: const Text('Tekrar dene'), style: OutlinedButton.styleFrom(foregroundColor: gold, side: const BorderSide(color: gold))),
+              ],
+            )));
+          }
           final rows = snapshot.data ?? [];
-          if (rows.isEmpty) return const Center(child: Padding(padding: EdgeInsets.all(24),
-            child: Text('Henüz tamamlanmış arkadaş maçın yok. Oynadığın maçların skorları burada görünecek.',
-              textAlign: TextAlign.center, style: TextStyle(color: Colors.white70, fontSize: 16))));
-          return RefreshIndicator(color: gold, onRefresh: refresh, child: ListView(padding: const EdgeInsets.all(16), children: [
-            const Text('ARKADAŞ MAÇLARIN', textAlign: TextAlign.center,
-              style: TextStyle(color: gold, fontSize: 19, fontWeight: FontWeight.w900)),
-            const SizedBox(height: 5),
-            const Text('Tamamlanan maçların ve sonuçların', textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.white70)),
-            const SizedBox(height: 16),
-            ...rows.map((m) {
-              final first = m['player_one_id'] == uid;
-              final mine = (first ? m['player_one_score'] : m['player_two_score'] as num?)?.toInt() ?? 0;
-              final theirs = (first ? m['player_two_score'] : m['player_one_score'] as num?)?.toInt() ?? 0;
-              final opponent = first ? m['player_two_name'] : m['player_one_name'];
-              final draw = m['is_draw'] == true;
-              final won = m['winner_id']?.toString() == uid;
-              final result = draw ? 'BERABERE' : won ? 'KAZANDIN' : 'KAYBETTİN';
-              final color = draw ? Colors.amber : won ? Colors.greenAccent : Colors.redAccent;
-              final date = DateTime.tryParse(m['completed_at']?.toString() ?? '')?.toLocal();
-              final dateText = date == null ? '' : '${date.day.toString().padLeft(2,'0')}.${date.month.toString().padLeft(2,'0')}.${date.year}  ${date.hour.toString().padLeft(2,'0')}:${date.minute.toString().padLeft(2,'0')}';
-              return Card(color: panel, margin: const EdgeInsets.only(bottom: 10),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: const BorderSide(color: Color(0xFF7A3AA5))),
-                child: Padding(padding: const EdgeInsets.all(14), child: Column(children: [
+          final completed = rows.where((m) => m['status'] == 'completed').length;
+          final active = rows.where((m) => m['status'] == 'active').length;
+          final pending = rows.where((m) => m['status'] == 'pending').length;
+          return RefreshIndicator(
+            color: gold, onRefresh: refresh,
+            child: ListView(padding: const EdgeInsets.fromLTRB(16, 18, 16, 28), children: [
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(colors: [Color(0xFF512078), Color(0xFF25103F)]),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: neon.withValues(alpha: .75)),
+                  boxShadow: [BoxShadow(color: neon.withValues(alpha: .16), blurRadius: 18)],
+                ),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  const Text('MAÇ ÖZETİ', style: TextStyle(color: gold, fontWeight: FontWeight.w900, letterSpacing: 1)),
+                  const SizedBox(height: 13),
                   Row(children: [
-                    const Icon(Icons.sports_esports, color: gold),
-                    const SizedBox(width: 8),
-                    Expanded(child: Text('Rakip: ${opponent ?? 'Arkadaşın'}', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800))),
-                    Text(result, style: TextStyle(color: color, fontWeight: FontWeight.w900, fontSize: 12)),
+                    _macOzetKutusu('Toplam', '${rows.length}', Icons.sports_esports_rounded),
+                    _macOzetKutusu('Tamamlandı', '$completed', Icons.flag_rounded),
+                    _macOzetKutusu('Devam ediyor', '${active + pending}', Icons.hourglass_top_rounded),
                   ]),
-                  const SizedBox(height: 10),
-                  Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Text('$mine', style: const TextStyle(color: gold, fontSize: 27, fontWeight: FontWeight.w900)),
-                    const Padding(padding: EdgeInsets.symmetric(horizontal: 15), child: Text('-', style: TextStyle(color: Colors.white70, fontSize: 22))),
-                    Text('$theirs', style: const TextStyle(color: Colors.white, fontSize: 27, fontWeight: FontWeight.w900)),
+                ]),
+              ),
+              const SizedBox(height: 20),
+              const Text('MAÇ GEÇMİŞİ', style: TextStyle(color: gold, fontWeight: FontWeight.w900, fontSize: 17, letterSpacing: 1)),
+              const SizedBox(height: 10),
+              if (rows.isEmpty)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 34),
+                  decoration: BoxDecoration(color: panel, borderRadius: BorderRadius.circular(20), border: Border.all(color: neon.withValues(alpha: .5))),
+                  child: const Column(children: [
+                    Icon(Icons.sports_esports_outlined, color: neon, size: 48),
+                    SizedBox(height: 12),
+                    Text('Henüz maç geçmişin yok', style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800)),
+                    SizedBox(height: 7),
+                    Text('Arkadaşlarınla oynadığın maçlar ve skorların burada listelenecek.',
+                      textAlign: TextAlign.center, style: TextStyle(color: Colors.white60, height: 1.4)),
                   ]),
-                  if (dateText.isNotEmpty) Text(dateText, style: const TextStyle(color: Colors.white54, fontSize: 11)),
-                ])));
-            }),
-          ]));
-        }),
+                )
+              else
+                ...rows.map((m) => _macGecmisKarti(m, uid ?? '', gold, neon, panel)),
+            ]),
+          );
+        },
+      ),
     );
   }
+
+  Widget _macOzetKutusu(String label, String value, IconData icon) {
+    return Expanded(child: Column(children: [
+      Icon(icon, color: const Color(0xFFFFD45A), size: 21),
+      const SizedBox(height: 5),
+      Text(value, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 20)),
+      Text(label, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white70, fontSize: 10)),
+    ]));
+  }
+
+  Widget _macGecmisKarti(Map<String,dynamic> match, String me, Color gold, Color neon, Color panel) {
+    final players = (match['players'] as List? ?? []).cast<Map<String,dynamic>>();
+    final mine = players.where((p) => p['user_id'].toString() == me).firstOrNull;
+    final opponent = players.where((p) => p['user_id'].toString() != me).firstOrNull;
+    final myScore = (mine?['score'] as num?)?.toInt() ?? 0;
+    final theirScore = (opponent?['score'] as num?)?.toInt() ?? 0;
+    final opponentName = (opponent?['profiles'] as Map?)?['display_name']?.toString() ?? 'Rakip oyuncu';
+    final status = match['status']?.toString() ?? '';
+    final done = status == 'completed';
+    final active = status == 'active';
+    final won = done && myScore > theirScore;
+    final draw = done && myScore == theirScore;
+    final stateText = done ? (draw ? 'BERABERE' : won ? 'KAZANDIN' : 'KAYBETTİN') : active ? 'DEVAM EDİYOR' : status == 'pending' ? 'DAVET BEKLİYOR' : 'İPTAL';
+    final stateColor = done ? (draw ? gold : won ? Colors.greenAccent : Colors.redAccent) : active ? Colors.cyanAccent : gold;
+    final date = DateTime.tryParse(match['finished_at']?.toString() ?? match['created_at']?.toString() ?? '')?.toLocal();
+    final dateText = date == null ? '' : '${date.day.toString().padLeft(2,'0')}.${date.month.toString().padLeft(2,'0')}.${date.year} • ${date.hour.toString().padLeft(2,'0')}:${date.minute.toString().padLeft(2,'0')}';
+    return Container(
+      margin: const EdgeInsets.only(bottom: 11),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(colors: [Color(0xFF351450), Color(0xFF211034)]),
+        borderRadius: BorderRadius.circular(17),
+        border: Border.all(color: neon.withValues(alpha: .55)),
+        boxShadow: [BoxShadow(color: neon.withValues(alpha: .08), blurRadius: 10)],
+      ),
+      child: Column(children: [
+        Row(children: [
+          const Icon(Icons.person_pin_circle_rounded, color: gold, size: 23),
+          const SizedBox(width: 8),
+          Expanded(child: Text(opponentName, maxLines: 1, overflow: TextOverflow.ellipsis,
+            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 15))),
+          Container(padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+            decoration: BoxDecoration(color: stateColor.withValues(alpha: .12), borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: stateColor.withValues(alpha: .7))),
+            child: Text(stateText, style: TextStyle(color: stateColor, fontSize: 9, fontWeight: FontWeight.w900))),
+        ]),
+        const SizedBox(height: 13),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          _macSkor(myScore, 'SEN', gold),
+          const Padding(padding: EdgeInsets.symmetric(horizontal: 22), child: Text(':', style: TextStyle(color: Colors.white54, fontSize: 24, fontWeight: FontWeight.w900))),
+          _macSkor(theirScore, 'RAKİP', Colors.white),
+        ]),
+        const SizedBox(height: 9),
+        Row(children: [
+          const Icon(Icons.format_list_numbered_rounded, color: Colors.white54, size: 14),
+          const SizedBox(width: 5),
+          Text('Bölüm ${(match['section_index'] as num? ?? 0).toInt() + 1}', style: const TextStyle(color: Colors.white60, fontSize: 11)),
+          const Spacer(),
+          Text(dateText, style: const TextStyle(color: Colors.white54, fontSize: 10)),
+        ]),
+      ]),
+    );
+  }
+
+  Widget _macSkor(int score, String label, Color color) => Column(children: [
+    Text('$score', style: TextStyle(color: color, fontSize: 29, fontWeight: FontWeight.w900)),
+    Text(label, style: const TextStyle(color: Colors.white54, fontSize: 9, letterSpacing: 1)),
+  ]);
 }
 
 class TurnuvalarimSayfasi extends StatelessWidget {
