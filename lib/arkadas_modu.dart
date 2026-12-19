@@ -664,7 +664,7 @@ class _ArkadasMacSayfasiState extends State<ArkadasMacSayfasi> {
       var remain = 60;
       if (data['status'] == 'active' && data['round_started_at'] != null) {
         final began = DateTime.parse(data['round_started_at'].toString()).toLocal();
-        remain = (60 - DateTime.now().difference(began).inSeconds).clamp(0, 180).toInt();
+        remain = (60 - DateTime.now().difference(began).inSeconds).clamp(0, 60).toInt();
       }
       if (data['status'] == 'active' && (state?['current_round'] != data['current_round'] || letters.isEmpty)) {
         final bank = data['letter_bank'];
@@ -722,7 +722,12 @@ class _ArkadasMacSayfasiState extends State<ArkadasMacSayfasi> {
           : result['result'] == 'wrong' ? 'Yanlış cevap, tekrar dene.' : 'Bu soru cevaplandı veya süresi doldu.';
         if (result['result'] != 'correct') slots = List<int?>.filled(answerLength, null);
       });
-      await refreshState();
+      if (result['result'] == 'correct') {
+        // A correct answer ends the shared round immediately for both players.
+        await advanceRound();
+      } else {
+        await refreshState();
+      }
     } catch (e) {
       if (mounted) setState(() => feedback = 'Cevap gönderilemedi: ' + e.toString());
     } finally { if (mounted) setState(() => sending = false); }
