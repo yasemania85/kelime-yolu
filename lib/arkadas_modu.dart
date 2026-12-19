@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'sehir_verileri.dart';
+import 'turkce_sozluk.dart';
 
 class ArkadasModuSayfasi extends StatefulWidget {
   const ArkadasModuSayfasi({super.key});
@@ -333,12 +334,28 @@ class ArkadasMacSayfasi extends StatefulWidget {
 
 class _ArkadasMacSayfasiState extends State<ArkadasMacSayfasi> {
   final db = Supabase.instance.client;
-  final TextEditingController answer = TextEditingController();
   Timer? timer;
   Map<String, dynamic>? state;
-  bool loading = true, sending = false, advancing = false;
+  bool loading = true, sending = false, advancing = false, refreshing = false;
   int seconds = 30;
   String? feedback;
+  List<String> letters = [];
+  List<int?> slots = [];
+  final Set<String> bonusWords = {};
+  static const gold = Color(0xFFFFD34F);
+  static const neon = Color(0xFFE83BFF);
+  static const deep = Color(0xFF100020);
+
+  List<dynamic> get players => (state?['players'] as List?) ?? [];
+  Map<String, dynamic>? get mine => players.cast<Map>().where((p) => p['user_id'] == db.auth.currentUser?.id).isEmpty
+      ? null : Map<String, dynamic>.from(players.cast<Map>().firstWhere((p) => p['user_id'] == db.auth.currentUser?.id));
+  Map<String, dynamic>? get rival => players.cast<Map>().where((p) => p['user_id'] != db.auth.currentUser?.id).isEmpty
+      ? null : Map<String, dynamic>.from(players.cast<Map>().firstWhere((p) => p['user_id'] != db.auth.currentUser?.id));
+  int get answerLength => (state?['answer_length'] as num?)?.toInt() ?? letters.length;
+  int get stars => (mine?['hint_stars'] as num?)?.toInt() ?? 0;
+  List<int> get chosen => slots.whereType<int>().toList();
+  String get answer => slots.map((i) => i == null ? '' : letters[i]).join();
+  String get selectedWord => chosen.map((i) => letters[i]).join();
 
   @override
   void initState() {
@@ -347,56 +364,131 @@ class _ArkadasMacSayfasiState extends State<ArkadasMacSayfasi> {
     timer = Timer.periodic(const Duration(seconds: 1), (_) => tick());
   }
   @override
-  void dispose() { timer?.cancel(); answer.dispose(); super.dispose(); }
+  void dispose() { timer?.cancel(); super.dispose(); }
 
   Future<void> refreshState() async {
+    if (refreshing) return;
+    refreshing = true;
     try {
       final raw = await db.rpc('get_friend_match_state', params: {'p_match_id': widget.matchId});
       final data = Map<String, dynamic>.from(raw as Map);
-      final started = DateTime.parse(data['round_started_at'].toString()).toLocal();
-      final elapsed = DateTime.now().difference(started).inSeconds;
+      var remain = 30;
+      if (data['status'] == 'active' && data['round_started_at'] != null) {
+        final began = DateTime.parse(data['round_started_at'].toString()).toLocal();
+        remain = (30 - DateTime.now().difference(began).inSeconds).clamp(0, 30).toInt();
+      }
+      if (data['status'] == 'active' && (state?['current_round'] != data['current_round'] || letters.isEmpty)) {
+        final bank = await db.rpc('get_friend_match_letter_bank', params: {'p_match_id': widget.matchId});
+        letters = (bank as List).map((e) => e.toString()).toList();
+        slots = List<int?>.filled((data['answer_length'] as num?)?.toInt() ?? letters.length, null);
+        bonusWords.clear();
+        feedback = null;
+      }
       if (!mounted) return;
-      setState(() {
-        state = data;
-        seconds = (30 - elapsed).clamp(0, 30).toInt();
-        loading = false;
-      });
+      setState(() { state = data; seconds = remain; loading = false; });
       if (data['status'] == 'completed') timer?.cancel();
-      if (data['status'] == 'active' && (data['winner_id'] != null || seconds == 0)) advanceRound();
+      if (data['status'] == 'active' && (data['winner_id'] != null || remain == 0)) advanceRound();
     } catch (e) {
-      if (mounted) setState(() => loading = false);
-    }
+      if (mounted) setState(() { loading = false; feedback = 'Maç bilgisi alınamadı: ' + e.toString(); });
+    } finally { refreshing = false; }
   }
 
   void tick() {
     if (!mounted || state == null) return;
-    if (state!['status'] == 'pending') {
-      refreshState();
-      return;
-    }
+    if (state!['status'] == 'pending') { refreshState(); return; }
     if (state!['status'] != 'active') return;
     if (seconds > 0) setState(() => seconds--);
     if (seconds == 0 || state!['winner_id'] != null) advanceRound();
     else if (seconds % 2 == 0) refreshState();
   }
 
+  void selectLetter(int index) {
+    if (sending || seconds <= 0 || state?['winner_id'] != null || chosen.contains(index)) return;
+    final slot = slots.indexWhere((v) => v == null);
+    if (slot < 0) return;
+    setState(() { slots[slot] = index; feedback = null; });
+    if (slots.every((v) => v != null)) submitAnswer();
+  }
+
+  void removeLetter(int slot) {
+    if (sending || slot < 0 || slot >= slots.length) return;
+    setState(() { slots[slot] = null; feedback = null; });
+  }
+
   Future<void> submitAnswer() async {
-    if (sending || seconds == 0 || state?['winner_id'] != null || answer.text.trim().isEmpty) return;
+    if (sending || slots.any((v) => v == null) || seconds <= 0 || state?['winner_id'] != null) return;
     setState(() => sending = true);
     try {
-      final raw = await db.rpc('submit_friend_match_answer', params: {
-        'p_match_id': widget.matchId, 'p_answer': answer.text.trim(),
-      });
+      final raw = await db.rpc('submit_friend_match_answer', params: {'p_match_id': widget.matchId, 'p_answer': answer});
       final result = Map<String, dynamic>.from(raw as Map);
       if (!mounted) return;
       setState(() {
-        feedback = result['result'] == 'correct' ? 'Doğru! Bu sorunun puanı senin!'
-          : result['result'] == 'wrong' ? 'Yanlış cevap, tekrar dene.' : 'Soru süresi doldu.';
-        if (result['result'] == 'wrong') answer.clear();
+        feedback = result['result'] == 'correct' ? 'Tebrikler! Doğru cevap! 🎉'
+          : result['result'] == 'wrong' ? 'Yanlış cevap, tekrar dene.' : 'Bu soru cevaplandı veya süresi doldu.';
+        if (result['result'] != 'correct') slots = List<int?>.filled(answerLength, null);
       });
       await refreshState();
     } catch (e) {
-      if (mounted) setState(() => feedback = 'Cevap gönderilemedi.');
+      if (mounted) setState(() => feedback = 'Cevap gönderilemedi: ' + e.toString());
+    } finally { if (mounted) setState(() => sending = false); }
+  }
+
+  Future<void> checkBonus() async {
+    final word = selectedWord;
+    if (sending || word.length < 3 || word.length >= answerLength) {
+      setState(() => feedback = 'Bonus kelime en az 3 harfli olmalı.'); return;
+    }
+    if (!TurkceSozluk.gecerliMi(word)) {
+      setState(() => feedback = 'Bu kelime bonus sözlüğünde bulunamadı.'); return;
+    }
+    if (bonusWords.contains(word)) {
+      setState(() => feedback = 'Bu bonus kelimeyi bu soruda zaten buldun.'); return;
+    }
+    setState(() => sending = true);
+    try {
+      final raw = await db.rpc('award_friend_match_bonus', params: {'p_match_id': widget.matchId, 'p_word': word});
+      final result = Map<String, dynamic>.from(raw as Map);
+      if (!mounted) return;
+      setState(() {
+        if (result['result'] == 'bonus') {
+          bonusWords.add(word);
+          feedback = 'Harika! ' + word + ' kelimesiyle 1 yıldız kazandın! ⭐';
+        } else {
+          feedback = result['result'] == 'duplicate' ? 'Bu kelime daha önce kullanılmış.' : 'Bu kelime cevap harflerinden oluşturulamıyor.';
+        }
+        slots = List<int?>.filled(answerLength, null);
+      });
+      await refreshState();
+    } catch (e) {
+      if (mounted) setState(() => feedback = 'Bonus kontrol edilemedi: ' + e.toString());
+    } finally { if (mounted) setState(() => sending = false); }
+  }
+
+  Future<void> useHint() async {
+    if (sending || stars < 1 || slots.every((v) => v != null)) {
+      setState(() => feedback = stars < 1 ? 'Yıldızın yok. Ekstra kelime bulup yıldız kazan!' : 'Tüm harfler açılmış.'); return;
+    }
+    final position = slots.indexWhere((v) => v == null);
+    setState(() => sending = true);
+    try {
+      final raw = await db.rpc('use_friend_match_hint', params: {'p_match_id': widget.matchId, 'p_position': position});
+      final result = Map<String, dynamic>.from(raw as Map);
+      if (result['result'] == 'hint') {
+        final letter = result['letter'].toString();
+        var index = -1;
+        for (var i = 0; i < letters.length; i++) {
+          if (letters[i] == letter && !chosen.contains(i)) { index = i; break; }
+        }
+        if (index >= 0 && mounted) {
+          setState(() { slots[position] = index; feedback = 'İpucuyla bir harf açıldı! ⭐'; });
+          await refreshState();
+          if (slots.every((v) => v != null)) await submitAnswer();
+        }
+      } else if (mounted) {
+        setState(() => feedback = 'İpucu kullanılamadı.');
+      }
+    } catch (e) {
+      if (mounted) setState(() => feedback = 'İpucu kullanılamadı: ' + e.toString());
     } finally { if (mounted) setState(() => sending = false); }
   }
 
@@ -404,165 +496,215 @@ class _ArkadasMacSayfasiState extends State<ArkadasMacSayfasi> {
     if (advancing || state == null || state!['status'] != 'active') return;
     advancing = true;
     try {
-      final raw = await db.rpc('advance_friend_match', params: {'p_match_id': widget.matchId});
-      final result = Map<String, dynamic>.from(raw as Map);
-      if (result['result'] == 'next' && mounted) {
-        answer.clear();
-        setState(() => feedback = null);
-      }
+      await db.rpc('advance_friend_match', params: {'p_match_id': widget.matchId});
       await refreshState();
     } catch (_) { await refreshState(); }
     finally { advancing = false; }
   }
 
-  Widget scoreCard(String name, int score) => Expanded(child: Container(
-    padding: const EdgeInsets.all(12), margin: const EdgeInsets.symmetric(horizontal: 4),
-    decoration: BoxDecoration(color: const Color(0xFF32105A), borderRadius: BorderRadius.circular(14)),
+  void showBonus() {
+    showModalBottomSheet(
+      context: context, backgroundColor: const Color(0xFF260044),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
+      builder: (ctx) => SafeArea(child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text('EKSTRA KELİME / BONUS', style: TextStyle(color: gold, fontSize: 18, fontWeight: FontWeight.w900)),
+          const SizedBox(height: 8),
+          Text('Yıldızların: ⭐ ' + stars.toString(), style: const TextStyle(color: Colors.white, fontSize: 16)),
+          const SizedBox(height: 10),
+          Text(bonusWords.isEmpty ? 'Henüz bonus kelime bulmadın.' : bonusWords.join('  ·  '),
+            style: const TextStyle(color: Colors.white70)),
+          const SizedBox(height: 12),
+          const Text('Dairedeki harflerle ana cevaptan farklı yeni kelimeler oluştur. Her geçerli kelime 1 yıldız kazandırır.',
+            style: TextStyle(color: Colors.white70)),
+          const SizedBox(height: 14),
+          SizedBox(width: double.infinity, child: ElevatedButton(
+            onPressed: () => Navigator.pop(ctx),
+            style: ElevatedButton.styleFrom(backgroundColor: gold, foregroundColor: deep),
+            child: const Text('OYUNA DÖN'))),
+        ]),
+      )),
+    );
+  }
+
+  Widget scoreCard(Map<String, dynamic>? player, bool own) {
+    final name = player?['display_name']?.toString() ?? (own ? 'Sen' : 'Arkadaşın');
+    final score = (player?['score'] as num?)?.toInt() ?? 0;
+    final count = (player?['hint_stars'] as num?)?.toInt() ?? 0;
+    return Expanded(child: Container(
+      margin: const EdgeInsets.symmetric(horizontal: 4), padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(color: const Color(0xFF260044), borderRadius: BorderRadius.circular(13),
+        border: Border.all(color: own ? gold : neon, width: 1.5)),
+      child: Column(children: [
+        Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12)),
+        Text(score.toString() + ' PUAN', style: const TextStyle(color: gold, fontWeight: FontWeight.w900, fontSize: 16)),
+        Text('⭐ ' + count.toString(), style: const TextStyle(color: Colors.white70, fontSize: 11)),
+      ]),
+    ));
+  }
+
+  Widget circleLetters(bool compact) {
+    final diameter = (MediaQuery.of(context).size.width * .66).clamp(190.0, 300.0);
+    final tile = (diameter * .205).clamp(38.0, 62.0);
+    return Center(child: Container(
+      width: diameter, height: diameter, padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xFF21003D),
+        border: Border.all(color: neon, width: 2.5),
+        boxShadow: const [BoxShadow(color: Color(0xFFB000FF), blurRadius: 18, spreadRadius: 2)]),
+      child: Center(child: Wrap(
+        alignment: WrapAlignment.center, spacing: compact ? 4 : 8, runSpacing: compact ? 4 : 8,
+        children: List.generate(letters.length, (i) {
+          final used = chosen.contains(i);
+          return GestureDetector(
+            onTap: used ? null : () => selectLetter(i),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 130), width: tile, height: tile, alignment: Alignment.center,
+              decoration: BoxDecoration(color: used ? const Color(0xFF8A6B9C) : gold, shape: BoxShape.circle,
+                border: Border.all(color: const Color(0xFFFFE77A), width: 2)),
+              child: Text(letters[i], style: TextStyle(color: used ? Colors.white70 : const Color(0xFF260044),
+                fontSize: compact ? 19 : 24, fontWeight: FontWeight.w900)),
+            ),
+          );
+        }),
+      )),
+    ));
+  }
+
+  Widget sideButton(IconData icon, String title, String sub, VoidCallback? action) {
+    return SizedBox(width: 60, child: InkWell(
+      onTap: action,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
+        decoration: BoxDecoration(color: const Color(0xFF3B087A), borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: neon, width: 1.5), boxShadow: const [BoxShadow(color: Color(0x66B000FF), blurRadius: 8)]),
+        child: Column(children: [
+          Icon(icon, color: gold, size: 21),
+          Text(title, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
+          if (sub.isNotEmpty) Text(sub, style: const TextStyle(color: gold, fontSize: 10, fontWeight: FontWeight.bold)),
+        ]),
+      ),
+    ));
+  }
+
+  Widget finalScoreCard(String name, int score, Color border) => Container(
+    padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 8),
+    decoration: BoxDecoration(color: const Color(0xFF32105A), borderRadius: BorderRadius.circular(18),
+      border: Border.all(color: border, width: 2)),
     child: Column(children: [
-      Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white)),
-      Text(score.toString() + ' ⭐', style: const TextStyle(color: Color(0xFFFFD34F), fontSize: 22, fontWeight: FontWeight.w900)),
-    ])));
+      Text(name, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+      const SizedBox(height: 8),
+      Text(score.toString(), style: const TextStyle(color: gold, fontSize: 40, fontWeight: FontWeight.w900)),
+      const Text('PUAN', style: TextStyle(color: Colors.white70, fontSize: 12)),
+    ]),
+  );
 
   @override
   Widget build(BuildContext context) {
-    final players = (state?['players'] as List?) ?? [];
-    final me = players.where((p) => p['user_id'] == db.auth.currentUser?.id).toList();
-    final opponent = players.where((p) => p['user_id'] != db.auth.currentUser?.id).toList();
-    if (loading && state == null) return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    if (loading && state == null) return const Scaffold(backgroundColor: deep, body: Center(child: CircularProgressIndicator()));
     if (state?['status'] == 'completed') {
-      final sorted = [...players]..sort((a, b) =>
-        ((b['score'] as num?) ?? 0).compareTo((a['score'] as num?) ?? 0));
-      final myPlayer = players.where((p) => p['user_id'] == db.auth.currentUser?.id).toList();
-      final rivalPlayer = players.where((p) => p['user_id'] != db.auth.currentUser?.id).toList();
-      final myScore = myPlayer.isEmpty ? 0 : ((myPlayer.first['score'] as num?) ?? 0).toInt();
-      final rivalScore = rivalPlayer.isEmpty ? 0 : ((rivalPlayer.first['score'] as num?) ?? 0).toInt();
-      final tied = myScore == rivalScore;
-      final iWon = myScore > rivalScore;
+      final myScore = (mine?['score'] as num?)?.toInt() ?? 0;
+      final rivalScore = (rival?['score'] as num?)?.toInt() ?? 0;
+      final draw = myScore == rivalScore;
       return Scaffold(
-        backgroundColor: const Color(0xFF100020),
-        appBar: AppBar(
-          backgroundColor: const Color(0xFF100020),
-          title: const Text('MAÇ SONUCU', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
-          automaticallyImplyLeading: false,
-        ),
-        body: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(22),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(Icons.emoji_events_rounded, color: Color(0xFFFFD34F), size: 92),
-                const SizedBox(height: 12),
-                Text(
-                  tied ? 'BERABERE!' : iWon ? 'TEBRİKLER, KAZANDIN!' : 'MAÇ TAMAMLANDI',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: Color(0xFFFFD34F), fontSize: 25, fontWeight: FontWeight.w900),
-                ),
-                const SizedBox(height: 10),
-                const Text('MAÇ SKORU', style: TextStyle(color: Colors.white70, fontSize: 14, letterSpacing: 2)),
-                const SizedBox(height: 18),
-                Row(children: [
-                  Expanded(child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 8),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF32105A),
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: const Color(0xFFFFD34F), width: 2),
-                      boxShadow: const [BoxShadow(color: Color(0x66B000FF), blurRadius: 12)],
-                    ),
-                    child: Column(children: [
-                      Text(myPlayer.isEmpty ? 'Sen' : myPlayer.first['display_name'].toString(),
-                        textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                      const SizedBox(height: 10),
-                      Text(myScore.toString(), style: const TextStyle(color: Color(0xFFFFD34F), fontSize: 42, fontWeight: FontWeight.w900)),
-                      const Text('PUAN', style: TextStyle(color: Colors.white70, fontSize: 12)),
-                      if (iWon && !tied) const Padding(
-                        padding: EdgeInsets.only(top: 8),
-                        child: Text('KAZANAN', style: TextStyle(color: Color(0xFFFFD34F), fontWeight: FontWeight.bold)),
-                      ),
-                    ]),
-                  )),
-                  const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 10),
-                    child: Text('-', style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.bold)),
-                  ),
-                  Expanded(child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 8),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF32105A),
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: const Color(0xFFE83BFF), width: 2),
-                    ),
-                    child: Column(children: [
-                      Text(rivalPlayer.isEmpty ? 'Arkadaşın' : rivalPlayer.first['display_name'].toString(),
-                        textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                      const SizedBox(height: 10),
-                      Text(rivalScore.toString(), style: const TextStyle(color: Color(0xFFFFD34F), fontSize: 42, fontWeight: FontWeight.w900)),
-                      const Text('PUAN', style: TextStyle(color: Colors.white70, fontSize: 12)),
-                      if (!iWon && !tied) const Padding(
-                        padding: EdgeInsets.only(top: 8),
-                        child: Text('KAZANAN', style: TextStyle(color: Color(0xFFFFD34F), fontWeight: FontWeight.bold)),
-                      ),
-                    ]),
-                  )),
-                ]),
-                const SizedBox(height: 18),
-                const Text('Maç skoru kaydedildi.', style: TextStyle(color: Colors.white70, fontSize: 14)),
-                const SizedBox(height: 22),
-                SizedBox(width: double.infinity, child: ElevatedButton(
-                  onPressed: () => Navigator.pop(context),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFFFD34F),
-                    foregroundColor: const Color(0xFF260044),
-                    padding: const EdgeInsets.symmetric(vertical: 15),
-                  ),
-                  child: const Text('ARKADAŞ MODUNA DÖN', style: TextStyle(fontWeight: FontWeight.w900)),
-                )),
-              ],
-            ),
-          ),
-        ),
+        backgroundColor: deep,
+        appBar: AppBar(backgroundColor: deep, title: const Text('MAÇ SONUCU'), automaticallyImplyLeading: false),
+        body: Center(child: Padding(
+          padding: const EdgeInsets.all(22),
+          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+            const Icon(Icons.emoji_events_rounded, color: gold, size: 86),
+            Text(draw ? 'BERABERE!' : myScore > rivalScore ? 'KAZANDIN!' : 'MAÇ TAMAMLANDI',
+              style: const TextStyle(color: gold, fontSize: 25, fontWeight: FontWeight.w900)),
+            const SizedBox(height: 18),
+            Row(children: [
+              Expanded(child: finalScoreCard(mine?['display_name']?.toString() ?? 'Sen', myScore, gold)),
+              const Padding(padding: EdgeInsets.symmetric(horizontal: 8), child: Text('-', style: TextStyle(color: Colors.white, fontSize: 25))),
+              Expanded(child: finalScoreCard(rival?['display_name']?.toString() ?? 'Arkadaşın', rivalScore, neon)),
+            ]),
+            const SizedBox(height: 16),
+            const Text('Maç skoru kaydedildi.', style: TextStyle(color: Colors.white70)),
+            const SizedBox(height: 20),
+            ElevatedButton(onPressed: () => Navigator.pop(context),
+              style: ElevatedButton.styleFrom(backgroundColor: gold, foregroundColor: deep),
+              child: const Text('ARKADAŞ MODUNA DÖN')),
+          ]),
+        )),
       );
     }
+    final compact = MediaQuery.of(context).size.width < 600;
+    if (state?['status'] == 'pending') {
+      return Scaffold(backgroundColor: deep, body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
+        const CircularProgressIndicator(color: gold),
+        const SizedBox(height: 16),
+        const Text('Arkadaşının maça katılması bekleniyor...', style: TextStyle(color: Colors.white, fontSize: 18)),
+        if (feedback != null) Text(feedback!, style: const TextStyle(color: Colors.orangeAccent)),
+      ])));
+    }
     return Scaffold(
-      backgroundColor: const Color(0xFF16072F),
-      appBar: AppBar(title: const Text('ARKADAŞ MAÇI'), backgroundColor: const Color(0xFF291052), foregroundColor: Colors.white),
-      body: state?['status'] == 'pending'
-        ? const Center(child: Padding(
-            padding: EdgeInsets.all(24),
-            child: Text('Davet gönderildi. Arkadaşının maça katılması bekleniyor...',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
-          ))
-        : Padding(padding: const EdgeInsets.all(16), child: Column(children: [
-        Row(children: [
-          scoreCard(me.isEmpty ? 'Sen' : me.first['display_name'].toString(), me.isEmpty ? 0 : me.first['score'] as int),
-          scoreCard(opponent.isEmpty ? 'Arkadaşın' : opponent.first['display_name'].toString(), opponent.isEmpty ? 0 : opponent.first['score'] as int),
+      backgroundColor: deep,
+      appBar: AppBar(backgroundColor: deep, title: const Text('ARKADAŞ MAÇI', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+        iconTheme: const IconThemeData(color: gold)),
+      body: SafeArea(child: LayoutBuilder(builder: (context, constraints) => SingleChildScrollView(
+        padding: EdgeInsets.all(compact ? 10 : 18),
+        child: Column(children: [
+          Row(children: [scoreCard(mine, true), scoreCard(rival, false)]),
+          const SizedBox(height: 10),
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Text('SORU ' + (state?['current_round'] ?? 1).toString() + '/' + (state?['total_rounds'] ?? 20).toString(),
+              style: const TextStyle(color: gold, fontWeight: FontWeight.w900, fontSize: 12)),
+            Text('⭐ İPUCU: ' + stars.toString(), style: const TextStyle(color: gold, fontWeight: FontWeight.bold, fontSize: 12)),
+            Text(seconds.toString() + ' SN', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16)),
+          ]),
+          const SizedBox(height: 7),
+          LinearProgressIndicator(value: seconds / 30, minHeight: 7, backgroundColor: const Color(0xFF32105A), color: gold),
+          const SizedBox(height: 17),
+          Container(width: double.infinity, padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+            decoration: BoxDecoration(gradient: const LinearGradient(colors: [Color(0xFF3B087A), Color(0xFF190038)]),
+              borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFFCE65FF), width: 2),
+              boxShadow: const [BoxShadow(color: Color(0x55B52CFF), blurRadius: 14)]),
+            child: Text(state?['question']?.toString() ?? 'Soru yükleniyor...', textAlign: TextAlign.center,
+              style: const TextStyle(color: Color(0xFFFFD36F), fontSize: 16, fontWeight: FontWeight.bold))),
+          const SizedBox(height: 17),
+          Wrap(alignment: WrapAlignment.center, spacing: 5, runSpacing: 5,
+            children: List.generate(answerLength, (i) => GestureDetector(
+              onTap: () => removeLetter(i),
+              child: Container(
+                width: compact ? (constraints.maxWidth / (answerLength > 8 ? 9 : answerLength + 1)).clamp(29.0, 48.0) : 52,
+                height: compact ? 47 : 55, alignment: Alignment.center,
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(11),
+                  border: Border.all(color: const Color(0xFF536DFE), width: 2)),
+                child: Text(slots[i] == null ? '?' : letters[slots[i]!],
+                  style: const TextStyle(color: Color(0xFF260044), fontSize: 21, fontWeight: FontWeight.w900)),
+              ),
+            )),
+          ),
+          const SizedBox(height: 16),
+          Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+            Column(children: [
+              sideButton(Icons.lightbulb, 'İpucu', '⭐ ' + stars.toString(), stars > 0 && !sending ? useHint : null),
+              const SizedBox(height: 10),
+              sideButton(Icons.text_fields, 'Harf Aç', '⭐ 1', stars > 0 && !sending ? useHint : null),
+            ]),
+            const SizedBox(width: 5),
+            Expanded(child: circleLetters(compact)),
+            const SizedBox(width: 5),
+            Column(children: [
+              sideButton(Icons.shuffle, 'Karıştır', '', letters.isEmpty ? null : () => setState(() => letters.shuffle())),
+              const SizedBox(height: 10),
+              sideButton(Icons.star, 'Ekstra', 'Kelime', showBonus),
+            ]),
+          ]),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: sending || chosen.length < 3 ? null : checkBonus,
+            icon: const Icon(Icons.stars, color: gold),
+            label: const Text('BONUS KELİMEYİ KONTROL ET', style: TextStyle(color: gold, fontSize: 11)),
+            style: OutlinedButton.styleFrom(side: const BorderSide(color: neon))),
+          if (sending) const Padding(padding: EdgeInsets.all(8), child: CircularProgressIndicator(color: gold)),
+          if (feedback != null) Padding(padding: const EdgeInsets.all(8),
+            child: Text(feedback!, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold))),
         ]),
-        const SizedBox(height: 24),
-        Text('SORU ' + (state?['current_round'] ?? 1).toString() + ' / ' + (state?['total_rounds'] ?? 20).toString(),
-          style: const TextStyle(color: Color(0xFFFFD34F), fontWeight: FontWeight.w900)),
-        const SizedBox(height: 12),
-        Text(seconds.toString(), style: const TextStyle(color: Colors.white, fontSize: 38, fontWeight: FontWeight.w900)),
-        const SizedBox(height: 18),
-        Container(width: double.infinity, padding: const EdgeInsets.all(22),
-          decoration: BoxDecoration(color: const Color(0xFF32105A), borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: const Color(0xFFE83BFF))),
-          child: Text(state?['question']?.toString() ?? 'Soru yükleniyor...',
-            textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold))),
-        const SizedBox(height: 18),
-        TextField(controller: answer, textCapitalization: TextCapitalization.characters,
-          textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 20),
-          decoration: const InputDecoration(hintText: 'Cevabını yaz', hintStyle: TextStyle(color: Colors.white54))),
-        const SizedBox(height: 12),
-        SizedBox(width: double.infinity, child: ElevatedButton(
-          onPressed: sending || seconds == 0 || state?['winner_id'] != null ? null : submitAnswer,
-          child: Text(sending ? 'GÖNDERİLİYOR' : 'CEVABI GÖNDER'))),
-        if (feedback != null) Padding(padding: const EdgeInsets.all(10),
-          child: Text(feedback!, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold))),
-      ])),
+      ))),
     );
   }
 }
