@@ -229,4 +229,20 @@ const List<SehirBolumu> sehirBolumleri = [
       'Tren vagonlarını çekerek hareket ettiren demir yolu aracına ne denir?',
     ],
   ),
+  SehirBolumu(
+    ad: 'Tarih',
+    kelimeler: ['KARAHANLILAR', 'PREVEZE', 'AMASYA'],
+    ekKelimeler: [
+      'KAR', 'KAN', 'HAN', 'ANA', 'ARI', 'NAR', 'KAL', 'ALA',
+      'KIL', 'KIR', 'KARA', 'KALA', 'HALA', 'HALI', 'ARKA',
+      'ALAN', 'KANA', 'KANLI', 'KALIN', 'KANAR', 'KLAN',
+      'VER', 'PER', 'EVRE', 'EZER',
+      'AMA', 'AYA', 'YAS', 'SAY', 'ASMA', 'YAMA', 'MAYA', 'YASA',
+    ],
+    sorular: [
+      'İslamiyet’i kabul eden ilk Türk-İslam devletlerinden biri olan ve Orta Asya’da hüküm süren Türk devleti hangisidir?',
+      '1538 yılında Barbaros Hayreddin Paşa komutasındaki Osmanlı donanmasının kazandığı ünlü deniz zaferi hangisidir?',
+      '22 Haziran 1919’da Millî Mücadele’nin gerekçe, amaç ve yöntemini açıklayan genelge hangi şehirde yayımlanmıştır?',
+    ],
+  ),
 ];
