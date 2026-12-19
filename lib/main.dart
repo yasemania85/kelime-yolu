@@ -2406,26 +2406,13 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: kilitli
-                          ? const [
-                              Color(0xFF51485B),
-                              Color(0xFF292331),
-                            ]
-                          : gorselRengi,
+                      colors: gorselRengi,
                     ),
                   ),
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
                       _bolumManzara(index),
-                          child: const Center(
-                            child: Icon(
-                              Icons.lock_rounded,
-                              size: 34,
-                              color: Colors.white70,
-                            ),
-                          ),
-                        ),
                     ],
                   ),
                 ),
