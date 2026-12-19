@@ -812,7 +812,7 @@ if (Supabase.instance.client.auth.currentSession == null)
                             ],
                           ),
                           child: Column(
-                            children: const [
+                            children: [
                               Text(
                                 '🔠 KELİME YOLU',
                                 textAlign: TextAlign.center,
