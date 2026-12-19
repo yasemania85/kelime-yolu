@@ -1095,7 +1095,6 @@ if (Supabase.instance.client.auth.currentSession == null)
                             );
                           },
                         ),
-                        ),
                       ],
                     ),
                   ),
