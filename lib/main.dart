@@ -669,25 +669,16 @@ return Container(
   padding: const EdgeInsets.all(12),
   decoration: BoxDecoration(
     gradient: const LinearGradient(
-      colors: [
-        Color(0xFF3B0878),
-        Color(0xFF7500C9),
-        Color(0xFF300052),
-      ],
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
+      colors: [Color(0xFF18052F), Color(0xFF5A08A8), Color(0xFF2A0753), Color(0xFF100321)],
+      stops: [0, .38, .72, 1],
     ),
-    borderRadius: BorderRadius.circular(24),
-    border: Border.all(
-      color: const Color(0xFFFF52CF),
-      width: 2,
-    ),
-    boxShadow: [
-      BoxShadow(
-        color: Colors.purple.withOpacity(0.35),
-        blurRadius: 18,
-        spreadRadius: 2,
-      ),
+    borderRadius: BorderRadius.circular(28),
+    border: Border.all(color: const Color(0xFFFF62E8), width: 2.2),
+    boxShadow: const [
+      BoxShadow(color: Color(0xAA9D18FF), blurRadius: 26, spreadRadius: 2),
+      BoxShadow(color: Color(0x55FF4DDB), blurRadius: 10),
     ],  
   ),
   child: Row(
@@ -711,16 +702,15 @@ Expanded(
         ),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [
-              Color(0xFF9B20F5),
-              Color(0xFF5900A8),
-            ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF8D23D8), Color(0xFF3B086D), Color(0xFF21043F)],
           ),
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(
-            color: const Color(0xFFFF52CF),
-            width: 1.5,
-          ),
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: const Color(0xFFFFD56A), width: 1.7),
+          boxShadow: const [
+            BoxShadow(color: Color(0x88E83BFF), blurRadius: 15, spreadRadius: 1),
+          ],
         ),
         child: Row(
           children: [
