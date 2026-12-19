@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import 'sehir_verileri.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -1071,7 +1072,7 @@ if (Supabase.instance.client.auth.currentSession == null)
                               child: Stack(
                                 fit: StackFit.expand,
                                 children: [
-                                  Image.asset('assets/images/alt_menu_kartlari.svg', fit: BoxFit.fill),
+                                  SvgPicture.asset('assets/images/alt_menu_kartlari.svg', fit: BoxFit.fill),
                                   Row(children: [
                                     for (final item in const ['Skor Tablosu', 'Maçlarım', 'Turnuvalarım', 'Arkadaşlarım'])
                                       Expanded(child: InkWell(
