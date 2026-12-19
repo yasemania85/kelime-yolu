@@ -583,10 +583,10 @@ class _AnaSayfaState extends State<AnaSayfa> {
   Future<void> _altKartAc(String baslik) async {
     if (baslik == 'Skor Tablosu') {
       await Navigator.push(context, MaterialPageRoute(builder: (_) => const LiderlikTablosuSayfasi()));
-    } else if (baslik == 'Liderler') {
+    } else if (baslik == 'Maçlarım') {
       await Navigator.push(context, MaterialPageRoute(builder: (_) => const LiderlerSayfasi()));
-    } else if (baslik == 'Başarılarım') {
-      await Navigator.push(context, MaterialPageRoute(builder: (_) => const BasarilarimSayfasi()));
+    } else if (baslik == 'Turnuvalarım') {
+      await Navigator.push(context, MaterialPageRoute(builder: (_) => const TurnuvalarimSayfasi()));
     } else if (baslik == 'Arkadaşlarım') {
       if (Supabase.instance.client.auth.currentSession == null) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Arkadaşlarını görmek için önce giriş yap.')));
@@ -1078,15 +1078,15 @@ if (Supabase.instance.client.auth.currentSession == null)
                             ),
                             _kart(
                               Icons.emoji_events,
-                              'Liderler',
+                              'Maçlarım',
                               const Color(0xFFD51C91),
-                              () => _altKartAc('Liderler'),
+                              () => _altKartAc('Maçlarım'),
                             ),
                             _kart(
-                              Icons.workspace_premium,
-                              'Başarılarım',
+                              Icons.emoji_events,
+                              'Turnuvalarım',
                               const Color(0xFF00A982),
-                              () => _altKartAc('Başarılarım'),
+                              () => _altKartAc('Turnuvalarım'),
                             ),
                             _kart(
                               Icons.people,
@@ -1226,7 +1226,7 @@ class _LiderlerSayfasiState extends State<LiderlerSayfasi> {
     return Scaffold(
       backgroundColor: const Color(0xFF16072F),
       appBar: AppBar(
-        title: const Text('LİDERLER'),
+        title: const Text('MAÇLARIM'),
         backgroundColor: const Color(0xFF291052),
         foregroundColor: Colors.white,
         actions: [
@@ -1355,53 +1355,114 @@ class _LiderlerSayfasiState extends State<LiderlerSayfasi> {
   );
 }
 
-class BasarilarimSayfasi extends StatelessWidget {
-  const BasarilarimSayfasi({super.key});
+class TurnuvalarimSayfasi extends StatelessWidget {
+  const TurnuvalarimSayfasi({super.key});
+
   @override
   Widget build(BuildContext context) {
+    const gold = Color(0xFFFFC928);
+    const panel = Color(0xFF32105A);
     return Scaffold(
       backgroundColor: const Color(0xFF16072F),
-      appBar: AppBar(title: const Text('BAŞARILARIM'), backgroundColor: const Color(0xFF291052), foregroundColor: Colors.white),
-      body: FutureBuilder<SharedPreferences>(
-        future: SharedPreferences.getInstance(),
-        builder: (context, snapshot) {
-          if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
-          final prefs = snapshot.data!;
-          final score = prefs.getInt('enYuksekPuan') ?? 0;
-          final completed = prefs.getInt('kelimeYolu_tamamlananBolum') ?? 0;
-          final items = [
-            ('İlk Adım', 'Kelime Yolu macerana başladın.', true, Icons.flag),
-            ('Bölüm Kaşifi', '$completed bölüm tamamlandı.', completed >= 1, Icons.explore),
-            ('Beş Bölüm Ustası', '5 bölümü tamamla.', completed >= 5, Icons.military_tech),
-            ('On Bölüm Efsanesi', '10 bölümü tamamla.', completed >= 10, Icons.workspace_premium),
-            ('Puan Avcısı', '100 puana ulaş.', score >= 100, Icons.stars),
-            ('Yüksek Skor', '500 puana ulaş.', score >= 500, Icons.emoji_events),
-          ];
-          return ListView(padding: const EdgeInsets.all(18), children: [
-            Card(color: const Color(0xFF32105A), child: Padding(
-              padding: const EdgeInsets.all(18),
-              child: Column(children: [
-                const Text('GENEL İLERLEMEN', style: TextStyle(color: Color(0xFFFFC928), fontWeight: FontWeight.w900)),
-                const SizedBox(height: 8),
-                Text('$completed / 81 bölüm tamamlandı', style: const TextStyle(color: Colors.white, fontSize: 18)),
-                Text('En yüksek puan: $score', style: const TextStyle(color: Colors.white70)),
-              ]),
-            )),
-            const SizedBox(height: 12),
-            ...items.map((item) => Card(
-              color: const Color(0xFF32105A),
-              child: ListTile(
-                leading: Icon(item.$4, color: item.$3 ? const Color(0xFFFFC928) : Colors.white30),
-                title: Text(item.$1, style: TextStyle(color: item.$3 ? Colors.white : Colors.white54)),
-                subtitle: Text(item.$2, style: const TextStyle(color: Colors.white60)),
-                trailing: Icon(item.$3 ? Icons.check_circle : Icons.lock, color: item.$3 ? Colors.greenAccent : Colors.white30),
+      appBar: AppBar(
+        title: const Text('TURNUVALARIM'),
+        backgroundColor: const Color(0xFF291052),
+        foregroundColor: Colors.white,
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(18),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [Color(0xFF087F68), Color(0xFF00A982)],
               ),
-            )),
-          ]);
-        },
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: gold, width: 1.5),
+            ),
+            child: const Column(
+              children: [
+                Icon(Icons.emoji_events_rounded, color: Colors.white, size: 48),
+                SizedBox(height: 8),
+                Text(
+                  'TURNUVA YOLCULUĞUN',
+                  style: TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w900),
+                ),
+                SizedBox(height: 6),
+                Text(
+                  'Katıldığın turnuvaları, devam eden mücadelelerini ve sonuçlarını burada takip edeceksin.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.white, height: 1.35),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          Card(
+            color: panel,
+            child: const Padding(
+              padding: EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('KATILIM KURALLARI', style: TextStyle(color: gold, fontWeight: FontWeight.w900)),
+                  SizedBox(height: 12),
+                  _TurnuvaBilgiSatiri(icon: Icons.star_rounded, text: 'Turnuvaya katılmak için en az 5 yıldız gerekir.'),
+                  SizedBox(height: 9),
+                  _TurnuvaBilgiSatiri(icon: Icons.groups_rounded, text: 'Turnuva havuzu 16 oyuncuya ulaştığında başlar.'),
+                  SizedBox(height: 9),
+                  _TurnuvaBilgiSatiri(icon: Icons.account_balance_wallet_rounded, text: 'Katılım yıldızları turnuva havuzunda birikir.'),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Card(
+            color: panel,
+            child: const Padding(
+              padding: EdgeInsets.all(18),
+              child: Column(
+                children: [
+                  Icon(Icons.history_rounded, color: gold, size: 34),
+                  SizedBox(height: 8),
+                  Text('TURNUVA GEÇMİŞİ', style: TextStyle(color: gold, fontWeight: FontWeight.w900)),
+                  SizedBox(height: 8),
+                  Text(
+                    'Henüz gösterilecek turnuva kaydın yok. Katıldığın turnuvalar burada; beklemede, devam ediyor, tamamlandı veya elendi durumlarıyla listelenecek.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.white70, height: 1.4),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          const Text(
+            'Not: Turnuva katılım ve sonuç kayıtlarının otomatik gösterilmesi için turnuva veritabanı ve maç akışının tamamlanması gerekir.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.white54, fontSize: 12),
+          ),
+        ],
       ),
     );
   }
+}
+
+class _TurnuvaBilgiSatiri extends StatelessWidget {
+  final IconData icon;
+  final String text;
+  const _TurnuvaBilgiSatiri({required this.icon, required this.text});
+
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Icon(icon, color: const Color(0xFFFFC928), size: 21),
+      const SizedBox(width: 10),
+      Expanded(child: Text(text, style: const TextStyle(color: Colors.white))),
+    ],
+  );
 }
 
 class LiderlikTablosuSayfasi extends StatelessWidget {
