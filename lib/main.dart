@@ -1061,40 +1061,28 @@ if (Supabase.instance.client.auth.currentSession == null)
                           ),
                         ),
                         const SizedBox(height: 20),
-                        GridView.count(
-                          crossAxisCount: mobil ? 2 : 4,
-                          shrinkWrap: true,
-                          physics:
-                              const NeverScrollableScrollPhysics(),
-                          crossAxisSpacing: 10,
-                          mainAxisSpacing: 10,
-                          childAspectRatio: 1.5,
-                          children: [
-                            _kart(
-                              Icons.bar_chart,
-                              'Skor Tablosu',
-                              const Color(0xFF087FEA),
-                              () => _altKartAc('Skor Tablosu'),
-                            ),
-                            _kart(
-                              Icons.emoji_events,
-                              'Maçlarım',
-                              const Color(0xFFD51C91),
-                              () => _altKartAc('Maçlarım'),
-                            ),
-                            _kart(
-                              Icons.emoji_events,
-                              'Turnuvalarım',
-                              const Color(0xFF00A982),
-                              () => _altKartAc('Turnuvalarım'),
-                            ),
-                            _kart(
-                              Icons.people,
-                              'Arkadaşlarım',
-                              const Color(0xFF7826D9),
-                              () => _altKartAc('Arkadaşlarım'),
-                            ),
-                          ],
+                        LayoutBuilder(
+                          builder: (context, menuConstraints) {
+                            final ratio = menuConstraints.maxWidth / 819;
+                            final imageHeight = menuConstraints.maxWidth / (819 / 237);
+                            return SizedBox(
+                              width: double.infinity,
+                              height: imageHeight,
+                              child: Stack(
+                                fit: StackFit.expand,
+                                children: [
+                                  Image.asset('assets/images/alt_menu_kartlari.svg', fit: BoxFit.fill),
+                                  Row(children: [
+                                    for (final item in const ['Skor Tablosu', 'Maçlarım', 'Turnuvalarım', 'Arkadaşlarım'])
+                                      Expanded(child: InkWell(
+                                        onTap: () => _altKartAc(item),
+                                        child: const SizedBox.expand(),
+                                      )),
+                                  ]),
+                                ],
+                              ),
+                            );
+                          },
                         ),
                         const SizedBox(height: 20),
                         Container(
