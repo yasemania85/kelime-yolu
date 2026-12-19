@@ -233,9 +233,6 @@ const List<SehirBolumu> sehirBolumleri = [
     ad: 'Tarih',
     kelimeler: ['KARAHANLILAR', 'PREVEZE', 'AMASYA'],
     ekKelimeler: [
-      'KARAHANLILAR',
-      'PREVEZE',
-      'AMASYA',
       'KAR',
       'KAN',
       'HAN',
