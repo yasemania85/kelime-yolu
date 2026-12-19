@@ -1385,7 +1385,7 @@ class _LiderlerSayfasiState extends State<LiderlerSayfasi> {
       ),
       child: Column(children: [
         Row(children: [
-          const Icon(Icons.person_pin_circle_rounded, color: gold, size: 23),
+          Icon(Icons.person_pin_circle_rounded, color: gold, size: 23),
           const SizedBox(width: 8),
           Expanded(child: Text(opponentName, maxLines: 1, overflow: TextOverflow.ellipsis,
             style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 15))),
