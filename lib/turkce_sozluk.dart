@@ -264,6 +264,11 @@ class TurkceSozluk {
     'KIRAL',
     'KALAN',
     'KARALAR',
+    'AKIN',
+    'HANI',
+    'RAKI',
+    'AKRAN',
+    'KILAN',
     // 3. Bölüm bonus kelimeleri - ana cevap harflerinden türetilebilir
     'MAR',
     'MART',
