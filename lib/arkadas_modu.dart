@@ -359,6 +359,9 @@ class _ArkadaslarimSayfasiState extends State<ArkadaslarimSayfasi> {
   bool loading = true, searching = false;
   Timer? refreshTimer;
   String? get uid => db.auth.currentUser?.id;
+  static const gold = Color(0xFFFFD34F);
+  static const neon = Color(0xFFE83BFF);
+  static const deep = Color(0xFF16072F);
 
   @override
   void initState() {
@@ -366,7 +369,6 @@ class _ArkadaslarimSayfasiState extends State<ArkadaslarimSayfasi> {
     loadFriends();
     refreshTimer = Timer.periodic(const Duration(seconds: 12), (_) => loadFriends());
   }
-
   @override
   void dispose() {
     refreshTimer?.cancel();
@@ -382,30 +384,31 @@ class _ArkadaslarimSayfasiState extends State<ArkadaslarimSayfasi> {
     }
     try {
       final accepted = await db.from('friend_requests')
-          .select('sender_id,receiver_id')
+          .select('id,sender_id,receiver_id')
           .eq('status', 'accepted')
           .or('sender_id.eq.$me,receiver_id.eq.$me');
       final ids = <String>{};
+      final relationIds = <String, String>{};
       for (final row in accepted) {
         final other = row['sender_id'] == me ? row['receiver_id'] : row['sender_id'];
         ids.add(other.toString());
+        relationIds[other.toString()] = row['id'].toString();
       }
-      final profileRows = ids.isEmpty
-          ? <dynamic>[]
-          : await db.from('profiles').select('id,display_name,avatar_type,avatar_key,avatar_url').inFilter('id', ids);
-      final incoming = await db.from('friend_requests')
-          .select('id,sender_id')
-          .eq('receiver_id', me)
-          .eq('status', 'pending');
+      final profileRows = ids.isEmpty ? <dynamic>[] :
+        await db.from('profiles').select('id,display_name,avatar_url').inFilter('id', ids);
+      final incoming = await db.from('friend_requests').select('id,sender_id')
+          .eq('receiver_id', me).eq('status', 'pending');
       final requestIds = incoming.map((e) => e['sender_id'].toString()).toList();
-      final requestProfiles = requestIds.isEmpty
-          ? <dynamic>[]
-          : await db.from('profiles').select('id,display_name').inFilter('id', requestIds);
+      final requestProfiles = requestIds.isEmpty ? <dynamic>[] :
+        await db.from('profiles').select('id,display_name').inFilter('id', requestIds);
       final names = {for (final p in requestProfiles) p['id'].toString(): p['display_name'].toString()};
       if (!mounted) return;
       setState(() {
-        friends = profileRows.map((e) => Map<String, dynamic>.from(e)).toList()
-          ..sort((a,b) => a['display_name'].toString().toLowerCase().compareTo(b['display_name'].toString().toLowerCase()));
+        friends = profileRows.map((e) {
+          final p = Map<String,dynamic>.from(e);
+          p['friendship_id'] = relationIds[p['id'].toString()];
+          return p;
+        }).toList()..sort((a,b) => a['display_name'].toString().toLowerCase().compareTo(b['display_name'].toString().toLowerCase()));
         requests = incoming.map((e) => {...Map<String,dynamic>.from(e), 'display_name': names[e['sender_id'].toString()] ?? 'Oyuncu'}).toList();
         loading = false;
       });
@@ -433,9 +436,7 @@ class _ArkadaslarimSayfasiState extends State<ArkadaslarimSayfasi> {
           .where((e) => !known.contains(e['id'].toString())).toList());
     } catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Arama yapılamadı: $e')));
-    } finally {
-      if (mounted) setState(() => searching = false);
-    }
+    } finally { if (mounted) setState(() => searching = false); }
   }
 
   Future<void> sendRequest(String id) async {
@@ -458,28 +459,87 @@ class _ArkadaslarimSayfasiState extends State<ArkadaslarimSayfasi> {
     }
   }
 
-  Widget friendTile(Map<String,dynamic> person) {
+  Future<void> removeFriend(Map<String,dynamic> person) async {
+    final ok = await showDialog<bool>(context: context, builder: (ctx) => AlertDialog(
+      backgroundColor: const Color(0xFF291052),
+      title: const Text('Arkadaşı kaldır', style: TextStyle(color: Colors.white)),
+      content: Text('${person['display_name']} arkadaş listesinden kaldırılsın mı?', style: const TextStyle(color: Colors.white70)),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('VAZGEÇ')),
+        TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('KALDIR', style: TextStyle(color: gold))),
+      ],
+    ));
+    if (ok != true) return;
+    try {
+      await db.from('friend_requests').delete().eq('id', person['friendship_id']);
+      await loadFriends();
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Arkadaş kaldırılamadı: $e')));
+    }
+  }
+
+  Future<void> showAddFriend() async {
+    arama.clear();
+    results = [];
+    await showDialog<void>(context: context, builder: (ctx) => StatefulBuilder(builder: (ctx, refreshDialog) => AlertDialog(
+      backgroundColor: const Color(0xFF291052),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: const BorderSide(color: neon, width: 1.5)),
+      title: const Text('ARKADAŞ EKLE', style: TextStyle(color: gold, fontWeight: FontWeight.w900)),
+      content: SizedBox(width: 420, child: Column(mainAxisSize: MainAxisSize.min, children: [
+        TextField(controller: arama, style: const TextStyle(color: Colors.white),
+          decoration: InputDecoration(hintText: 'Oyuncu nickname ara', hintStyle: const TextStyle(color: Colors.white54),
+            suffixIcon: IconButton(icon: const Icon(Icons.search, color: gold), onPressed: () async { await searchPlayers(); refreshDialog(() {}); }),
+            enabledBorder: const UnderlineInputBorder(borderSide: BorderSide(color: neon)))),
+        const SizedBox(height: 10),
+        if (searching) const CircularProgressIndicator(color: gold),
+        ...results.map((p) => ListTile(
+          dense: true,
+          leading: const CircleAvatar(backgroundColor: Color(0xFF6820A0), child: Icon(Icons.person, color: Colors.white)),
+          title: Text(p['display_name'].toString(), style: const TextStyle(color: Colors.white)),
+          trailing: IconButton(icon: const Icon(Icons.person_add_alt_1, color: gold), onPressed: () async { await sendRequest(p['id'].toString()); refreshDialog(() {}); }),
+        )),
+        if (!searching && results.isEmpty) const Text('Oyuncu aramak için nickname yaz.', style: TextStyle(color: Colors.white54)),
+      ])),
+      actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('KAPAT', style: TextStyle(color: gold)))],
+    )));
+  }
+
+  Widget friendTile(Map<String,dynamic> person, int index) {
     final name = person['display_name']?.toString() ?? 'Oyuncu';
     final avatarUrl = person['avatar_url']?.toString();
     return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
+      height: 62,
+      margin: const EdgeInsets.only(bottom: 7),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(colors: [Color(0xFF32105A), Color(0xFF21083E)]),
+        gradient: const LinearGradient(colors: [Color(0xFF35004F), Color(0xFF19002F), Color(0xFF31004A)]),
         borderRadius: BorderRadius.circular(17),
-        border: Border.all(color: const Color(0xFFB52BFF), width: 1.2),
+        border: Border.all(color: const Color(0xFFB52BFF), width: 1.25),
+        boxShadow: const [BoxShadow(color: Color(0x665E00A8), blurRadius: 8, spreadRadius: 1)],
       ),
       child: Row(children: [
-        CircleAvatar(
-          radius: 25,
-          backgroundColor: const Color(0xFF6820A0),
-          backgroundImage: avatarUrl != null && avatarUrl.isNotEmpty ? NetworkImage(avatarUrl) : null,
-          child: avatarUrl == null || avatarUrl.isEmpty ? const Icon(Icons.person, color: Colors.white, size: 28) : null,
+        Container(
+          width: 43, height: 43,
+          decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xFF6820A0),
+            border: Border.all(color: const Color(0xFFE88BFF), width: 1.5)),
+          child: ClipOval(child: avatarUrl != null && avatarUrl.isNotEmpty
+            ? Image.network(avatarUrl, fit: BoxFit.cover, errorBuilder: (_,__,___) => const Icon(Icons.person, color: Colors.white, size: 29))
+            : Icon(index == 0 ? Icons.person : Icons.person, color: Colors.white, size: 29)),
         ),
-        const SizedBox(width: 13),
+        const SizedBox(width: 15),
         Expanded(child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis,
           style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16))),
-        const Icon(Icons.check_circle, color: Color(0xFF63E6A5), size: 21),
+        Container(
+          width: 48, height: 35,
+          decoration: BoxDecoration(color: const Color(0xFF260039), borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: const Color(0xFFD94BFF), width: 1.4)),
+          child: IconButton(
+            padding: EdgeInsets.zero,
+            tooltip: 'Arkadaşı kaldır',
+            onPressed: () => removeFriend(person),
+            icon: const Icon(Icons.person_remove_alt_1, color: Colors.white, size: 21),
+          ),
+        ),
       ]),
     );
   }
@@ -487,90 +547,67 @@ class _ArkadaslarimSayfasiState extends State<ArkadaslarimSayfasi> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF16072F),
-      appBar: AppBar(
-        title: const Text('ARKADAŞLARIM', style: TextStyle(fontWeight: FontWeight.w900)),
-        backgroundColor: const Color(0xFF291052),
-        foregroundColor: Colors.white,
-        actions: [IconButton(onPressed: loading ? null : loadFriends, icon: const Icon(Icons.refresh))],
-      ),
-      body: loading ? const Center(child: CircularProgressIndicator()) : RefreshIndicator(
-        onRefresh: loadFriends,
-        child: ListView(padding: const EdgeInsets.all(18), children: [
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [Color(0xFF3B0878), Color(0xFF7500C9)]),
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: const Color(0xFFE83BFF), width: 1.5),
-            ),
-            child: Row(children: [
-              const Icon(Icons.group_rounded, color: Colors.white, size: 30),
-              const SizedBox(width: 10),
-              const Expanded(child: Text('Arkadaş listen', style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w900))),
-              Text('${friends.length}', style: const TextStyle(color: Color(0xFFFFD34F), fontSize: 20, fontWeight: FontWeight.w900)),
-            ]),
-          ),
-          const SizedBox(height: 18),
-          const Text('ARKADAŞ EKLE', style: TextStyle(color: Color(0xFFFFD34F), fontWeight: FontWeight.w900)),
-          const SizedBox(height: 8),
-          Row(children: [
-            Expanded(child: TextField(
-              controller: arama,
-              style: const TextStyle(color: Colors.white),
-              decoration: InputDecoration(
-                hintText: 'Oyuncu nickname ara',
-                hintStyle: const TextStyle(color: Colors.white54),
-                filled: true, fillColor: const Color(0xFF291052),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(13), borderSide: BorderSide.none),
+      backgroundColor: deep,
+      body: SafeArea(child: loading ? const Center(child: CircularProgressIndicator(color: gold)) :
+        RefreshIndicator(color: gold, onRefresh: loadFriends,
+          child: Center(child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 720),
+            child: Container(
+              margin: const EdgeInsets.fromLTRB(12, 12, 12, 14),
+              padding: const EdgeInsets.fromLTRB(15, 12, 15, 14),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight,
+                  colors: [Color(0xFF31004E), Color(0xFF170024), Color(0xFF2B0047)]),
+                borderRadius: BorderRadius.circular(28),
+                border: Border.all(color: const Color(0xFFFF65F2), width: 2),
+                boxShadow: const [BoxShadow(color: Color(0xCCB000E8), blurRadius: 20, spreadRadius: 2)],
               ),
-              onSubmitted: (_) => searchPlayers(),
-            )),
-            const SizedBox(width: 8),
-            IconButton.filled(
-              onPressed: searching ? null : searchPlayers,
-              style: IconButton.styleFrom(backgroundColor: const Color(0xFFFFD34F), foregroundColor: const Color(0xFF210B3D)),
-              icon: searching ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.person_add_alt_1),
-            ),
-          ]),
-          ...results.map((p) => Container(
-            margin: const EdgeInsets.only(top: 8),
-            decoration: BoxDecoration(color: const Color(0xFF32105A), borderRadius: BorderRadius.circular(13)),
-            child: ListTile(
-              leading: const CircleAvatar(backgroundColor: Color(0xFF6820A0), child: Icon(Icons.person, color: Colors.white)),
-              title: Text(p['display_name'].toString(), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-              trailing: IconButton(onPressed: () => sendRequest(p['id'].toString()), icon: const Icon(Icons.person_add, color: Color(0xFFFFD34F))),
+              child: Column(children: [
+                Row(children: [
+                  const Icon(Icons.groups_rounded, color: Colors.white, size: 37),
+                  const SizedBox(width: 10),
+                  const Expanded(child: Text('Arkadaşlarım', style: TextStyle(color: Colors.white, fontSize: 25, fontWeight: FontWeight.w900))),
+                  OutlinedButton.icon(
+                    onPressed: showAddFriend,
+                    icon: const Icon(Icons.person_add_alt_1, size: 17),
+                    label: const Text('Arkadaş Ekle'),
+                    style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: gold, width: 1.5),
+                      backgroundColor: const Color(0xFF4B1267), padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 10),
+                      textStyle: const TextStyle(fontWeight: FontWeight.w800)),
+                  ),
+                  const SizedBox(width: 5),
+                  IconButton(onPressed: () => Navigator.pop(context), icon: const Icon(Icons.close, color: Colors.white, size: 27)),
+                ]),
+                const SizedBox(height: 12),
+                Expanded(child: friends.isEmpty && requests.isEmpty
+                  ? const Center(child: Text('Henüz arkadaş eklemedin.\nArkadaş Ekle ile oyuncu arayabilirsin.',
+                      textAlign: TextAlign.center, style: TextStyle(color: Colors.white70, height: 1.5)))
+                  : ListView(children: [
+                      ...friends.asMap().entries.map((e) => friendTile(e.value, e.key)),
+                      if (requests.isNotEmpty) ...[
+                        const Padding(padding: EdgeInsets.only(top: 12, bottom: 8),
+                          child: Text('GELEN ARKADAŞLIK İSTEKLERİ', style: TextStyle(color: gold, fontWeight: FontWeight.w900))),
+                        ...requests.map((r) => Container(
+                          margin: const EdgeInsets.only(bottom: 7),
+                          decoration: BoxDecoration(color: const Color(0xFF300047), borderRadius: BorderRadius.circular(14),
+                            border: Border.all(color: neon)),
+                          child: ListTile(
+                            dense: true,
+                            leading: const Icon(Icons.person, color: Colors.white),
+                            title: Text(r['display_name'].toString(), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                            trailing: Wrap(children: [
+                              IconButton(onPressed: () => answerRequest(r['id'].toString(), true), icon: const Icon(Icons.check_circle, color: Colors.greenAccent)),
+                              IconButton(onPressed: () => answerRequest(r['id'].toString(), false), icon: const Icon(Icons.close, color: Colors.redAccent)),
+                            ]),
+                          ),
+                        )),
+                      ],
+                    ]),
+                ),
+              ]),
             ),
           )),
-          if (requests.isNotEmpty) ...[
-            const SizedBox(height: 20),
-            const Text('GELEN ARKADAŞLIK İSTEKLERİ', style: TextStyle(color: Color(0xFFFFD34F), fontWeight: FontWeight.w900)),
-            const SizedBox(height: 8),
-            ...requests.map((r) => Container(
-              margin: const EdgeInsets.only(bottom: 8),
-              decoration: BoxDecoration(color: const Color(0xFF32105A), borderRadius: BorderRadius.circular(13)),
-              child: ListTile(
-                leading: const Icon(Icons.person_outline, color: Colors.white),
-                title: Text(r['display_name'].toString(), style: const TextStyle(color: Colors.white)),
-                trailing: Wrap(spacing: 0, children: [
-                  IconButton(onPressed: () => answerRequest(r['id'].toString(), true), icon: const Icon(Icons.check_circle, color: Colors.greenAccent)),
-                  IconButton(onPressed: () => answerRequest(r['id'].toString(), false), icon: const Icon(Icons.close, color: Colors.redAccent)),
-                ]),
-              ),
-            )),
-          ],
-          const SizedBox(height: 20),
-          const Text('ARKADAŞLARIM', style: TextStyle(color: Color(0xFFFFD34F), fontWeight: FontWeight.w900)),
-          const SizedBox(height: 10),
-          if (friends.isEmpty)
-            const Padding(padding: EdgeInsets.symmetric(vertical: 25), child: Center(
-              child: Text('Henüz arkadaş eklemedin.', style: TextStyle(color: Colors.white60)),
-            ))
-          else ...friends.map(friendTile),
-          const SizedBox(height: 12),
-          const Text('Bu ekranda yalnızca arkadaş listen ve arkadaşlık isteklerin gösterilir.',
-            textAlign: TextAlign.center, style: TextStyle(color: Colors.white54, fontSize: 12)),
-        ]),
+        ),
       ),
     );
   }
