@@ -1,32 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="798" height="171" viewBox="0 0 736 187" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="368" viewBox="0 0 1254 368">
 <defs>
- <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#19002d"/><stop offset=".55" stop-color="#10001f"/><stop offset="1" stop-color="#210039"/></linearGradient>
- <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#13baff"/><stop offset=".55" stop-color="#0861df"/><stop offset="1" stop-color="#07319e"/></linearGradient>
- <linearGradient id="pink" x2="0" y2="1"><stop stop-color="#ff45b9"/><stop offset=".5" stop-color="#d50076"/><stop offset="1" stop-color="#79004f"/></linearGradient>
- <linearGradient id="green" x2="0" y2="1"><stop stop-color="#00e99a"/><stop offset=".55" stop-color="#00964f"/><stop offset="1" stop-color="#005a35"/></linearGradient>
- <linearGradient id="purple" x2="0" y2="1"><stop stop-color="#b000ff"/><stop offset=".55" stop-color="#7000d8"/><stop offset="1" stop-color="#3b0076"/></linearGradient>
- <filter id="glow" x="-35%" y="-35%" width="170%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="back" x2="0" y2="1"><stop stop-color="#210039"/><stop offset=".5" stop-color="#10001f"/><stop offset="1" stop-color="#260044"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#08baff"/><stop offset=".35" stop-color="#075bdc"/><stop offset="1" stop-color="#071c75"/></linearGradient>
+ <linearGradient id="pink" x2="0" y2="1"><stop stop-color="#ff36bb"/><stop offset=".45" stop-color="#d0007b"/><stop offset="1" stop-color="#63003d"/></linearGradient>
+ <linearGradient id="green" x2="0" y2="1"><stop stop-color="#00ee91"/><stop offset=".45" stop-color="#009c4d"/><stop offset="1" stop-color="#00482b"/></linearGradient>
+ <linearGradient id="purple" x2="0" y2="1"><stop stop-color="#bb00ff"/><stop offset=".45" stop-color="#7100d5"/><stop offset="1" stop-color="#33005f"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff49a"/><stop offset=".45" stop-color="#ffc52c"/><stop offset="1" stop-color="#b86b00"/></linearGradient>
+ <filter id="outer" x="-25%" y="-35%" width="150%" height="170%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="shine" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<rect width="736" height="187" rx="12" fill="url(#bg)"/>
-<rect x="5" y="5" width="726" height="177" rx="22" fill="#19002d" fill-opacity=".72" stroke="#b52cff" stroke-width="2.2" filter="url(#glow)"/>
-<g filter="url(#glow)" stroke-width="2.2">
- <rect x="12" y="35" width="174" height="132" rx="20" fill="url(#blue)" stroke="#18eaff"/>
- <rect x="195" y="35" width="175" height="132" rx="20" fill="url(#pink)" stroke="#ff53d2"/>
- <rect x="379" y="35" width="174" height="132" rx="20" fill="url(#green)" stroke="#38ff9b"/>
- <rect x="562" y="35" width="168" height="132" rx="20" fill="url(#purple)" stroke="#e65bff"/>
+<rect width="1254" height="368" rx="28" fill="url(#back)"/>
+<rect x="13" y="12" width="1228" height="344" rx="34" fill="#260044" fill-opacity=".78" stroke="#bd31ff" stroke-width="4" filter="url(#outer)"/>
+<rect x="20" y="18" width="1214" height="332" rx="29" fill="none" stroke="#ff62f2" stroke-opacity=".5" stroke-width="2"/>
+<g filter="url(#shine)" stroke-width="4">
+ <rect x="43" y="40" width="278" height="286" rx="38" fill="url(#blue)" stroke="#19eaff"/>
+ <rect x="340" y="40" width="278" height="286" rx="38" fill="url(#pink)" stroke="#ff58d7"/>
+ <rect x="637" y="40" width="278" height="286" rx="38" fill="url(#green)" stroke="#48ff9b"/>
+ <rect x="934" y="40" width="278" height="286" rx="38" fill="url(#purple)" stroke="#e95cff"/>
 </g>
-<g fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700">
- <g transform="translate(99 82)" fill="white"><rect x="-22" y="-1" width="11" height="24" rx="2"/><rect x="-4" y="-14" width="11" height="37" rx="2"/><rect x="14" y="-29" width="11" height="52" rx="2"/></g>
- <text x="99" y="129" font-size="21">Skor Tablosu</text>
- <g transform="translate(282 81)" stroke="#ffd75c" stroke-width="5" fill="none"><path d="M-24 -30 L25 22 M25 -30 L-24 22"/></g>
- <g fill="#fff"><circle cx="239" cy="83" r="12"/><rect x="222" y="95" width="34" height="18" rx="8"/><circle cx="326" cy="83" r="12"/><rect x="309" y="95" width="34" height="18" rx="8"/></g>
- <text x="282" y="129" font-size="21">Maçlarım</text>
- <g transform="translate(466 84)" fill="#ffd34b" stroke="#fff0a0" stroke-width="2"><path d="M-27 -26 H27 V-10 Q27 10 0 17 Q-27 10 -27 -10Z"/><path d="M-27 -20 H-42 Q-41 1 -22 3 M27 -20 H42 Q41 1 22 3" fill="none" stroke-width="5"/><path d="M-5 17 H5 V29 H-5Z M-20 29 H20 V35 H-20Z"/></g>
- <text x="466" y="129" font-size="21">Turnuvalarım</text>
- <g transform="translate(646 82)" fill="#fff"><circle cx="-20" cy="-9" r="12"/><circle cx="0" cy="-23" r="14"/><circle cx="20" cy="-9" r="12"/><path d="M-41 23 Q-41 1 -20 1 Q1 1 1 23Z M-28 26 Q-28 -1 0 -1 Q28 -1 28 26Z M-1 23 Q-1 1 20 1 Q41 1 41 23Z"/></g>
- <circle cx="678" cy="102" r="10" fill="#ffce38" stroke="#55207b" stroke-width="1.5"/>
- <path d="M678 95 L680 100 L685 100 L681 103 L683 108 L678 105 L673 108 L675 103 L671 100 L676 100Z" fill="#4b167b"/>
- <text x="646" y="129" font-size="21">Arkadaşlarım</text>
+<g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2">
+ <rect x="52" y="49" width="260" height="268" rx="31"/><rect x="349" y="49" width="260" height="268" rx="31"/><rect x="646" y="49" width="260" height="268" rx="31"/><rect x="943" y="49" width="260" height="268" rx="31"/>
+ <path d="M58 277 Q155 343 306 279 M355 277 Q452 343 603 279 M652 277 Q749 343 900 279 M949 277 Q1046 343 1197 279" stroke-width="5"/>
 </g>
-<g fill="none" stroke="#fff" stroke-opacity=".4"><path d="M12 151 Q99 178 186 151 M195 151 Q282 178 370 151 M379 151 Q466 178 553 151 M562 151 Q646 178 730 151"/></g>
+<!-- chart with laurel -->
+<g fill="#d7faff" opacity=".8">
+ <path d="M93 195 Q72 156 101 115 M101 125 l-18 -5 5 18 M98 150 l-19 -2 8 16 M105 174 l-16 4 12 13 M266 195 Q287 156 258 115 M258 125 l18 -5 -5 18 M261 150 l19 -2 -8 16 M254 174 l16 4 -12 13"/>
+</g>
+<g fill="#fff" filter="url(#shine)"><rect x="139" y="158" width="22" height="58" rx="4"/><rect x="176" y="124" width="22" height="92" rx="4"/><rect x="213" y="89" width="22" height="127" rx="4"/></g>
+<!-- match duel swords and player badges -->
+<g filter="url(#shine)">
+ <path d="M438 91 L523 190 L510 202 L425 103Z M523 91 L438 190 L451 202 L536 103Z" fill="url(#gold)" stroke="#fff0a0" stroke-width="3"/>
+ <path d="M414 187 L448 221 M544 187 L510 221" stroke="#ffdf67" stroke-width="8" stroke-linecap="round"/>
+ <path d="M408 175 L429 196 M550 175 L529 196" stroke="#fff2a5" stroke-width="6"/>
+ <rect x="373" y="137" width="64" height="72" rx="14" fill="#ff55bd" stroke="#ffd5f4" stroke-width="3" transform="rotate(-9 405 173)"/>
+ <rect x="521" y="137" width="64" height="72" rx="14" fill="#ff55bd" stroke="#ffd5f4" stroke-width="3" transform="rotate(9 553 173)"/>
+ <g fill="#fff"><circle cx="405" cy="160" r="12"/><path d="M384 193 Q384 173 405 173 Q426 173 426 193Z"/><circle cx="553" cy="160" r="12"/><path d="M532 193 Q532 173 553 173 Q574 173 574 193Z"/></g>
+</g>
+<!-- trophy and laurels -->
+<g fill="none" stroke="#ffdc57" stroke-width="7" stroke-linecap="round" filter="url(#shine)">
+ <path d="M696 213 Q656 179 680 117 Q688 103 697 96 M856 213 Q896 179 872 117 Q864 103 855 96"/>
+ <path d="M690 190 l-18 -4 M686 165 l-20 -10 M689 140 l-16 -15 M701 119 l-10 -20 M862 190 l18 -4 M866 165 l20 -10 M863 140 l16 -15 M851 119 l10 -20"/>
+</g>
+<g filter="url(#shine)">
+ <path d="M731 101 H821 V154 Q821 194 776 207 Q731 194 731 154Z" fill="url(#gold)" stroke="#fff1a0" stroke-width="5"/>
+ <path d="M731 116 H700 Q700 164 741 165 M821 116 H852 Q852 164 811 165" fill="none" stroke="#ffc72d" stroke-width="12"/>
+ <path d="M766 207 H786 V235 H766Z M741 235 H811 V248 H741Z" fill="url(#gold)" stroke="#ffe48a" stroke-width="3"/>
+ <path d="M776 120 L784 139 L804 140 L789 153 L793 173 L776 163 L759 173 L763 153 L748 140 L768 139Z" fill="#c47a00"/>
+</g>
+<!-- friends group -->
+<g filter="url(#shine)" fill="#fff">
+ <circle cx="1030" cy="145" r="24"/><circle cx="1073" cy="113" r="30"/><circle cx="1117" cy="145" r="24"/>
+ <path d="M987 224 Q987 183 1030 183 Q1073 183 1073 224Z M1028 231 Q1028 165 1073 165 Q1118 165 1118 231Z M1073 224 Q1073 183 1117 183 Q1160 183 1160 224Z"/>
+</g>
+<circle cx="1148" cy="201" r="24" fill="url(#gold)" stroke="#fff1a0" stroke-width="4" filter="url(#shine)"/>
+<path d="M1148 187 V215 M1134 201 H1162" stroke="#542080" stroke-width="7" stroke-linecap="round"/>
+<g fill="#fff" font-family="Arial,sans-serif" font-weight="800" text-anchor="middle" filter="url(#shine)">
+ <text x="182" y="267" font-size="35">Skor Tablosu</text>
+ <text x="479" y="267" font-size="35">Maçlarım</text>
+ <text x="776" y="267" font-size="35">Turnuvalarım</text>
+ <text x="1073" y="267" font-size="35">Arkadaşlarım</text>
+</g>
 </svg>
