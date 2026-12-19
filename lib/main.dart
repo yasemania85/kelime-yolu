@@ -98,21 +98,27 @@ Future<void> _submit() async {
     if (_isSignUp) {
       // Nicknames are unique regardless of letter case.
       // Check existing friend-search profiles before creating the auth user.
-      final existingProfiles = await Supabase.instance.client
-          .from('profiles')
-          .select('id')
-          .ilike('display_name', kullaniciAdi)
-          .limit(1);
+      // Profile lookup is an optional duplicate-name check. A missing table
+      // or restrictive SELECT policy must not block Supabase Auth registration.
+      try {
+        final existingProfiles = await Supabase.instance.client
+            .from('profiles')
+            .select('id')
+            .ilike('display_name', kullaniciAdi)
+            .limit(1);
 
-      if (existingProfiles.isNotEmpty) {
-        if (mounted) {
-          setState(() {
-            _message =
-                'Bu nickname zaten kullanılıyor. Lütfen farklı bir nickname seç.';
-            _isError = true;
-          });
+        if (existingProfiles.isNotEmpty) {
+          if (mounted) {
+            setState(() {
+              _message =
+                  'Bu nickname zaten kullanılıyor. Lütfen farklı bir nickname seç.';
+              _isError = true;
+            });
+          }
+          return;
         }
-        return;
+      } catch (profileError) {
+        debugPrint('Nickname kontrolü yapılamadı; kayıt devam ediyor: $profileError');
       }
 
       final response =
@@ -180,7 +186,7 @@ if (mounted && session != null) {
   } catch (e) {
     if (mounted) {
       setState(() {
-        _message = 'Bir hata oluştu. Lütfen tekrar dene.';
+        _message = 'Kayıt/giriş hatası: $e';
         _isError = true;
       });
     }
