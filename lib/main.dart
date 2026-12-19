@@ -131,9 +131,10 @@ Future<void> _submit() async {
       if (response.session == null && mounted) {
         setState(() {
           _message =
-         _message = 'Kayıt oluşturuldu ancak oturum açılamadı. Lütfen tekrar giriş yap.';    
-          _isError = false;
+              'Hesap oluşturma isteği alındı ancak oturum açılamadı. Nickname ile kayıt sisteminde e-posta doğrulaması kapalı olmalıdır. Supabase Auth ayarlarını kontrol edin.';
+          _isError = true;
         });
+        return;
       }
     } else {
       await Supabase.instance.client.auth.signInWithPassword(
