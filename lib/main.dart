@@ -1101,16 +1101,26 @@ if (Supabase.instance.client.auth.currentSession == null)
                           width: double.infinity,
                           padding: const EdgeInsets.all(18),
                           decoration: BoxDecoration(
-                            color: panel,
-                            borderRadius: BorderRadius.circular(18),
-                          ),
-                          child: const Text(
-                            '👑 Şehirleri keşfet, kelimelerle Türkiye’yi dolaş!',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
+                            gradient: const LinearGradient(
+                              colors: [Color(0xFF35105B), Color(0xFF170526), Color(0xFF35105B)],
+                              begin: Alignment.topLeft, end: Alignment.bottomRight,
                             ),
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(color: const Color(0xFFFFD45A).withOpacity(.75), width: 1.4),
+                            boxShadow: const [BoxShadow(color: Color(0x554F0A88), blurRadius: 16, spreadRadius: 1)],
+                          ),
+                          child: const Row(
+                            children: [
+                              Icon(Icons.auto_awesome_rounded, color: Color(0xFFFFD45A), size: 27),
+                              SizedBox(width: 12),
+                              Expanded(child: Text(
+                                'Şehirleri keşfet, kelimelerle Türkiye’yi dolaş!',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 14),
+                              )),
+                              SizedBox(width: 12),
+                              Icon(Icons.auto_awesome_rounded, color: Color(0xFFFFD45A), size: 27),
+                            ],
                           ),
                         ),
                       ],
@@ -1158,29 +1168,61 @@ static Widget _menu(
     Color renk,
     VoidCallback onTap,
   ) {
+    final IconData buyukIkon = yazi == 'Maçlarım'
+        ? Icons.sports_mma_rounded
+        : yazi == 'Turnuvalarım'
+            ? Icons.emoji_events_rounded
+            : yazi == 'Arkadaşlarım'
+                ? Icons.groups_rounded
+                : Icons.bar_chart_rounded;
+    final Color parlak = yazi == 'Skor Tablosu'
+        ? const Color(0xFF22D9FF)
+        : yazi == 'Maçlarım'
+            ? const Color(0xFFFF4CBA)
+            : yazi == 'Turnuvalarım'
+                ? const Color(0xFF43FF9A)
+                : const Color(0xFFDA54FF);
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(17),
+      borderRadius: BorderRadius.circular(22),
       child: Container(
-      decoration: BoxDecoration(
-        color: renk,
-        borderRadius: BorderRadius.circular(17),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: Colors.white, size: 27),
-          const SizedBox(height: 7),
-          Text(
-            yazi,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-            ),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [renk.withOpacity(.98), renk.withOpacity(.72), const Color(0xFF16052D)],
           ),
-        ],
-      ),
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: parlak, width: 2),
+          boxShadow: [
+            BoxShadow(color: parlak.withOpacity(.48), blurRadius: 15, spreadRadius: 1),
+            BoxShadow(color: renk.withOpacity(.35), blurRadius: 5, spreadRadius: -1),
+          ],
+        ),
+        child: Stack(
+          children: [
+            Positioned(right: 8, top: 5, child: Icon(Icons.auto_awesome, color: Colors.white.withOpacity(.20), size: 17)),
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 8),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(buyukIkon, color: Colors.white, size: 42, shadows: [Shadow(color: parlak, blurRadius: 13)]),
+                    const SizedBox(height: 7),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(yazi, textAlign: TextAlign.center,
+                        style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900,
+                          shadows: [Shadow(color: Colors.black87, blurRadius: 5)])),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
