@@ -395,7 +395,7 @@ class _ArkadaslarimSayfasiState extends State<ArkadaslarimSayfasi> {
         relationIds[other.toString()] = row['id'].toString();
       }
       final profileRows = ids.isEmpty ? <dynamic>[] :
-        await db.from('profiles').select('id,display_name,avatar_url').inFilter('id', ids);
+        await db.from('profiles').select('id,display_name,avatar_url').inFilter('id', ids.toList());
       final incoming = await db.from('friend_requests').select('id,sender_id')
           .eq('receiver_id', me).eq('status', 'pending');
       final requestIds = incoming.map((e) => e['sender_id'].toString()).toList();
