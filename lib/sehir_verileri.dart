@@ -229,4 +229,4 @@ const List<SehirBolumu> sehirBolumleri = [
       'Tren vagonlarını çekerek hareket ettiren demir yolu aracına ne denir?',
     ],
   ),
-]];
+];
