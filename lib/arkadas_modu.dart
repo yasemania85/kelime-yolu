@@ -387,11 +387,17 @@ class _ArkadasMacSayfasiState extends State<ArkadasMacSayfasi> {
         remain = (30 - DateTime.now().difference(began).inSeconds).clamp(0, 30).toInt();
       }
       if (data['status'] == 'active' && (state?['current_round'] != data['current_round'] || letters.isEmpty)) {
-        final bank = await db.rpc('get_friend_match_letter_bank', params: {'p_match_id': widget.matchId});
-        letters = (bank as List).map((e) => e.toString()).toList();
+        final bank = data['letter_bank'];
+        if (bank is List && bank.isNotEmpty) {
+          letters = bank.map((e) => e.toString()).toList();
+        } else {
+          // Compatibility fallback for databases that still expose the separate letter-bank RPC.
+          final fallback = await db.rpc('get_friend_match_letter_bank', params: {'p_match_id': widget.matchId});
+          letters = (fallback as List).map((e) => e.toString()).toList();
+        }
         slots = List<int?>.filled((data['answer_length'] as num?)?.toInt() ?? letters.length, null);
         bonusWords.clear();
-        feedback = null;
+        feedback = letters.isEmpty ? 'Bu sorunun harfleri yüklenemedi. Supabase SQL güncellemesini kontrol edin.' : null;
       }
       if (!mounted) return;
       setState(() { state = data; seconds = remain; loading = false; });
