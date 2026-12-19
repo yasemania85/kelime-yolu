@@ -212,6 +212,7 @@ class TurkceSozluk {
     'YARA',
     'LAYLA',
     // 4. Bölüm tarih bonus kelimeleri
+    'AKI',
     'KAR',
     'KAN',
     'HAN',
