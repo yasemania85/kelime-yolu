@@ -649,7 +649,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
                 Expanded(
                 
                                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(18),
+                    padding: EdgeInsets.all(mobil ? 12 : 18),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -666,7 +666,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
 
 return Container(
   width: double.infinity,
-  padding: const EdgeInsets.all(12),
+  padding: EdgeInsets.all(mobil ? 9 : 12),
   decoration: BoxDecoration(
     gradient: const LinearGradient(
       begin: Alignment.topLeft,
@@ -688,7 +688,7 @@ Expanded(
     alignment: Alignment.centerLeft,
     child: Image.asset(
       'assets/images/kelime_yolu_logo.png',
-      height: mobil ? 75 : 115,
+      height: mobil ? 68 : 105,
       fit: BoxFit.contain,
     ),
   ),
@@ -794,10 +794,10 @@ if (Supabase.instance.client.auth.currentSession == null)
 
                           },
                         ),
-                        const SizedBox(height: 22),
+                        SizedBox(height: mobil ? 12 : 18),
                         Container(
                           width: double.infinity,
-                          padding: const EdgeInsets.all(25),
+                          padding: EdgeInsets.all(mobil ? 16 : 22),
                           decoration: BoxDecoration(
                             gradient: const LinearGradient(
                               begin: Alignment.topLeft,
@@ -818,7 +818,7 @@ if (Supabase.instance.client.auth.currentSession == null)
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   color: Colors.white,
-                                  fontSize: 29,
+                                  fontSize: mobil ? 22 : 27,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -831,9 +831,9 @@ if (Supabase.instance.client.auth.currentSession == null)
                             ],
                           ),
                         ),
-                        const SizedBox(height: 22),
+                        SizedBox(height: mobil ? 12 : 18),
                         Container(
-                          padding: const EdgeInsets.all(20),
+                          padding: EdgeInsets.all(mobil ? 14 : 18),
                           decoration: BoxDecoration(
                             gradient: const LinearGradient(
                               begin: Alignment.topLeft,
@@ -946,7 +946,7 @@ if (Supabase.instance.client.auth.currentSession == null)
                                             ? const Color(0xFFFF4FC6)
                                             : const Color(0xFFD75CFF);
                                     return Container(
-                                      height: mobil ? 108 : 122,
+                                      height: mobil ? 96 : 112,
                                       decoration: BoxDecoration(
                                         gradient: LinearGradient(
                                           begin: Alignment.topLeft,
@@ -1067,7 +1067,7 @@ if (Supabase.instance.client.auth.currentSession == null)
                                 },
                               ),
 
-                        const SizedBox(height: 20),
+                        SizedBox(height: mobil ? 12 : 16),
                         LayoutBuilder(
                           builder: (context, menuConstraints) {
                             final ratio = menuConstraints.maxWidth / 819;
@@ -1095,32 +1095,6 @@ if (Supabase.instance.client.auth.currentSession == null)
                             );
                           },
                         ),
-                        const SizedBox(height: 20),
-                        Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.all(18),
-                          decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              colors: [Color(0xFF35105B), Color(0xFF170526), Color(0xFF35105B)],
-                              begin: Alignment.topLeft, end: Alignment.bottomRight,
-                            ),
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: const Color(0xFFFFD45A).withOpacity(.75), width: 1.4),
-                            boxShadow: const [BoxShadow(color: Color(0x554F0A88), blurRadius: 16, spreadRadius: 1)],
-                          ),
-                          child: const Row(
-                            children: [
-                              Icon(Icons.auto_awesome_rounded, color: Color(0xFFFFD45A), size: 27),
-                              SizedBox(width: 12),
-                              Expanded(child: Text(
-                                'Şehirleri keşfet, kelimelerle Türkiye’yi dolaş!',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 14),
-                              )),
-                              SizedBox(width: 12),
-                              Icon(Icons.auto_awesome_rounded, color: Color(0xFFFFD45A), size: 27),
-                            ],
-                          ),
                         ),
                       ],
                     ),
