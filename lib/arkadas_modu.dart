@@ -344,6 +344,238 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
   }
 }
 
+class ArkadaslarimSayfasi extends StatefulWidget {
+  const ArkadaslarimSayfasi({super.key});
+  @override
+  State<ArkadaslarimSayfasi> createState() => _ArkadaslarimSayfasiState();
+}
+
+class _ArkadaslarimSayfasiState extends State<ArkadaslarimSayfasi> {
+  final db = Supabase.instance.client;
+  final arama = TextEditingController();
+  List<Map<String, dynamic>> friends = [];
+  List<Map<String, dynamic>> requests = [];
+  List<Map<String, dynamic>> results = [];
+  bool loading = true, searching = false;
+  Timer? refreshTimer;
+  String? get uid => db.auth.currentUser?.id;
+
+  @override
+  void initState() {
+    super.initState();
+    loadFriends();
+    refreshTimer = Timer.periodic(const Duration(seconds: 12), (_) => loadFriends());
+  }
+
+  @override
+  void dispose() {
+    refreshTimer?.cancel();
+    arama.dispose();
+    super.dispose();
+  }
+
+  Future<void> loadFriends() async {
+    final me = uid;
+    if (me == null) {
+      if (mounted) setState(() => loading = false);
+      return;
+    }
+    try {
+      final accepted = await db.from('friend_requests')
+          .select('sender_id,receiver_id')
+          .eq('status', 'accepted')
+          .or('sender_id.eq.$me,receiver_id.eq.$me');
+      final ids = <String>{};
+      for (final row in accepted) {
+        final other = row['sender_id'] == me ? row['receiver_id'] : row['sender_id'];
+        ids.add(other.toString());
+      }
+      final profileRows = ids.isEmpty
+          ? <dynamic>[]
+          : await db.from('profiles').select('id,display_name,avatar_type,avatar_key,avatar_url').inFilter('id', ids);
+      final incoming = await db.from('friend_requests')
+          .select('id,sender_id')
+          .eq('receiver_id', me)
+          .eq('status', 'pending');
+      final requestIds = incoming.map((e) => e['sender_id'].toString()).toList();
+      final requestProfiles = requestIds.isEmpty
+          ? <dynamic>[]
+          : await db.from('profiles').select('id,display_name').inFilter('id', requestIds);
+      final names = {for (final p in requestProfiles) p['id'].toString(): p['display_name'].toString()};
+      if (!mounted) return;
+      setState(() {
+        friends = profileRows.map((e) => Map<String, dynamic>.from(e)).toList()
+          ..sort((a,b) => a['display_name'].toString().toLowerCase().compareTo(b['display_name'].toString().toLowerCase()));
+        requests = incoming.map((e) => {...Map<String,dynamic>.from(e), 'display_name': names[e['sender_id'].toString()] ?? 'Oyuncu'}).toList();
+        loading = false;
+      });
+    } catch (e) {
+      if (mounted) {
+        setState(() => loading = false);
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Arkadaş listesi yüklenemedi: $e')));
+      }
+    }
+  }
+
+  Future<void> searchPlayers() async {
+    final q = arama.text.trim();
+    if (q.length < 2) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('En az 2 karakter yaz.')));
+      return;
+    }
+    setState(() => searching = true);
+    try {
+      final rows = await db.from('profiles').select('id,display_name')
+          .ilike('display_name', '%$q%').neq('id', uid ?? '').limit(15);
+      if (!mounted) return;
+      final known = {...friends.map((e) => e['id'].toString()), ...requests.map((e) => e['sender_id'].toString())};
+      setState(() => results = rows.map((e) => Map<String,dynamic>.from(e))
+          .where((e) => !known.contains(e['id'].toString())).toList());
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Arama yapılamadı: $e')));
+    } finally {
+      if (mounted) setState(() => searching = false);
+    }
+  }
+
+  Future<void> sendRequest(String id) async {
+    try {
+      await db.from('friend_requests').insert({'sender_id': uid, 'receiver_id': id});
+      if (!mounted) return;
+      setState(() => results.removeWhere((e) => e['id'].toString() == id));
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Arkadaşlık isteği gönderildi.')));
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('İstek gönderilemedi; daha önce gönderilmiş olabilir.')));
+    }
+  }
+
+  Future<void> answerRequest(String id, bool accept) async {
+    try {
+      await db.from('friend_requests').update({'status': accept ? 'accepted' : 'rejected'}).eq('id', id);
+      await loadFriends();
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('İstek güncellenemedi: $e')));
+    }
+  }
+
+  Widget friendTile(Map<String,dynamic> person) {
+    final name = person['display_name']?.toString() ?? 'Oyuncu';
+    final avatarUrl = person['avatar_url']?.toString();
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(colors: [Color(0xFF32105A), Color(0xFF21083E)]),
+        borderRadius: BorderRadius.circular(17),
+        border: Border.all(color: const Color(0xFFB52BFF), width: 1.2),
+      ),
+      child: Row(children: [
+        CircleAvatar(
+          radius: 25,
+          backgroundColor: const Color(0xFF6820A0),
+          backgroundImage: avatarUrl != null && avatarUrl.isNotEmpty ? NetworkImage(avatarUrl) : null,
+          child: avatarUrl == null || avatarUrl.isEmpty ? const Icon(Icons.person, color: Colors.white, size: 28) : null,
+        ),
+        const SizedBox(width: 13),
+        Expanded(child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis,
+          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16))),
+        const Icon(Icons.check_circle, color: Color(0xFF63E6A5), size: 21),
+      ]),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF16072F),
+      appBar: AppBar(
+        title: const Text('ARKADAŞLARIM', style: TextStyle(fontWeight: FontWeight.w900)),
+        backgroundColor: const Color(0xFF291052),
+        foregroundColor: Colors.white,
+        actions: [IconButton(onPressed: loading ? null : loadFriends, icon: const Icon(Icons.refresh))],
+      ),
+      body: loading ? const Center(child: CircularProgressIndicator()) : RefreshIndicator(
+        onRefresh: loadFriends,
+        child: ListView(padding: const EdgeInsets.all(18), children: [
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(colors: [Color(0xFF3B0878), Color(0xFF7500C9)]),
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: const Color(0xFFE83BFF), width: 1.5),
+            ),
+            child: Row(children: [
+              const Icon(Icons.group_rounded, color: Colors.white, size: 30),
+              const SizedBox(width: 10),
+              const Expanded(child: Text('Arkadaş listen', style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w900))),
+              Text('${friends.length}', style: const TextStyle(color: Color(0xFFFFD34F), fontSize: 20, fontWeight: FontWeight.w900)),
+            ]),
+          ),
+          const SizedBox(height: 18),
+          const Text('ARKADAŞ EKLE', style: TextStyle(color: Color(0xFFFFD34F), fontWeight: FontWeight.w900)),
+          const SizedBox(height: 8),
+          Row(children: [
+            Expanded(child: TextField(
+              controller: arama,
+              style: const TextStyle(color: Colors.white),
+              decoration: InputDecoration(
+                hintText: 'Oyuncu nickname ara',
+                hintStyle: const TextStyle(color: Colors.white54),
+                filled: true, fillColor: const Color(0xFF291052),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(13), borderSide: BorderSide.none),
+              ),
+              onSubmitted: (_) => searchPlayers(),
+            )),
+            const SizedBox(width: 8),
+            IconButton.filled(
+              onPressed: searching ? null : searchPlayers,
+              style: IconButton.styleFrom(backgroundColor: const Color(0xFFFFD34F), foregroundColor: const Color(0xFF210B3D)),
+              icon: searching ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.person_add_alt_1),
+            ),
+          ]),
+          ...results.map((p) => Container(
+            margin: const EdgeInsets.only(top: 8),
+            decoration: BoxDecoration(color: const Color(0xFF32105A), borderRadius: BorderRadius.circular(13)),
+            child: ListTile(
+              leading: const CircleAvatar(backgroundColor: Color(0xFF6820A0), child: Icon(Icons.person, color: Colors.white)),
+              title: Text(p['display_name'].toString(), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+              trailing: IconButton(onPressed: () => sendRequest(p['id'].toString()), icon: const Icon(Icons.person_add, color: Color(0xFFFFD34F))),
+            ),
+          )),
+          if (requests.isNotEmpty) ...[
+            const SizedBox(height: 20),
+            const Text('GELEN ARKADAŞLIK İSTEKLERİ', style: TextStyle(color: Color(0xFFFFD34F), fontWeight: FontWeight.w900)),
+            const SizedBox(height: 8),
+            ...requests.map((r) => Container(
+              margin: const EdgeInsets.only(bottom: 8),
+              decoration: BoxDecoration(color: const Color(0xFF32105A), borderRadius: BorderRadius.circular(13)),
+              child: ListTile(
+                leading: const Icon(Icons.person_outline, color: Colors.white),
+                title: Text(r['display_name'].toString(), style: const TextStyle(color: Colors.white)),
+                trailing: Wrap(spacing: 0, children: [
+                  IconButton(onPressed: () => answerRequest(r['id'].toString(), true), icon: const Icon(Icons.check_circle, color: Colors.greenAccent)),
+                  IconButton(onPressed: () => answerRequest(r['id'].toString(), false), icon: const Icon(Icons.close, color: Colors.redAccent)),
+                ]),
+              ),
+            )),
+          ],
+          const SizedBox(height: 20),
+          const Text('ARKADAŞLARIM', style: TextStyle(color: Color(0xFFFFD34F), fontWeight: FontWeight.w900)),
+          const SizedBox(height: 10),
+          if (friends.isEmpty)
+            const Padding(padding: EdgeInsets.symmetric(vertical: 25), child: Center(
+              child: Text('Henüz arkadaş eklemedin.', style: TextStyle(color: Colors.white60)),
+            ))
+          else ...friends.map(friendTile),
+          const SizedBox(height: 12),
+          const Text('Bu ekranda yalnızca arkadaş listen ve arkadaşlık isteklerin gösterilir.',
+            textAlign: TextAlign.center, style: TextStyle(color: Colors.white54, fontSize: 12)),
+        ]),
+      ),
+    );
+  }
+}
+
 class ArkadasMacSayfasi extends StatefulWidget {
   const ArkadasMacSayfasi({super.key, required this.matchId});
   final String matchId;
