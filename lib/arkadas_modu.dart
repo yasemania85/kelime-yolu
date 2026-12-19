@@ -554,6 +554,7 @@ class _ArkadaslarimSayfasiState extends State<ArkadaslarimSayfasi> {
             constraints: const BoxConstraints(maxWidth: 720),
             child: Container(
               margin: const EdgeInsets.fromLTRB(12, 12, 12, 14),
+              height: MediaQuery.of(context).size.height * 0.88,
               padding: const EdgeInsets.fromLTRB(15, 12, 15, 14),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight,
