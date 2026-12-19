@@ -430,17 +430,101 @@ class _ArkadasMacSayfasiState extends State<ArkadasMacSayfasi> {
     final opponent = players.where((p) => p['user_id'] != db.auth.currentUser?.id).toList();
     if (loading && state == null) return const Scaffold(body: Center(child: CircularProgressIndicator()));
     if (state?['status'] == 'completed') {
-      final sorted = [...players]..sort((a,b) => (b['score'] as int).compareTo(a['score'] as int));
-      final tied = sorted.length > 1 && sorted[0]['score'] == sorted[1]['score'];
-      return Scaffold(backgroundColor: const Color(0xFF16072F), body: Center(child: Column(
-        mainAxisAlignment: MainAxisAlignment.center, children: [
-          const Icon(Icons.emoji_events, color: Color(0xFFFFD34F), size: 90),
-          Text(tied ? 'BERABERE!' : sorted.first['user_id'] == db.auth.currentUser?.id ? 'KAZANDIN!' : 'MAÇ BİTTİ',
-            style: const TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.bold)),
-          ...sorted.map((p) => Text(p['display_name'].toString() + ' · ' + p['score'].toString() + ' doğru',
-            style: const TextStyle(color: Colors.white, fontSize: 18))),
-          ElevatedButton(onPressed: () => Navigator.pop(context), child: const Text('GERİ DÖN')),
-        ])));
+      final sorted = [...players]..sort((a, b) =>
+        ((b['score'] as num?) ?? 0).compareTo((a['score'] as num?) ?? 0));
+      final myPlayer = players.where((p) => p['user_id'] == db.auth.currentUser?.id).toList();
+      final rivalPlayer = players.where((p) => p['user_id'] != db.auth.currentUser?.id).toList();
+      final myScore = myPlayer.isEmpty ? 0 : ((myPlayer.first['score'] as num?) ?? 0).toInt();
+      final rivalScore = rivalPlayer.isEmpty ? 0 : ((rivalPlayer.first['score'] as num?) ?? 0).toInt();
+      final tied = myScore == rivalScore;
+      final iWon = myScore > rivalScore;
+      return Scaffold(
+        backgroundColor: const Color(0xFF100020),
+        appBar: AppBar(
+          backgroundColor: const Color(0xFF100020),
+          title: const Text('MAÇ SONUCU', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+          automaticallyImplyLeading: false,
+        ),
+        body: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(22),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(Icons.emoji_events_rounded, color: Color(0xFFFFD34F), size: 92),
+                const SizedBox(height: 12),
+                Text(
+                  tied ? 'BERABERE!' : iWon ? 'TEBRİKLER, KAZANDIN!' : 'MAÇ TAMAMLANDI',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Color(0xFFFFD34F), fontSize: 25, fontWeight: FontWeight.w900),
+                ),
+                const SizedBox(height: 10),
+                const Text('MAÇ SKORU', style: TextStyle(color: Colors.white70, fontSize: 14, letterSpacing: 2)),
+                const SizedBox(height: 18),
+                Row(children: [
+                  Expanded(child: Container(
+                    padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 8),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF32105A),
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: const Color(0xFFFFD34F), width: 2),
+                      boxShadow: const [BoxShadow(color: Color(0x66B000FF), blurRadius: 12)],
+                    ),
+                    child: Column(children: [
+                      Text(myPlayer.isEmpty ? 'Sen' : myPlayer.first['display_name'].toString(),
+                        textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 10),
+                      Text(myScore.toString(), style: const TextStyle(color: Color(0xFFFFD34F), fontSize: 42, fontWeight: FontWeight.w900)),
+                      const Text('PUAN', style: TextStyle(color: Colors.white70, fontSize: 12)),
+                      if (iWon && !tied) const Padding(
+                        padding: EdgeInsets.only(top: 8),
+                        child: Text('KAZANAN', style: TextStyle(color: Color(0xFFFFD34F), fontWeight: FontWeight.bold)),
+                      ),
+                    ]),
+                  )),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 10),
+                    child: Text('-', style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.bold)),
+                  ),
+                  Expanded(child: Container(
+                    padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 8),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF32105A),
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: const Color(0xFFE83BFF), width: 2),
+                    ),
+                    child: Column(children: [
+                      Text(rivalPlayer.isEmpty ? 'Arkadaşın' : rivalPlayer.first['display_name'].toString(),
+                        textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 10),
+                      Text(rivalScore.toString(), style: const TextStyle(color: Color(0xFFFFD34F), fontSize: 42, fontWeight: FontWeight.w900)),
+                      const Text('PUAN', style: TextStyle(color: Colors.white70, fontSize: 12)),
+                      if (!iWon && !tied) const Padding(
+                        padding: EdgeInsets.only(top: 8),
+                        child: Text('KAZANAN', style: TextStyle(color: Color(0xFFFFD34F), fontWeight: FontWeight.bold)),
+                      ),
+                    ]),
+                  )),
+                ]),
+                const SizedBox(height: 18),
+                const Text('Maç skoru kaydedildi.', style: TextStyle(color: Colors.white70, fontSize: 14)),
+                const SizedBox(height: 22),
+                SizedBox(width: double.infinity, child: ElevatedButton(
+                  onPressed: () => Navigator.pop(context),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFFFD34F),
+                    foregroundColor: const Color(0xFF260044),
+                    padding: const EdgeInsets.symmetric(vertical: 15),
+                  ),
+                  child: const Text('ARKADAŞ MODUNA DÖN', style: TextStyle(fontWeight: FontWeight.w900)),
+                )),
+              ],
+            ),
+          ),
+        ),
+      );
     }
     return Scaffold(
       backgroundColor: const Color(0xFF16072F),
