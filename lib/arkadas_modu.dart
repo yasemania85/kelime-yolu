@@ -92,7 +92,7 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
       List<Map<String, dynamic>> friends = [];
       if (ids.isNotEmpty) {
         final profiles = await db.from('profiles')
-            .select('id,display_name').inFilter('id', ids);
+            .select('id,display_name').inFilter('id', ids.toList());
         friends = profiles.map((e) => Map<String, dynamic>.from(e)).toList();
       }
       if (mounted) setState(() => arkadaslar = friends);
