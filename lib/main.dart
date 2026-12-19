@@ -1065,7 +1065,7 @@ if (Supabase.instance.client.auth.currentSession == null)
                         LayoutBuilder(
                           builder: (context, menuConstraints) {
                             final ratio = menuConstraints.maxWidth / 819;
-                            final imageHeight = menuConstraints.maxWidth / (819 / 237);
+                            final imageHeight = menuConstraints.maxWidth / (736 / 187);
                             return SizedBox(
                               width: double.infinity,
                               height: imageHeight,
