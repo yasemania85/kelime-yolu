@@ -58,13 +58,6 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
       return;
     }
 
-    // Delete pending match invitations older than 30 minutes before refreshing lists.
-    try {
-      await db.rpc('cleanup_expired_friend_match_invites');
-    } catch (e) {
-      if (mounted) mesaj('Eski davetler temizlenemedi: ' + e.toString());
-    }
-
     // Load incoming friend requests first so an unrelated friends/matches
     // query failure cannot hide requests addressed to this account.
     try {
@@ -109,9 +102,12 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
 
     // Match invitations are also loaded independently.
     try {
+      final inviteCutoff = DateTime.now().toUtc().subtract(const Duration(minutes: 2)).toIso8601String();
       final matches = await db.from('friend_matches')
           .select('id,created_by,section_index,total_rounds,status,created_at')
-          .inFilter('status', ['pending', 'active']).order('created_at');
+          .inFilter('status', ['pending', 'active'])
+          .or('status.eq.active,and(status.eq.pending,created_at.gte.$inviteCutoff)')
+          .order('created_at');
       final invites = <Map<String, dynamic>>[];
       final outgoing = <Map<String, dynamic>>[];
       final active = <Map<String, dynamic>>[];
@@ -200,8 +196,6 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
     final mixedQuestions = questions.take(math.min(20, questions.length)).toList();
 
     try {
-      // A stale pending invitation must not block a fresh invitation.
-      await db.rpc('cleanup_expired_friend_match_invites');
       final matchId = await db.rpc('create_friend_match', params: {
         'p_friend_id': friend['id'],
         // 0 is retained for compatibility with the existing database schema;
