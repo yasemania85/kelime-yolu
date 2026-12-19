@@ -12,7 +12,7 @@
  <rect x="378" y="2" width="176" height="108" rx="13" fill="url(#teal)"/>
  <rect x="566" y="2" width="172" height="108" rx="13" fill="url(#purple)"/>
 </g>
-<g fill="#fff">
+<g fill="#fff" transform="translate(0 17) scale(1 0.62)">
  <!-- chart icon -->
  <rect x="76" y="52" width="8" height="17" rx="1"/><rect x="91" y="42" width="8" height="27" rx="1"/><rect x="106" y="29" width="8" height="40" rx="1"/>
  <!-- trophy -->
