@@ -490,23 +490,22 @@ class _AnaSayfaState extends State<AnaSayfa> {
       width: double.infinity,
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
-        color: kilitli
-            ? const Color(0xFF211333)
-            : const Color(0xFF351064),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: cerceveRengi, width: 2),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: kilitli
+              ? const [Color(0xFF241536), Color(0xFF170B27), Color(0xFF302044)]
+              : tamamlandi
+                  ? const [Color(0xFF12452D), Color(0xFF102C28), Color(0xFF173B2D)]
+                  : const [Color(0xFF52109A), Color(0xFF30065E), Color(0xFF1C0738)],
+        ),
+        borderRadius: BorderRadius.circular(21),
+        border: Border.all(color: cerceveRengi, width: aktif ? 2.8 : 2),
         boxShadow: [
           if (aktif)
-            BoxShadow(
-              color: sari.withOpacity(0.18),
-              blurRadius: 12,
-              spreadRadius: 1,
-            ),
+            BoxShadow(color: sari.withOpacity(0.42), blurRadius: 19, spreadRadius: 1),
           if (tamamlandi)
-            const BoxShadow(
-              color: Color(0x3332D66B),
-              blurRadius: 10,
-            ),
+            const BoxShadow(color: Color(0x5532D66B), blurRadius: 15),
         ],
       ),
       child: Row(
@@ -811,15 +810,16 @@ if (Supabase.instance.client.auth.currentSession == null)
                           padding: const EdgeInsets.all(25),
                           decoration: BoxDecoration(
                             gradient: const LinearGradient(
-                              colors: [
-                                Color(0xFF7615CE),
-                                Color(0xFF35106F),
-                              ],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [Color(0xFF8D18F0), Color(0xFF4C0B9B), Color(0xFF250548)],
                             ),
-                            borderRadius: BorderRadius.circular(24),
-                            border: Border.all(
-                              color: const Color(0xFFB65CFF),
-                            ),
+                            borderRadius: BorderRadius.circular(26),
+                            border: Border.all(color: const Color(0xFFFF62E8), width: 2),
+                            boxShadow: const [
+                              BoxShadow(color: Color(0x885D00D8), blurRadius: 22, spreadRadius: 1),
+                              BoxShadow(color: Color(0x44FF36D2), blurRadius: 9),
+                            ],
                           ),
                           child: Column(
                             children: const [
@@ -853,7 +853,8 @@ if (Supabase.instance.client.auth.currentSession == null)
                             borderRadius: BorderRadius.circular(24),
                             border: Border.all(color: const Color(0xFFB22BFF), width: 1.6),
                             boxShadow: const [
-                              BoxShadow(color: Color(0x664F00B8), blurRadius: 18, spreadRadius: 1),
+                              BoxShadow(color: Color(0x995D00D8), blurRadius: 24, spreadRadius: 1),
+                              BoxShadow(color: Color(0x33FF42E8), blurRadius: 8),
                             ],
                           ),
                           child: Column(
