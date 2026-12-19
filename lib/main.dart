@@ -1081,21 +1081,25 @@ if (Supabase.instance.client.auth.currentSession == null)
                           builder: (context, menuConstraints) {
                             final ratio = menuConstraints.maxWidth / 819;
                             final imageHeight = menuConstraints.maxWidth / (736 / 187);
-                            return SizedBox(
-                              width: double.infinity,
-                              height: imageHeight,
-                              child: Stack(
-                                fit: StackFit.expand,
-                                children: [
-                                  SvgPicture.asset('assets/images/alt_menu_kartlari.svg', fit: BoxFit.fill),
-                                  Row(children: [
-                                    for (final item in const ['Skor Tablosu', 'Maçlarım', 'Turnuvalarım', 'Arkadaşlarım'])
-                                      Expanded(child: InkWell(
-                                        onTap: () => _altKartAc(item),
-                                        child: const SizedBox.expand(),
-                                      )),
-                                  ]),
-                                ],
+                            final menuWidth = menuConstraints.maxWidth * 0.94;
+                            final menuHeight = menuWidth / (819 / 237);
+                            return Center(
+                              child: SizedBox(
+                                width: menuWidth,
+                                height: menuHeight,
+                                child: Stack(
+                                  fit: StackFit.expand,
+                                  children: [
+                                    SvgPicture.asset('assets/images/alt_menu_kartlari.svg', fit: BoxFit.contain),
+                                    Row(children: [
+                                      for (final item in const ['Skor Tablosu', 'Maçlarım', 'Turnuvalarım', 'Arkadaşlarım'])
+                                        Expanded(child: InkWell(
+                                          onTap: () => _altKartAc(item),
+                                          child: const SizedBox.expand(),
+                                        )),
+                                    ]),
+                                  ],
+                                ),
                               ),
                             );
                           },
