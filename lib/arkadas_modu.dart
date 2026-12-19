@@ -110,7 +110,7 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
     // Match invitations are also loaded independently.
     try {
       final matches = await db.from('friend_matches')
-          .select('id,created_by,section_index,total_rounds,status')
+          .select('id,created_by,section_index,total_rounds,status,created_at')
           .inFilter('status', ['pending', 'active']).order('created_at');
       final invites = <Map<String, dynamic>>[];
       final outgoing = <Map<String, dynamic>>[];
@@ -220,6 +220,15 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
     }
   }
 
+  String kalanDavetSuresi(Map<String, dynamic> invite) {
+    final created = DateTime.tryParse(invite['created_at']?.toString() ?? '');
+    if (created == null) return '02:00';
+    final left = 120 - DateTime.now().difference(created.toLocal()).inSeconds;
+    final safe = left.clamp(0, 120);
+    return (safe ~/ 60).toString().padLeft(2, '0') + ':' +
+        (safe % 60).toString().padLeft(2, '0');
+  }
+
   Future<void> davetiKabulEt(Map<String, dynamic> invite) async {
     try {
       await db.rpc('accept_friend_match', params: {'p_match_id': invite['id']});
@@ -304,12 +313,12 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
           if (davetler.isEmpty) bos('Bekleyen maç daveti yok.'),
           ...davetler.map((d) => satir(
             (d['other_name'] ?? 'Arkadaşın').toString() + ' · Karışık Sorular',
-            'Maça katıl', () => davetiKabulEt(d))),
+            'Maça katıl · ' + kalanDavetSuresi(d), () => davetiKabulEt(d))),
           baslik('GÖNDERDİĞİM DAVETLER'),
           if (gidenDavetler.isEmpty) bos('Bekleyen gönderilmiş davetin yok.'),
           ...gidenDavetler.map((d) => satir(
             (d['other_name'] ?? 'Arkadaşın').toString() + ' · Karışık Sorular',
-            'Bekleme odası', () async {
+            'Bekleme odası · ' + kalanDavetSuresi(d), () async {
               await Navigator.push(context, MaterialPageRoute(
                 builder: (_) => ArkadasMacSayfasi(matchId: d['id'].toString())));
               await yukle();
