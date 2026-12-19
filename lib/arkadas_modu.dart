@@ -662,13 +662,37 @@ class _ArkadasMacSayfasiState extends State<ArkadasMacSayfasi> {
       body: SafeArea(child: LayoutBuilder(builder: (context, constraints) => SingleChildScrollView(
         padding: EdgeInsets.all(compact ? 10 : 18),
         child: Column(children: [
-          Row(children: [scoreCard(mine, true), scoreCard(rival, false)]),
-          const SizedBox(height: 10),
+          const SizedBox(height: 4),
+          const Text('✨  Arkadaşınla Oyna  ✨',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.white, fontSize: 23, fontWeight: FontWeight.w900, shadows: [Shadow(color: neon, blurRadius: 12)])),
+          const SizedBox(height: 2),
+          const Text('✦ CANLI MAÇ ✦',
+            style: TextStyle(color: gold, fontSize: 12, fontWeight: FontWeight.w900, letterSpacing: 2)),
+          const SizedBox(height: 12),
+          Row(children: [
+            Expanded(child: scoreCard(mine, true)),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+              decoration: BoxDecoration(
+                color: const Color(0xFF260044),
+                shape: BoxShape.circle,
+                border: Border.all(color: gold, width: 2),
+                boxShadow: const [BoxShadow(color: Color(0xFFB000FF), blurRadius: 14)],
+              ),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                Text('SORU ' + (state?['current_round'] ?? 1).toString() + '/' + (state?['total_rounds'] ?? 20).toString(),
+                  style: const TextStyle(color: gold, fontSize: 9, fontWeight: FontWeight.w900)),
+                Text('⏱ ' + seconds.toString().padLeft(2, '0') + ':00',
+                  style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900)),
+              ]),
+            ),
+            Expanded(child: scoreCard(rival, false)),
+          ]),
+          const SizedBox(height: 12),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Text('SORU ' + (state?['current_round'] ?? 1).toString() + '/' + (state?['total_rounds'] ?? 20).toString(),
-              style: const TextStyle(color: gold, fontWeight: FontWeight.w900, fontSize: 12)),
             Text('⭐ İPUCU: ' + stars.toString(), style: const TextStyle(color: gold, fontWeight: FontWeight.bold, fontSize: 12)),
-            Text(seconds.toString() + ' SN', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16)),
+            Text(seconds.toString() + ' SN KALDI', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 12)),
           ]),
           const SizedBox(height: 7),
           LinearProgressIndicator(value: seconds / 30, minHeight: 7, backgroundColor: const Color(0xFF32105A), color: gold),
