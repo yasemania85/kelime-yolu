@@ -927,7 +927,11 @@ if (Supabase.instance.client.auth.currentSession == null)
                                   ),
                                 ),
                               ),
-                              const SizedBox(height: 20),
+
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 20),
                               LayoutBuilder(
                                 builder: (context, constraints) {
                                   final darEkran = constraints.maxWidth < 650;
@@ -941,7 +945,7 @@ if (Supabase.instance.client.auth.currentSession == null)
                                     required VoidCallback onPressed,
                                   }) {
                                     return SizedBox(
-                                      height: 116,
+                                      height: mobil ? 104 : 116,
                                       child: ElevatedButton(
                                         style: ElevatedButton.styleFrom(
                                           backgroundColor: renk,
@@ -1058,9 +1062,7 @@ if (Supabase.instance.client.auth.currentSession == null)
                                   );
                                 },
                               ),
-                            ],
-                          ),
-                        ),
+
                         const SizedBox(height: 20),
                         LayoutBuilder(
                           builder: (context, menuConstraints) {
