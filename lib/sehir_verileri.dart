@@ -201,7 +201,7 @@ const List<SehirBolumu> sehirBolumleri = [
     kelimeler: [
       'MARATON', 'LOZAN', 'MAGMA', 'İPEKYOLU', 'BORSA',
       'YERÇEKİMİ', 'KOALİSYON', 'HİMALAYA', 'ROBOTİK', 'DEKATLON',
-      'ANKARASAVAŞI', 'FİBEROPTİK', 'AKDENİZİKLİMİ', 'ALGORİTMA',
+      'ANKARASAVAŞI', 'FİBEROPTİK', 'AKDENİZ', 'ALGORİTMA',
       'DÖKÜMHANE', 'REFERANDUM', 'ŞİFRELEME', 'PETROKİMYA',
       'MEZOPOTAMYA', 'LOKOMOTİF',
     ],
@@ -219,7 +219,7 @@ const List<SehirBolumu> sehirBolumleri = [
       'On farklı atletizm branşından oluşan yarışma nedir?',
       'Yıldırım Bayezid ile Timur arasında yapılan savaşın adı nedir?',
       'Verileri ışık aracılığıyla ileten kablo teknolojisi nedir?',
-      'Yazları sıcak ve kurak, kışları ılık ve yağışlı geçen iklim türü nedir?',
+      'Türkiye’nin güney kıyıları boyunca uzanan denizin adı nedir?',
       'Bir problemi çözmek için izlenen sıralı işlem adımlarına ne denir?',
       'Metal parçaların eritilip kalıplara dökülerek üretildiği tesise ne denir?',
       'Önemli bir konuda halkın doğrudan oyuna başvurulmasına ne denir?',
