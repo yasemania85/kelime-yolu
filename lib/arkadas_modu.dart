@@ -626,7 +626,7 @@ class _ArkadasMacSayfasiState extends State<ArkadasMacSayfasi> {
   Timer? timer;
   Map<String, dynamic>? state;
   bool loading = true, sending = false, advancing = false, refreshing = false;
-  int seconds = 180;
+  int seconds = 90;
   String? feedback;
   List<String> letters = [];
   List<int?> slots = [];
@@ -661,10 +661,10 @@ class _ArkadasMacSayfasiState extends State<ArkadasMacSayfasi> {
     try {
       final raw = await db.rpc('get_friend_match_state', params: {'p_match_id': widget.matchId});
       final data = Map<String, dynamic>.from(raw as Map);
-      var remain = 180;
+      var remain = 90;
       if (data['status'] == 'active' && data['round_started_at'] != null) {
         final began = DateTime.parse(data['round_started_at'].toString()).toLocal();
-        remain = (180 - DateTime.now().difference(began).inSeconds).clamp(0, 180).toInt();
+        remain = (90 - DateTime.now().difference(began).inSeconds).clamp(0, 180).toInt();
       }
       if (data['status'] == 'active' && (state?['current_round'] != data['current_round'] || letters.isEmpty)) {
         final bank = data['letter_bank'];
