@@ -845,11 +845,16 @@ if (Supabase.instance.client.auth.currentSession == null)
                         Container(
                           padding: const EdgeInsets.all(20),
                           decoration: BoxDecoration(
-                            color: panel,
-                            borderRadius: BorderRadius.circular(22),
-                            border: Border.all(
-                              color: const Color(0xFF853BE5),
+                            gradient: const LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [Color(0xFF39106F), Color(0xFF21083F), Color(0xFF3B0878)],
                             ),
+                            borderRadius: BorderRadius.circular(24),
+                            border: Border.all(color: const Color(0xFFB22BFF), width: 1.6),
+                            boxShadow: const [
+                              BoxShadow(color: Color(0x664F00B8), blurRadius: 18, spreadRadius: 1),
+                            ],
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -944,48 +949,56 @@ if (Supabase.instance.client.auth.currentSession == null)
                                     required Color yaziRengi,
                                     required VoidCallback onPressed,
                                   }) {
-                                    return SizedBox(
-                                      height: mobil ? 104 : 116,
+                                    final parlak = renk == sari
+                                        ? const Color(0xFFFFE45C)
+                                        : renk == const Color(0xFFD90083)
+                                            ? const Color(0xFFFF4FC6)
+                                            : const Color(0xFFD75CFF);
+                                    return Container(
+                                      height: mobil ? 108 : 122,
+                                      decoration: BoxDecoration(
+                                        gradient: LinearGradient(
+                                          begin: Alignment.topLeft,
+                                          end: Alignment.bottomRight,
+                                          colors: [
+                                            renk,
+                                            Color.lerp(renk, Colors.black, .22)!,
+                                            Color.lerp(renk, Colors.black, .42)!,
+                                          ],
+                                        ),
+                                        borderRadius: BorderRadius.circular(25),
+                                        border: Border.all(color: parlak, width: 2),
+                                        boxShadow: [
+                                          BoxShadow(color: parlak.withOpacity(.48), blurRadius: 17, spreadRadius: 1),
+                                          BoxShadow(color: renk.withOpacity(.30), blurRadius: 7),
+                                        ],
+                                      ),
                                       child: ElevatedButton(
                                         style: ElevatedButton.styleFrom(
-                                          backgroundColor: renk,
+                                          backgroundColor: Colors.transparent,
                                           foregroundColor: yaziRengi,
-                                          elevation: 8,
-                                          shadowColor: renk.withOpacity(0.65),
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(24),
-                                            side: BorderSide(
-                                              color: Colors.white.withOpacity(0.8),
-                                              width: 1.5,
-                                            ),
-                                          ),
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 8,
-                                            vertical: 10,
-                                          ),
+                                          shadowColor: Colors.transparent,
+                                          elevation: 0,
+                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(23)),
+                                          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 9),
                                         ),
                                         onPressed: onPressed,
                                         child: Column(
                                           mainAxisAlignment: MainAxisAlignment.center,
                                           children: [
-                                            Icon(ikon, size: 34),
+                                            Icon(ikon, size: mobil ? 32 : 38,
+                                              shadows: [Shadow(color: parlak, blurRadius: 12)]),
                                             const SizedBox(height: 5),
-                                            Text(
-                                              baslik,
-                                              textAlign: TextAlign.center,
-                                              style: const TextStyle(
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.w900,
-                                              ),
+                                            FittedBox(
+                                              fit: BoxFit.scaleDown,
+                                              child: Text(baslik, textAlign: TextAlign.center,
+                                                style: TextStyle(fontSize: mobil ? 14 : 17, fontWeight: FontWeight.w900)),
                                             ),
                                             const SizedBox(height: 3),
-                                            Text(
-                                              altBaslik,
-                                              textAlign: TextAlign.center,
-                                              style: const TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w600,
-                                              ),
+                                            FittedBox(
+                                              fit: BoxFit.scaleDown,
+                                              child: Text(altBaslik, textAlign: TextAlign.center,
+                                                style: TextStyle(fontSize: mobil ? 10 : 12, fontWeight: FontWeight.w700)),
                                             ),
                                           ],
                                         ),
