@@ -1072,8 +1072,8 @@ if (Supabase.instance.client.auth.currentSession == null)
                           builder: (context, menuConstraints) {
                             final ratio = menuConstraints.maxWidth / 819;
                             final imageHeight = menuConstraints.maxWidth / (736 / 187);
-                            final menuWidth = menuConstraints.maxWidth * 0.88;
-                            final menuHeight = menuWidth / (1254 / 368);
+                            final menuWidth = menuConstraints.maxWidth;
+                            final menuHeight = menuWidth / (1254 / 254);
                             return Center(
                               child: SizedBox(
                                 width: menuWidth,
