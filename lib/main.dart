@@ -1187,37 +1187,172 @@ static Widget _menu(
 }
 
 
-class LiderlerSayfasi extends StatelessWidget {
+class LiderlerSayfasi extends StatefulWidget {
   const LiderlerSayfasi({super.key});
+
+  @override
+  State<LiderlerSayfasi> createState() => _LiderlerSayfasiState();
+}
+
+class _LiderlerSayfasiState extends State<LiderlerSayfasi> {
+  late Future<List<Map<String, dynamic>>> _liderleriYukle;
+
+  @override
+  void initState() {
+    super.initState();
+    _liderleriYukle = _verileriGetir();
+  }
+
+  Future<List<Map<String, dynamic>>> _verileriGetir() async {
+    final rows = await Supabase.instance.client
+        .from('friend_match_leaderboard')
+        .select('player_name, matches_played, wins, match_points, bonus_points, total_points')
+        .order('total_points', ascending: false)
+        .order('wins', ascending: false)
+        .order('matches_played', ascending: true)
+        .limit(100);
+    return rows.map((row) => Map<String, dynamic>.from(row)).toList();
+  }
+
+  Future<void> _yenile() async {
+    setState(() => _liderleriYukle = _verileriGetir());
+    await _liderleriYukle;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final sorgu = Supabase.instance.client.from('leaderboard').select('player_name, score').order('score', ascending: false).limit(3);
+    const gold = Color(0xFFFFC928);
+    const panel = Color(0xFF32105A);
     return Scaffold(
       backgroundColor: const Color(0xFF16072F),
-      appBar: AppBar(title: const Text('LİDERLER'), backgroundColor: const Color(0xFF291052), foregroundColor: Colors.white),
-      body: FutureBuilder(
-        future: sorgu,
+      appBar: AppBar(
+        title: const Text('LİDERLER'),
+        backgroundColor: const Color(0xFF291052),
+        foregroundColor: Colors.white,
+        actions: [
+          IconButton(
+            tooltip: 'Sıralamayı yenile',
+            onPressed: _yenile,
+            icon: const Icon(Icons.refresh),
+          ),
+        ],
+      ),
+      body: FutureBuilder<List<Map<String, dynamic>>>(
+        future: _liderleriYukle,
         builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) return const Center(child: CircularProgressIndicator());
-          if (snapshot.hasError) return Center(child: Text('Liderler yüklenemedi: ${snapshot.error}', style: const TextStyle(color: Colors.white)));
-          final rows = snapshot.data ?? [];
-          if (rows.isEmpty) return const Center(child: Text('Henüz liderlik puanı yok.', style: TextStyle(color: Colors.white70)));
-          return ListView(padding: const EdgeInsets.all(18), children: [
-            const Text('İLK 3 OYUNCU', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFFFFC928), fontSize: 20, fontWeight: FontWeight.w900)),
-            const SizedBox(height: 16),
-            ...List.generate(rows.length, (i) => Card(
-              color: const Color(0xFF32105A),
-              child: ListTile(
-                leading: Text(['🥇','🥈','🥉'][i], style: const TextStyle(fontSize: 28)),
-                title: Text(rows[i]['player_name'].toString(), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                trailing: Text('${rows[i]['score']} ⭐', style: const TextStyle(color: Color(0xFFFFC928), fontWeight: FontWeight.w900)),
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator(color: gold));
+          }
+          if (snapshot.hasError) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(
+                  'Liderlik tablosu yüklenemedi. Supabase liderlik güncellemesinin uygulanmış olduğundan emin olun.\\n${snapshot.error}',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Colors.white70),
+                ),
               ),
-            )),
-          ]);
+            );
+          }
+          final rows = snapshot.data ?? [];
+          if (rows.isEmpty) {
+            return const Center(
+              child: Text(
+                'Henüz tamamlanmış arkadaş maçı yok. İlk maçını tamamla ve liderlik tablosunda yerini al!',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.white70, fontSize: 16),
+              ),
+            );
+          }
+          return RefreshIndicator(
+            onRefresh: _yenile,
+            color: gold,
+            child: ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                const Text(
+                  'ARKADAŞLAR ARASI LİDERLİK',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: gold, fontSize: 19, fontWeight: FontWeight.w900),
+                ),
+                const SizedBox(height: 6),
+                const Text(
+                  'Maç puanı + her galibiyete 20 bonus puan',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.white70),
+                ),
+                const SizedBox(height: 18),
+                ...List.generate(rows.length, (index) {
+                  final row = rows[index];
+                  final total = (row['total_points'] as num?)?.toInt() ?? 0;
+                  final matchPoints = (row['match_points'] as num?)?.toInt() ?? 0;
+                  final bonus = (row['bonus_points'] as num?)?.toInt() ?? 0;
+                  final wins = (row['wins'] as num?)?.toInt() ?? 0;
+                  final played = (row['matches_played'] as num?)?.toInt() ?? 0;
+                  final medal = index == 0 ? '🥇' : index == 1 ? '🥈' : index == 2 ? '🥉' : '${index + 1}.';
+                  return Card(
+                    color: panel,
+                    margin: const EdgeInsets.only(bottom: 10),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(15),
+                      side: BorderSide(color: index == 0 ? gold : const Color(0xFF673A91), width: index == 0 ? 2 : 1),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(13),
+                      child: Column(
+                        children: [
+                          Row(
+                            children: [
+                              Text(medal, style: const TextStyle(fontSize: 25)),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Text(
+                                  row['player_name']?.toString() ?? 'Oyuncu',
+                                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16),
+                                ),
+                              ),
+                              Text('$total PUAN', style: const TextStyle(color: gold, fontWeight: FontWeight.w900, fontSize: 17)),
+                            ],
+                          ),
+                          const Divider(color: Color(0xFF654080)),
+                          Wrap(
+                            alignment: WrapAlignment.spaceAround,
+                            spacing: 14,
+                            runSpacing: 8,
+                            children: [
+                              _istatistik('Maç', '$played'),
+                              _istatistik('Galibiyet', '$wins'),
+                              _istatistik('Maç puanı', '$matchPoints'),
+                              _istatistik('Bonus', '+$bonus'),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }),
+                const SizedBox(height: 10),
+                const Text(
+                  'Beraberlik ve mağlubiyetlerde galibiyet bonusu verilmez. Her maç sonucu yalnızca bir kez işlenir.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.white54, fontSize: 12),
+                ),
+              ],
+            ),
+          );
         },
       ),
     );
   }
+
+  Widget _istatistik(String baslik, String deger) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Text(deger, style: const TextStyle(color: Color(0xFFFFD45A), fontWeight: FontWeight.w900, fontSize: 15)),
+      Text(baslik, style: const TextStyle(color: Colors.white60, fontSize: 11)),
+    ],
+  );
 }
 
 class BasarilarimSayfasi extends StatelessWidget {
