@@ -75,9 +75,9 @@ Future<void> _submit() async {
       _emailController.text.trim().toLowerCase();
   final sifre = _passwordController.text;
 
-  if (kullaniciAdi.isEmpty || sifre.length < 6) {
+  if (kullaniciAdi.isEmpty || sifre.length < 8) {
     setState(() {
-      _message = 'Kullanıcı adını gir ve en az 6 karakterli bir şifre kullan.';
+      _message = 'Kullanıcı adını gir ve en az 8 karakterli bir şifre kullan.';
       _isError = true;
     });
     return;
