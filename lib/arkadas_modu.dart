@@ -562,7 +562,7 @@ class _ArkadasMacSayfasiState extends State<ArkadasMacSayfasi> {
         border: Border.all(color: own ? gold : neon, width: 1.5)),
       child: Column(children: [
         Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12)),
-        Text(score.toString() + ' PUAN', style: const TextStyle(color: gold, fontWeight: FontWeight.w900, fontSize: 16)),
+        Text(score.toString() + ' DOĞRU', style: const TextStyle(color: gold, fontWeight: FontWeight.w900, fontSize: 16)),
         Text('⭐ ' + count.toString(), style: const TextStyle(color: Colors.white70, fontSize: 11)),
       ]),
     ));
@@ -727,20 +727,17 @@ class _ArkadasMacSayfasiState extends State<ArkadasMacSayfasi> {
             )),
           ),
           const SizedBox(height: 16),
-          Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-            Column(children: [
-              sideButton(Icons.lightbulb, 'İpucu', '⭐ ' + stars.toString(), stars > 0 && !sending ? useHint : null),
-              const SizedBox(height: 10),
-              sideButton(Icons.text_fields, 'Harf Aç', '⭐ 1', stars > 0 && !sending ? useHint : null),
-            ]),
-            const SizedBox(width: 5),
-            Expanded(child: circleLetters(compact)),
-            const SizedBox(width: 5),
-            Column(children: [
-              sideButton(Icons.shuffle, 'Karıştır', '', letters.isEmpty ? null : () => setState(() => letters.shuffle())),
-              const SizedBox(height: 10),
-              sideButton(Icons.star, 'Ekstra', 'Kelime', showBonus),
-            ]),
+          const SizedBox(height: 8),
+          Text('HARFLERİ SEÇEREK CEVABI OLUŞTUR',
+            style: TextStyle(color: gold, fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 1)),
+          const SizedBox(height: 8),
+          circleLetters(compact),
+          const SizedBox(height: 14),
+          Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8, children: [
+            sideButton(Icons.lightbulb, 'İpucu', '⭐ ' + stars.toString(), stars > 0 && !sending ? useHint : null),
+            sideButton(Icons.text_fields, 'Harf Aç', '⭐ 1', stars > 0 && !sending ? useHint : null),
+            sideButton(Icons.shuffle, 'Karıştır', '', letters.isEmpty ? null : () => setState(() => letters.shuffle())),
+            sideButton(Icons.star, 'Ekstra', 'Kelime', showBonus),
           ]),
           const SizedBox(height: 12),
           OutlinedButton.icon(
