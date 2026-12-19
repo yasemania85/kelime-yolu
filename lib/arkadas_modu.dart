@@ -100,6 +100,13 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
       if (mounted) mensajeAmigoError(e);
     }
 
+    // Close expired invitations and abandoned matches before listing active games.
+    try {
+      await db.rpc('cleanup_inactive_friend_matches');
+    } catch (_) {
+      // The SQL migration must be applied once in Supabase; keep the screen usable meanwhile.
+    }
+
     // Match invitations are also loaded independently.
     try {
       final inviteCutoff = DateTime.now().toUtc().subtract(const Duration(minutes: 2)).toIso8601String();
