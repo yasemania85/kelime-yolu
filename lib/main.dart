@@ -592,7 +592,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Arkadaşlarını görmek için önce giriş yap.')));
         return;
       }
-      await Navigator.push(context, MaterialPageRoute(builder: (_) => const ArkadasModuSayfasi()));
+      await Navigator.push(context, MaterialPageRoute(builder: (_) => const ArkadaslarimSayfasi()));
     }
   }
 
