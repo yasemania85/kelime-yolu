@@ -8,6 +8,7 @@
  <filter id="glow" x="-35%" y="-35%" width="170%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <rect width="736" height="187" rx="12" fill="url(#bg)"/>
+<rect x="5" y="5" width="726" height="177" rx="22" fill="#19002d" fill-opacity=".72" stroke="#b52cff" stroke-width="2.2" filter="url(#glow)"/>
 <g filter="url(#glow)" stroke-width="2.2">
  <rect x="12" y="35" width="174" height="132" rx="20" fill="url(#blue)" stroke="#18eaff"/>
  <rect x="195" y="35" width="175" height="132" rx="20" fill="url(#pink)" stroke="#ff53d2"/>
