@@ -231,7 +231,7 @@ const List<SehirBolumu> sehirBolumleri = [
   ),
   SehirBolumu(
     ad: 'Tarih',
-    kelimeler: ['KARAHANLILAR', 'PREVEZE', 'AMASYA'],
+    kelimeler: ['PREVEZE', 'AMASYA'],
     ekKelimeler: [
       'KAR',
       'KAN',
@@ -299,7 +299,6 @@ const List<SehirBolumu> sehirBolumleri = [
       'KILAN',
     ],
 sorular: [
-      'İslamiyet’i kabul eden ilk Türk-İslam devletlerinden biri olan ve Orta Asya’da hüküm süren Türk devleti hangisidir?',
       '1538 yılında Barbaros Hayreddin Paşa komutasındaki Osmanlı donanmasının kazandığı ünlü deniz zaferi hangisidir?',
       '22 Haziran 1919’da Millî Mücadele’nin gerekçe, amaç ve yöntemini açıklayan genelge hangi şehirde yayımlanmıştır?',
     ],
