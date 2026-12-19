@@ -433,7 +433,16 @@ class TurkceSozluk {
     'TAMA',
     'MAYOZ',
     'MEZAT',
-  };
+      'BUZ',
+    'BUL',
+    'PUL',
+    'PUS',
+    'ULU',
+    'SULU',
+    'USLU',
+    'USUL',
+    'ULUS',
+};
   static String duzelt(String kelime) {
     return kelime
         .toUpperCase()
