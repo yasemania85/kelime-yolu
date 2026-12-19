@@ -337,7 +337,7 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
           if (arkadaslar.isEmpty) bos('Henüz arkadaş eklemedin.'),
           ...arkadaslar.map((p) => satir(p['display_name'].toString(), 'OYNA', () => macDaveti(p))),
           const Padding(padding: EdgeInsets.only(top: 20),
-            child: Text('Her soru için 3 dakika. İlk doğru cevap 1 puan kazandırır.',
+            child: Text('Her soru için 1,5 dakika. İlk doğru cevap 1 puan kazandırır.',
               textAlign: TextAlign.center, style: TextStyle(color: Colors.white70))),
         ])),
     );
