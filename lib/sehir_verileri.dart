@@ -195,4 +195,38 @@ const List<SehirBolumu> sehirBolumleri = [
       'Ege Bölgesi ile özdeşleşen geleneksel halk oyunu nedir?'
     ],
   ),
-];
+
+  SehirBolumu(
+    ad: 'Genel Kültür',
+    kelimeler: [
+      'MARATON', 'LOZAN', 'MAGMA', 'İPEKYOLU', 'BORSA',
+      'YERÇEKİMİ', 'KOALİSYON', 'HİMALAYA', 'ROBOTİK', 'DEKATLON',
+      'ANKARASAVAŞI', 'FİBEROPTİK', 'AKDENİZİKLİMİ', 'ALGORİTMA',
+      'DÖKÜMHANE', 'REFERANDUM', 'ŞİFRELEME', 'PETROKİMYA',
+      'MEZOPOTAMYA', 'LOKOMOTİF',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Atletizmde koşulan uzun mesafeli yarışın adı nedir?',
+      'Türkiye\'nin bağımsızlığının uluslararası alanda tanındığı antlaşma hangisidir?',
+      'Dünya\'nın yer altında bulunan erimiş kayaç maddesine ne denir?',
+      'Asya ile Avrupa arasında tarih boyunca ticaretin yapıldığı ünlü yol hangisidir?',
+      'Hisse senedi ve diğer yatırım araçlarının alınıp satıldığı organize piyasa nedir?',
+      'Cisimlerin Dünya\'ya doğru düşmesini sağlayan kuvvet nedir?',
+      'Birden fazla siyasi partinin birlikte hükûmet kurmasına ne denir?',
+      'Dünyanın en yüksek dağ sırası hangisidir?',
+      'Robotların tasarımı, üretimi ve programlanmasıyla ilgilenen alan nedir?',
+      'On farklı atletizm branşından oluşan yarışma nedir?',
+      'Yıldırım Bayezid ile Timur arasında yapılan savaşın adı nedir?',
+      'Verileri ışık aracılığıyla ileten kablo teknolojisi nedir?',
+      'Yazları sıcak ve kurak, kışları ılık ve yağışlı geçen iklim türü nedir?',
+      'Bir problemi çözmek için izlenen sıralı işlem adımlarına ne denir?',
+      'Metal parçaların eritilip kalıplara dökülerek üretildiği tesise ne denir?',
+      'Önemli bir konuda halkın doğrudan oyuna başvurulmasına ne denir?',
+      'Bilgilerin yetkisiz kişiler tarafından okunmasını önlemek için yapılan işleme ne denir?',
+      'Petrol ve doğal gazdan kimyasal ürünler elde eden sanayi alanı nedir?',
+      'Sümer, Babil ve Asur uygarlıklarının ortaya çıktığı tarihî bölge neresidir?',
+      'Tren vagonlarını çekerek hareket ettiren demir yolu aracına ne denir?',
+    ],
+  ),
+]];

@@ -559,9 +559,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
             child: Icon(
               tamamlandi
                   ? Icons.check_rounded
-                  : kilitli
-                      ? Icons.lock_rounded
-                      : Icons.play_arrow_rounded,
+                  : aktif ? Icons.play_arrow_rounded : Icons.circle_outlined,
               color: tamamlandi
                   ? const Color(0xFF70F59A)
                   : aktif
@@ -2478,7 +2476,7 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      color: kilitli ? Colors.white70 : Colors.white,
+                      color: Colors.white,
                       fontSize: 15,
                       fontWeight: FontWeight.w900,
                     ),
@@ -2499,9 +2497,7 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
                   child: Icon(
                     tamamlandi
                         ? Icons.check_rounded
-                        : kilitli
-                            ? Icons.lock_rounded
-                            : Icons.play_arrow_rounded,
+                        : aktif ? Icons.play_arrow_rounded : Icons.circle_outlined,
                     color: Colors.white,
                     size: 18,
                   ),
@@ -2518,40 +2514,13 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: kilitli
-                          ? const [
-                              Color(0xFF51485B),
-                              Color(0xFF292331),
-                            ]
-                          : gorselRengi,
+                      colors: gorselRengi,
                     ),
                   ),
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      if (kilitli)
-                        ColorFiltered(
-                          colorFilter: const ColorFilter.matrix([
-                            0.2126, 0.7152, 0.0722, 0, 0,
-                            0.2126, 0.7152, 0.0722, 0, 0,
-                            0.2126, 0.7152, 0.0722, 0, 0,
-                            0, 0, 0, 1, 0,
-                          ]),
-                          child: _bolumManzara(index),
-                        )
-                      else
-                        _bolumManzara(index),
-                      if (kilitli)
-                        Container(
-                          color: Colors.black.withOpacity(0.38),
-                          child: const Center(
-                            child: Icon(
-                              Icons.lock_rounded,
-                              size: 34,
-                              color: Colors.white70,
-                            ),
-                          ),
-                        ),
+                      _bolumManzara(index),
                     ],
                   ),
                 ),
@@ -2563,7 +2532,7 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
               children: [
                 Icon(
                   Icons.star_rounded,
-                  color: kilitli ? Colors.white38 : const Color(0xFFFFC928),
+                  color: const Color(0xFFFFC928),
                   size: 19,
                 ),
                 const SizedBox(width: 4),
@@ -2594,7 +2563,7 @@ class _SehirlerSayfasiState extends State<SehirlerSayfasi> {
                     ? 'Tamamlandı'
                     : aktif
                         ? '▶  Oyna'
-                        : 'Kilitli',
+                        : 'Sıradaki',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: aktif
