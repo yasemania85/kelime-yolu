@@ -337,7 +337,7 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
           if (arkadaslar.isEmpty) bos('Henüz arkadaş eklemedin.'),
           ...arkadaslar.map((p) => satir(p['display_name'].toString(), 'OYNA', () => macDaveti(p))),
           const Padding(padding: EdgeInsets.only(top: 20),
-            child: Text('Her soru için 30 saniye. İlk doğru cevap 1 puan kazandırır.',
+            child: Text('Her soru için 3 dakika. İlk doğru cevap 1 puan kazandırır.',
               textAlign: TextAlign.center, style: TextStyle(color: Colors.white70))),
         ])),
     );
@@ -356,7 +356,7 @@ class _ArkadasMacSayfasiState extends State<ArkadasMacSayfasi> {
   Timer? timer;
   Map<String, dynamic>? state;
   bool loading = true, sending = false, advancing = false, refreshing = false;
-  int seconds = 30;
+  int seconds = 180;
   String? feedback;
   List<String> letters = [];
   List<int?> slots = [];
@@ -391,10 +391,10 @@ class _ArkadasMacSayfasiState extends State<ArkadasMacSayfasi> {
     try {
       final raw = await db.rpc('get_friend_match_state', params: {'p_match_id': widget.matchId});
       final data = Map<String, dynamic>.from(raw as Map);
-      var remain = 30;
+      var remain = 180;
       if (data['status'] == 'active' && data['round_started_at'] != null) {
         final began = DateTime.parse(data['round_started_at'].toString()).toLocal();
-        remain = (30 - DateTime.now().difference(began).inSeconds).clamp(0, 30).toInt();
+        remain = (180 - DateTime.now().difference(began).inSeconds).clamp(0, 180).toInt();
       }
       if (data['status'] == 'active' && (state?['current_round'] != data['current_round'] || letters.isEmpty)) {
         final bank = data['letter_bank'];
