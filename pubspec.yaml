@@ -63,6 +63,7 @@ flutter:
   assets:
     - assets/images/kelime_yolu_logo.png
     - assets/images/kelime_yolu_bolum_atlasi.jpg
+    - assets/images/alt_menu_kartlari.svg
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg
