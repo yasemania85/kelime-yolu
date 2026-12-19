@@ -288,7 +288,7 @@ const List<SehirBolumu> sehirBolumleri = [
       'KIRAL',
       'KALAN',
       'KARALAR',
-'HAK',
+      'HAK',
       'AKI',
       'AKAN',
       'AKAR',
