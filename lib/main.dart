@@ -1558,11 +1558,11 @@ class LiderlikTablosuSayfasi extends StatelessWidget {
   Future<List<Map<String, dynamic>>> _oyunculariGetir() async {
     final db = Supabase.instance.client;
 
-    // Skorları hesap kimliğiyle, görünen nickname'leri profillerden al.
+    // Eski skor kayıtlarında user_id boş olabilir. Bu kayıtları nickname
+    // üzerinden kayıtlı profille eşleştir; yeni kayıtları user_id ile eşleştir.
     final skorlar = await db
         .from('leaderboard')
-        .select('user_id, score')
-        .not('user_id', 'is', null)
+        .select('user_id, player_name, score')
         .gt('score', 0)
         .order('score', ascending: false);
 
@@ -1570,19 +1570,34 @@ class LiderlikTablosuSayfasi extends StatelessWidget {
         .from('profiles')
         .select('id, display_name');
 
-    final adlar = <String, String>{
-      for (final profil in profiller)
-        profil['id'].toString(): (profil['display_name'] ?? '').toString(),
-    };
+    final adlar = <String, String>{};
+    final profilIdleriAdla = <String, String>{};
+    for (final profil in profiller) {
+      final id = profil['id'].toString();
+      final ad = (profil['display_name'] ?? '').toString().trim();
+      if (ad.isEmpty) continue;
+      adlar[id] = ad;
+      profilIdleriAdla[ad.toLowerCase()] = id;
+    }
 
     final gorunenler = <String, Map<String, dynamic>>{};
     for (final skor in skorlar) {
-      final uid = skor['user_id'].toString();
-      final ad = adlar[uid]?.trim() ?? '';
+      final hamUid = skor['user_id']?.toString();
+      final eskiAd = (skor['player_name'] ?? '').toString().trim();
+
+      // user_id olmayan eski satırları yalnızca kayıtlı bir profile
+      // nickname eşleşmesi varsa dahil et; misafir skorları eklenmez.
+      final uid = (hamUid != null && hamUid.isNotEmpty)
+          ? hamUid
+          : profilIdleriAdla[eskiAd.toLowerCase()];
+      if (uid == null) continue;
+
+      // Yeni satırlarda profil adı esas alınır; profil görünmüyorsa
+      // user_id'li kayıt için leaderboard nickname'i yedek olarak kullanılır.
+      final ad = (adlar[uid] ?? eskiAd).trim();
       if (ad.isEmpty) continue;
 
-      // Bir hesap tek satırdır; aynı nickname'e ait olası eski kayıtlar
-      // en yüksek skorla temsil edilir.
+      // Aynı hesaba ait birden fazla eski/yeni satır varsa en yüksek puanı al.
       final onceki = gorunenler[uid];
       final puan = (skor['score'] as num?)?.toInt() ?? 0;
       final oncekiPuan = (onceki?['score'] as num?)?.toInt() ?? -1;
