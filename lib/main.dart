@@ -1689,7 +1689,7 @@ class _TurnuvalarimSayfasiState extends State<TurnuvalarimSayfasi> {
 
   static const Color _gold = Color(0xFFFFC928);
   static const Color _pink = Color(0xFFFF45E8);
-  static const Color _panel = Color(0xFF2B0750);
+  static const Color _panelBg = Color(0xFF2B0750);
 
   Widget _panel({required Widget child, EdgeInsets padding = const EdgeInsets.all(16)}) {
     return Container(
@@ -1712,7 +1712,7 @@ class _TurnuvalarimSayfasiState extends State<TurnuvalarimSayfasi> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
       decoration: BoxDecoration(
-        color: _panel,
+        color: _panelBg,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: _pink, width: 1.2),
       ),
@@ -1853,9 +1853,9 @@ class _TurnuvalarimSayfasiState extends State<TurnuvalarimSayfasi> {
             ),
           );
           final prize = _panel(
-            child: const Column(
+            child: Column(
               children: [
-                Text('ÖDÜL HAVUZU', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 17)),
+                const Text('ÖDÜL HAVUZU', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 17)),
                 SizedBox(height: 8),
                 Icon(Icons.stars_rounded, color: _gold, size: 38),
                 Text('${_turnuva['prize_pool'] ?? 0} yıldız birikti',
@@ -1884,9 +1884,9 @@ class _TurnuvalarimSayfasiState extends State<TurnuvalarimSayfasi> {
             ),
           );
           final participants = _panel(
-            child: const Column(
+            child: Column(
               children: [
-                Icon(Icons.groups_rounded, color: Colors.white, size: 34),
+                const Icon(Icons.groups_rounded, color: Colors.white, size: 34),
                 SizedBox(height: 5),
                 Text('KATILIMCILAR', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
                 Text('${_turnuva['participants'] ?? 0} / 16', style: const TextStyle(color: _gold, fontSize: 24, fontWeight: FontWeight.w900)),
