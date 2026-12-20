@@ -1597,7 +1597,7 @@ class LiderlikTablosuSayfasi extends StatelessWidget {
 
     final sonuc = gorunenler.values.toList()
       ..sort((a, b) => (b['score'] as int).compareTo(a['score'] as int));
-    return sonuc.take(10).toList();
+    return sonuc; // 0 puan üzerindeki tüm kayıtlı oyuncuları göster.
   }
 
   @override
