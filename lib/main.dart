@@ -1829,7 +1829,7 @@ class TurnuvalarimSayfasi extends StatelessWidget {
                 Icon(Icons.schedule_rounded, color: _gold, size: 30),
                 SizedBox(width: 10),
                 Expanded(
-                  child: Text('Turnuva, katılım süresi dolduğunda veya eşleşmeler hazır olduğunda başlayacak.',
+                  child: Text('Turnuva açıldığında belirlenen başvuru süresi boyunca 10 yıldızla kayıt olabilirsin. Süre bitince başvurular kapanır; kayıtlı oyuncular çevrim içi olarak sırayla eşleşir ve eleme maçlarını oynar. Kazananlar bir üst tura çıkar ve büyük finale kadar devam eder.',
                       style: TextStyle(color: Colors.white, height: 1.25)),
                 ),
               ],
