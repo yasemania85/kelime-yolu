@@ -467,12 +467,22 @@ class _AnaSayfaState extends State<AnaSayfa> {
               .trim();
 
           if (ad.isNotEmpty) {
-            await db.from('leaderboard').upsert({
-              'user_id': session.user.id,
-              'player_name': ad,
-              'score': kayitliPuan,
-            }, onConflict: 'user_id');
-            debugPrint('Ana ekran puanı liderlik tablosuna aktarıldı: $ad - $kayitliPuan');
+            final mevcut = await db
+                .from('leaderboard')
+                .select('score')
+                .eq('user_id', session.user.id)
+                .maybeSingle();
+            final sunucuPuani = (mevcut?['score'] as num?)?.toInt() ?? 0;
+            final aktarilacakPuan =
+                kayitliPuan > sunucuPuani ? kayitliPuan : sunucuPuani;
+            if (aktarilacakPuan > 0) {
+              await db.from('leaderboard').upsert({
+                'user_id': session.user.id,
+                'player_name': ad,
+                'score': aktarilacakPuan,
+              }, onConflict: 'user_id');
+              debugPrint('Ana ekran puanı liderlik tablosuna aktarıldı: $ad - $aktarilacakPuan');
+            }
           }
         } catch (e) {
           debugPrint('Ana ekran puanı liderlik senkron hatası: $e');
