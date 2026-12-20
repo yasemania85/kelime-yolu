@@ -1601,6 +1601,7 @@ String oyuncuAdi = '';
 List<String> harfler = [];
 int yildiz = 0;
 Set<String> bulunanEkKelimeler = {};
+bool _bonusKontrolEdiliyor = false;
 
   List<int> secilenler = [];
   bool dogruCevap = false;
@@ -1877,7 +1878,10 @@ String bulunanKelime = secilenler
 // Bonus kelime kontrolü: TDK doğrulaması ve ortak havuz kaydı sunucuda yapılır.
 if (bulunanKelime.length >= 3 &&
     TurkceSozluk.harflerdenOlusuyorMu(cevap, bulunanKelime) &&
-    !bulunanEkKelimeler.contains(bulunanKelime)) {
+    !bulunanEkKelimeler.contains(bulunanKelime) &&
+    !_bonusKontrolEdiliyor) {
+  // Aynı kelimenin eşzamanlı/çift gönderilmesini engelle.
+  _bonusKontrolEdiliyor = true;
   setState(() {
     mesaj = 'Kelime kontrol ediliyor...';
   });
@@ -1918,6 +1922,8 @@ if (bulunanKelime.length >= 3 &&
       mesaj = 'Kelime şu anda doğrulanamıyor. Lütfen tekrar dene.';
     });
     return;
+  } finally {
+    _bonusKontrolEdiliyor = false;
   }
 }
 
