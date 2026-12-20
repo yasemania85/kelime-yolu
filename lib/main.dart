@@ -1674,7 +1674,7 @@ class TurnuvalarimSayfasi extends StatelessWidget {
                   SizedBox(height: 9),
                   _TurnuvaBilgiSatiri(icon: Icons.account_balance_wallet_rounded, text: 'Katılım yıldızları o turnuvanın ödül havuzunda birikir.'),
                   SizedBox(height: 9),
-                  _TurnuvaBilgiSatiri(icon: Icons.emoji_events_rounded, text: 'Turnuva 16 oyuncuya ulaştığında başlar; kazanan havuzun tamamını alır.'),
+                  _TurnuvaBilgiSatiri(icon: Icons.emoji_events_rounded, text: 'Turnuvaya en fazla 16 oyuncu katılır; kazanan ödül havuzunun tamamını alır.'),
                 ],
               ),
             ),
