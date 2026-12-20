@@ -447,12 +447,18 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
                       const SizedBox(height: 14),
                       if (compact)
                         Column(children: [
-                          Expanded(child: _modeCard(
+                          _modeCard(
                             icon: Icons.bolt_rounded,
                             title: '2’Lİ MAÇ',
                             description: 'Bir arkadaşını davet et, karşılıklı bilgi yarışına başla!',
                             button: '2’Lİ MAÇ BAŞLAT',
-                            onTap: () { if (arama.text.trim().isEmpty) { mesaj('Maç yapmak istediğin arkadaşının kullanıcı adını yaz.'); } else { ara(); } },
+                            onTap: () {
+                              if (arama.text.trim().isEmpty) {
+                                mesaj('Maç yapmak istediğin arkadaşının kullanıcı adını aşağıya yaz.');
+                              } else {
+                                ara();
+                              }
+                            },
                           ),
                           const SizedBox(height: 12),
                           _modeCard(
@@ -465,12 +471,18 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
                         ])
                       else
                         Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                          _modeCard(
+                          Expanded(child: _modeCard(
                             icon: Icons.bolt_rounded,
                             title: '2’Lİ MAÇ',
                             description: 'Bir arkadaşını davet et, karşılıklı bilgi yarışına başla!',
                             button: '2’Lİ MAÇ BAŞLAT',
-                            onTap: () { if (arama.text.trim().isEmpty) { mesaj('Maç yapmak istediğin arkadaşının kullanıcı adını yaz.'); } else { ara(); } },
+                            onTap: () {
+                              if (arama.text.trim().isEmpty) {
+                                mesaj('Maç yapmak istediğin arkadaşının kullanıcı adını aşağıya yaz.');
+                              } else {
+                                ara();
+                              }
+                            },
                           )),
                           const SizedBox(width: 14),
                           Expanded(child: _modeCard(
