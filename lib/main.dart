@@ -797,15 +797,41 @@ Expanded(
                   ),
                   
                 SizedBox(height: mobil ? 1 : 5),
-if (Supabase.instance.client.auth.currentSession == null)
+if (Supabase.instance.client.auth.currentSession != null)
   TextButton(
-   onPressed: () {
-  showDialog(
-    context: context,
-    barrierDismissible: true,
-   builder: (context) => const AuthScreen(), 
-  );
-}, 
+    onPressed: () async {
+      await Supabase.instance.client.auth.signOut();
+      final cikisPrefs = await SharedPreferences.getInstance();
+      await cikisPrefs.remove('oyuncuAdi');
+      if (context.mounted) setState(() {});
+    },
+    style: TextButton.styleFrom(
+      padding: EdgeInsets.zero,
+      minimumSize: const Size(0, 18),
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      visualDensity: VisualDensity.compact,
+      alignment: Alignment.centerLeft,
+    ),
+    child: Text(
+      'Çıkış',
+      style: TextStyle(
+        color: Colors.white70,
+        fontSize: mobil ? 8 : 11,
+        fontWeight: FontWeight.w500,
+        decoration: TextDecoration.underline,
+        decorationColor: Colors.white54,
+      ),
+    ),
+  )
+else
+  TextButton(
+    onPressed: () {
+      showDialog(
+        context: context,
+        barrierDismissible: true,
+        builder: (context) => const AuthScreen(),
+      );
+    },
     style: TextButton.styleFrom(
       padding: EdgeInsets.zero,
       minimumSize: const Size(0, 22),
