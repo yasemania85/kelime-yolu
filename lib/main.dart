@@ -1659,17 +1659,26 @@ void initState() {
   Future<void> enYuksekPuaniYukle() async {
   final prefs = await SharedPreferences.getInstance();
 
+  final kayitliEnYuksek = prefs.getInt('enYuksekPuan') ?? 0;
+  final kayitliPuan = prefs.getInt('puan') ?? 0;
+  final bolumPuani = prefs.getInt('kelimeYolu_puan') ?? 0;
+  final guncelToplam = [kayitliEnYuksek, kayitliPuan, bolumPuani]
+      .reduce((a, b) => a > b ? a : b);
+
   setState(() {
-  enYuksekPuan = prefs.getInt('enYuksekPuan') ?? 0;
-  puan = prefs.getInt('puan') ?? 0;
+    enYuksekPuan = guncelToplam;
+    puan = kayitliPuan;
+    enYuksekPuanSahibi =
+        prefs.getString('enYuksekPuanSahibi') ?? '';
+    oyuncuAdi = prefs.getString('oyuncuAdi') ?? '';
+  });
 
-  enYuksekPuanSahibi =
-      prefs.getString('enYuksekPuanSahibi') ?? '';
-
-  oyuncuAdi = prefs.getString('oyuncuAdi') ?? '';
-});
-    
-
+  // Kayıtlı cihaz skorunu oturum açmış oyuncunun çevrimiçi skoruna da aktar.
+  if (Supabase.instance.client.auth.currentSession != null &&
+      guncelToplam > 0) {
+    await prefs.setInt('enYuksekPuan', guncelToplam);
+    await liderlikTablosunaKaydet();
+  }
 }
 
 Future<void> ilerlemeyiYukle() async {
