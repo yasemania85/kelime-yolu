@@ -1931,12 +1931,25 @@ Future<void> enYuksekPuaniKaydet() async {
 Future<void> liderlikTablosunaKaydet() async {
   final db = Supabase.instance.client;
   final session = db.auth.currentSession;
-  final ad = oyuncuAdi.trim().toLowerCase();
-
   // Misafir oyuncular genel sıralamaya eklenmez.
-  if (session == null || ad.isEmpty || enYuksekPuan < 0) return;
+  if (session == null || enYuksekPuan < 0) return;
 
   try {
+    final profil = await db
+        .from('profiles')
+        .select('display_name')
+        .eq('id', session.user.id)
+        .maybeSingle();
+
+    final ad = (profil?['display_name'] ??
+            session.user.userMetadata?['username'] ??
+            oyuncuAdi)
+        .toString()
+        .trim();
+
+    if (ad.isEmpty) return;
+
+    // user_id tekil anahtardır: aynı oyuncunun mevcut skoru güncellenir.
     await db.from('leaderboard').upsert({
       'user_id': session.user.id,
       'player_name': ad,
