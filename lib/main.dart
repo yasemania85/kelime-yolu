@@ -1244,10 +1244,9 @@ else
                                       renk: const Color(0xFF7900D8),
                                       yaziRengi: Colors.white,
                                       onPressed: () {
-                                        ScaffoldMessenger.of(context).showSnackBar(
-                                          const SnackBar(
-                                            content: Text('Turnuva modu hazırlanıyor.'),
-                                          ),
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(builder: (_) => const TurnuvalarimSayfasi()),
                                         );
                                       },
                                     ),
@@ -1616,100 +1615,293 @@ class _LiderlerSayfasiState extends State<LiderlerSayfasi> {
 class TurnuvalarimSayfasi extends StatelessWidget {
   const TurnuvalarimSayfasi({super.key});
 
+  static const Color _gold = Color(0xFFFFC928);
+  static const Color _pink = Color(0xFFFF45E8);
+  static const Color _panel = Color(0xFF2B0750);
+
+  Widget _panel({required Widget child, EdgeInsets padding = const EdgeInsets.all(16)}) {
+    return Container(
+      padding: padding,
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF3B0878), Color(0xFF1A0434), Color(0xFF2C0753)],
+        ),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: _gold, width: 1.5),
+        boxShadow: const [BoxShadow(color: Color(0x665D00D8), blurRadius: 14, spreadRadius: 1)],
+      ),
+      child: child,
+    );
+  }
+
+  Widget _roundPill(String title, String subtitle) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      decoration: BoxDecoration(
+        color: _panel,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _pink, width: 1.2),
+      ),
+      child: Column(
+        children: [
+          Text(title, textAlign: TextAlign.center,
+              style: const TextStyle(color: _gold, fontWeight: FontWeight.w900, fontSize: 13)),
+          Text(subtitle, textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white, fontSize: 11)),
+        ],
+      ),
+    );
+  }
+
+  Widget _matchChip() {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+      decoration: BoxDecoration(
+        color: const Color(0xFF4B117B),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: _pink, width: 1),
+      ),
+      child: const Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.person, color: Colors.white, size: 18),
+          SizedBox(width: 5),
+          Text('VS', style: TextStyle(color: _gold, fontWeight: FontWeight.w900, fontSize: 11)),
+          SizedBox(width: 5),
+          Icon(Icons.person, color: Colors.white, size: 18),
+        ],
+      ),
+    );
+  }
+
+  Widget _bracket(BuildContext context) {
+    final dar = MediaQuery.of(context).size.width < 700;
+    final rounds = [
+      _roundPill('Son 16', '1. Tur'),
+      _roundPill('Çeyrek Final', '8 Kişi'),
+      _roundPill('Yarı Final', '4 Kişi'),
+      _roundPill('Final', '2 Kişi'),
+    ];
+    return _panel(
+      padding: const EdgeInsets.fromLTRB(12, 20, 12, 14),
+      child: Column(
+        children: [
+          const Text('TURNUVA SİSTEMİ',
+              style: TextStyle(color: _gold, fontSize: 19, fontWeight: FontWeight.w900)),
+          const SizedBox(height: 15),
+          if (dar)
+            Column(
+              children: [
+                for (int i = 0; i < rounds.length; i++) ...[
+                  Row(
+                    children: [
+                      Expanded(child: rounds[i]),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          children: [
+                            _matchChip(),
+                            _matchChip(),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (i < rounds.length - 1)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 5),
+                      child: Icon(Icons.arrow_downward, color: _gold),
+                    ),
+                ],
+              ],
+            )
+          else
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                for (int i = 0; i < rounds.length; i++) ...[
+                  Expanded(
+                    child: Column(
+                      children: [
+                        rounds[i],
+                        const SizedBox(height: 10),
+                        if (i == 0) ...[_matchChip(), _matchChip(), _matchChip()]
+                        else if (i == 1 || i == 2) ...[_matchChip(), _matchChip()]
+                        else const Icon(Icons.emoji_events, color: _gold, size: 52),
+                      ],
+                    ),
+                  ),
+                  if (i < rounds.length - 1)
+                    const Icon(Icons.arrow_forward_rounded, color: _gold, size: 22),
+                ],
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _rule(IconData icon, String text) => Padding(
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, color: _gold, size: 21),
+        const SizedBox(width: 9),
+        Expanded(child: Text(text, style: const TextStyle(color: Colors.white, height: 1.25))),
+      ],
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
-    const gold = Color(0xFFFFC928);
-    const panel = Color(0xFF32105A);
     return Scaffold(
       backgroundColor: const Color(0xFF16072F),
       appBar: AppBar(
-        title: const Text('TURNUVALARIM'),
+        title: const Text('TURNUVA'),
         backgroundColor: const Color(0xFF291052),
         foregroundColor: Colors.white,
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(18),
-        children: [
-          Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFF087F68), Color(0xFF00A982)],
-              ),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: gold, width: 1.5),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final dar = constraints.maxWidth < 760;
+          final trophy = _panel(
+            padding: const EdgeInsets.all(18),
+            child: const Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.emoji_events_rounded, color: _gold, size: 92),
+                SizedBox(height: 5),
+                Text('TURNUVA', style: TextStyle(color: _gold, fontSize: 25, fontWeight: FontWeight.w900)),
+                Text('ELEME HEYECANI', style: TextStyle(color: Colors.white70, letterSpacing: 2)),
+              ],
             ),
+          );
+          final prize = _panel(
             child: const Column(
               children: [
-                Icon(Icons.emoji_events_rounded, color: Colors.white, size: 48),
+                Text('ÖDÜL HAVUZU', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 17)),
                 SizedBox(height: 8),
-                Text(
-                  'TURNUVA YOLCULUĞUN',
-                  style: TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w900),
-                ),
-                SizedBox(height: 6),
-                Text(
-                  'Katıldığın turnuvaları, devam eden mücadelelerini ve sonuçlarını burada takip edeceksin.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white, height: 1.35),
+                Icon(Icons.stars_rounded, color: _gold, size: 38),
+                Text('Turnuvada biriken tüm yıldızlar',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: _gold, fontWeight: FontWeight.bold)),
+                Text('Kazananın olacak',
+                    style: TextStyle(color: Colors.white70, fontSize: 12)),
+              ],
+            ),
+          );
+          final rules = _panel(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('TURNUVA KURALLARI',
+                    style: TextStyle(color: _gold, fontWeight: FontWeight.w900, fontSize: 18)),
+                const SizedBox(height: 14),
+                _rule(Icons.star_rounded, 'Katılım bedeli: 10 yıldız.'),
+                _rule(Icons.groups_rounded, 'Oyuncular en fazla 16 kişilik gruplarda eşleşir.'),
+                _rule(Icons.looks_one_rounded, 'Her oyuncu aynı turnuvaya yalnızca 1 kez katılabilir.'),
+                _rule(Icons.account_tree_rounded, 'Eleme usulünde kazananlar bir üst tura yükselir.'),
+                _rule(Icons.flag_rounded, 'Kazananlar çeyrek final, yarı final ve büyük finale kadar ilerler.'),
+                _rule(Icons.emoji_events_rounded, 'Turnuva şampiyonu ödül havuzundaki tüm yıldızları alır.'),
+                _rule(Icons.refresh_rounded, 'Yeni turnuva açıldığında yeniden 10 yıldızla katılabilirsin.'),
+              ],
+            ),
+          );
+          final participants = _panel(
+            child: const Column(
+              children: [
+                Icon(Icons.groups_rounded, color: Colors.white, size: 34),
+                SizedBox(height: 5),
+                Text('KATILIMCILAR', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                Text('0 / 16', style: TextStyle(color: _gold, fontSize: 24, fontWeight: FontWeight.w900)),
+                SizedBox(height: 8),
+                LinearProgressIndicator(value: 0, minHeight: 9, backgroundColor: Color(0xFF6B438A), color: _gold),
+              ],
+            ),
+          );
+          final startInfo = _panel(
+            child: const Row(
+              children: [
+                Icon(Icons.schedule_rounded, color: _gold, size: 30),
+                SizedBox(width: 10),
+                Expanded(
+                  child: Text('Turnuva, katılım süresi dolduğunda veya eşleşmeler hazır olduğunda başlayacak.',
+                      style: TextStyle(color: Colors.white, height: 1.25)),
                 ),
               ],
             ),
-          ),
-          const SizedBox(height: 16),
-          Card(
-            color: panel,
-            child: const Padding(
-              padding: EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('KATILIM KURALLARI', style: TextStyle(color: gold, fontWeight: FontWeight.w900)),
-                  SizedBox(height: 12),
-                  _TurnuvaBilgiSatiri(icon: Icons.star_rounded, text: 'Her turnuvaya katılım bedeli 10 yıldızdır.'),
-                  SizedBox(height: 9),
-                  _TurnuvaBilgiSatiri(icon: Icons.groups_rounded, text: 'Her oyuncu aynı turnuvaya yalnızca 1 kez katılabilir.'),
-                  SizedBox(height: 9),
-                  _TurnuvaBilgiSatiri(icon: Icons.account_tree_rounded, text: 'Oyuncular en fazla 16 kişilik gruplarda eşleşir.'),
-                  SizedBox(height: 9),
-                  _TurnuvaBilgiSatiri(icon: Icons.trending_up_rounded, text: 'Eleme usulünde kazananlar bir üst tura yükselir ve büyük finale kadar mücadele eder.'),
-                  SizedBox(height: 9),
-                  _TurnuvaBilgiSatiri(icon: Icons.account_balance_wallet_rounded, text: 'Katılım yıldızları turnuvanın ödül havuzunda birikir.'),
-                  SizedBox(height: 9),
-                  _TurnuvaBilgiSatiri(icon: Icons.emoji_events_rounded, text: 'Turnuvayı kazanan oyuncu havuzda biriken tüm yıldızları kazanır.'),
-                  SizedBox(height: 9),
-                  _TurnuvaBilgiSatiri(icon: Icons.refresh_rounded, text: 'Yeni turnuva başladığında 10 yıldızla yeniden katılabilirsin.'),
-                ],
-              ),
+          );
+          final join = _panel(
+            padding: const EdgeInsets.all(12),
+            child: const Column(
+              children: [
+                Icon(Icons.lock_clock_rounded, color: _gold, size: 28),
+                SizedBox(height: 5),
+                Text('10 YILDIZLA KATIL', textAlign: TextAlign.center,
+                    style: TextStyle(color: _gold, fontWeight: FontWeight.w900, fontSize: 18)),
+                SizedBox(height: 4),
+                Text('Katılım sistemi hazırlanıyor', textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.white70, fontSize: 11)),
+              ],
             ),
-          ),
-          const SizedBox(height: 16),
-          Card(
-            color: panel,
-            child: const Padding(
-              padding: EdgeInsets.all(18),
-              child: Column(
-                children: [
-                  Icon(Icons.history_rounded, color: gold, size: 34),
-                  SizedBox(height: 8),
-                  Text('TURNUVA GEÇMİŞİ', style: TextStyle(color: gold, fontWeight: FontWeight.w900)),
-                  SizedBox(height: 8),
-                  Text(
-                    'Henüz gösterilecek turnuva kaydın yok. Katıldığın turnuvalar burada; beklemede, devam ediyor, tamamlandı veya elendi durumlarıyla listelenecek.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.white70, height: 1.4),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          const Text(
-            'Not: Turnuva katılım ve sonuç kayıtlarının otomatik gösterilmesi için turnuva veritabanı ve maç akışının tamamlanması gerekir.',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white54, fontSize: 12),
-          ),
-        ],
+          );
+
+          return ListView(
+            padding: const EdgeInsets.all(14),
+            children: [
+              if (dar) ...[
+                trophy,
+                const SizedBox(height: 12),
+                _bracket(context),
+                const SizedBox(height: 12),
+                rules,
+                const SizedBox(height: 12),
+                participants,
+                const SizedBox(height: 10),
+                prize,
+                const SizedBox(height: 10),
+                startInfo,
+                const SizedBox(height: 10),
+                join,
+              ] else ...[
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(width: 250, child: trophy),
+                    const SizedBox(width: 14),
+                    Expanded(child: _bracket(context)),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(child: rules),
+                    const SizedBox(width: 14),
+                    SizedBox(
+                      width: 260,
+                      child: Column(
+                        children: [
+                          participants,
+                          const SizedBox(height: 10),
+                          prize,
+                          const SizedBox(height: 10),
+                          startInfo,
+                          const SizedBox(height: 10),
+                          join,
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ],
+          );
+        },
       ),
     );
   }
