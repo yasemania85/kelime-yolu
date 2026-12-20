@@ -812,15 +812,26 @@ if (Supabase.instance.client.auth.currentSession != null)
       visualDensity: VisualDensity.compact,
       alignment: Alignment.centerLeft,
     ),
-    child: Text(
-      'Çıkış',
-      style: TextStyle(
-        color: Colors.white70,
-        fontSize: mobil ? 8 : 11,
-        fontWeight: FontWeight.w500,
-        decoration: TextDecoration.underline,
-        decorationColor: Colors.white54,
-      ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          Icons.logout,
+          color: Colors.white70,
+          size: mobil ? 10 : 14,
+        ),
+        SizedBox(width: mobil ? 3 : 5),
+        Text(
+          'Çıkış',
+          style: TextStyle(
+            color: Colors.white70,
+            fontSize: mobil ? 8 : 11,
+            fontWeight: FontWeight.w500,
+            decoration: TextDecoration.underline,
+            decorationColor: Colors.white54,
+          ),
+        ),
+      ],
     ),
   )
 else
