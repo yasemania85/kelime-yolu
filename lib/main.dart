@@ -1612,8 +1612,80 @@ class _LiderlerSayfasiState extends State<LiderlerSayfasi> {
   ]);
 }
 
-class TurnuvalarimSayfasi extends StatelessWidget {
+class TurnuvalarimSayfasi extends StatefulWidget {
   const TurnuvalarimSayfasi({super.key});
+
+  @override
+  State<TurnuvalarimSayfasi> createState() => _TurnuvalarimSayfasiState();
+}
+
+class _TurnuvalarimSayfasiState extends State<TurnuvalarimSayfasi> {
+  Map<String, dynamic> _turnuva = {};
+  bool _yukleniyor = true;
+  bool _katiliyor = false;
+  String? _hata;
+
+  @override
+  void initState() {
+    super.initState();
+    _turnuvayiYukle();
+  }
+
+  Future<void> _turnuvayiYukle() async {
+    try {
+      final session = Supabase.instance.client.auth.currentSession;
+      if (session == null) {
+        if (mounted) setState(() { _yukleniyor = false; _hata = 'Katılmak için önce giriş yapmalısın.'; });
+        return;
+      }
+      final sonuc = await Supabase.instance.client.rpc(
+        'tournament_overview',
+        params: {'p_local_balance': 0},
+      );
+      final prefs = await SharedPreferences.getInstance();
+      final veri = Map<String, dynamic>.from(sonuc as Map);
+      if (!mounted) return;
+      setState(() {
+        _turnuva = veri;
+        _yukleniyor = false;
+        _hata = null;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() { _yukleniyor = false; _hata = 'Turnuva bilgileri alınamadı. Supabase turnuva SQL kurulumu gerekli.'; });
+      debugPrint('Turnuva yükleme hatası: $e');
+    }
+  }
+
+  Future<void> _turnuvayaKatil() async {
+    if (_katiliyor) return;
+    final session = Supabase.instance.client.auth.currentSession;
+    if (session == null) {
+      setState(() => _hata = 'Turnuvaya katılmak için giriş yapmalısın.');
+      return;
+    }
+    setState(() { _katiliyor = true; _hata = null; });
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final yerelYildiz = prefs.getInt('kelimeYolu_yildiz') ?? 0;
+      final sonuc = await Supabase.instance.client.rpc(
+        'join_tournament',
+        params: {'p_local_balance': yerelYildiz},
+      );
+      final veri = Map<String, dynamic>.from(sonuc as Map);
+      final kalan = (veri['balance'] as num?)?.toInt() ?? 0;
+      await prefs.setInt('kelimeYolu_yildiz', kalan);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Turnuva grubuna katıldın! 25 yıldız ödül havuzuna eklendi.')),
+      );
+      await _turnuvayiYukle();
+    } catch (e) {
+      if (mounted) setState(() => _hata = e.toString().replaceFirst('Exception: ', ''));
+    } finally {
+      if (mounted) setState(() => _katiliyor = false);
+    }
+  }
 
   static const Color _gold = Color(0xFFFFC928);
   static const Color _pink = Color(0xFFFF45E8);
@@ -1786,7 +1858,7 @@ class TurnuvalarimSayfasi extends StatelessWidget {
                 Text('ÖDÜL HAVUZU', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 17)),
                 SizedBox(height: 8),
                 Icon(Icons.stars_rounded, color: _gold, size: 38),
-                Text('Turnuvada biriken tüm yıldızlar',
+                Text('${_turnuva['prize_pool'] ?? 0} yıldız birikti',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: _gold, fontWeight: FontWeight.bold)),
                 Text('Kazananın olacak',
@@ -1817,9 +1889,9 @@ class TurnuvalarimSayfasi extends StatelessWidget {
                 Icon(Icons.groups_rounded, color: Colors.white, size: 34),
                 SizedBox(height: 5),
                 Text('KATILIMCILAR', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                Text('0 / 16', style: TextStyle(color: _gold, fontSize: 24, fontWeight: FontWeight.w900)),
+                Text('${_turnuva['participants'] ?? 0} / 16', style: const TextStyle(color: _gold, fontSize: 24, fontWeight: FontWeight.w900)),
                 SizedBox(height: 8),
-                LinearProgressIndicator(value: 0, minHeight: 9, backgroundColor: Color(0xFF6B438A), color: _gold),
+                LinearProgressIndicator(value: (((_turnuva['participants'] as num?)?.toDouble() ?? 0) / 16).clamp(0.0, 1.0), minHeight: 9, backgroundColor: Color(0xFF6B438A), color: _gold),
               ],
             ),
           );
@@ -1837,15 +1909,39 @@ class TurnuvalarimSayfasi extends StatelessWidget {
           );
           final join = _panel(
             padding: const EdgeInsets.all(12),
-            child: const Column(
+            child: Column(
               children: [
-                Icon(Icons.lock_clock_rounded, color: _gold, size: 28),
-                SizedBox(height: 5),
-                Text('25 YILDIZLA KATIL', textAlign: TextAlign.center,
-                    style: TextStyle(color: _gold, fontWeight: FontWeight.w900, fontSize: 18)),
-                SizedBox(height: 4),
-                Text('Katılım sistemi hazırlanıyor', textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.white70, fontSize: 11)),
+                const Icon(Icons.stars_rounded, color: _gold, size: 28),
+                const SizedBox(height: 5),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: _yukleniyor || _katiliyor || _turnuva['active'] != true ||
+                            _turnuva['joined'] == true || _turnuva['status'] != 'registration'
+                        ? null : _turnuvayaKatil,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: _gold,
+                      foregroundColor: const Color(0xFF32105B),
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    ),
+                    child: Text(
+                      _yukleniyor ? 'KONTROL EDİLİYOR...' :
+                      _katiliyor ? 'KAYIT YAPILIYOR...' :
+                      _turnuva['joined'] == true ? 'KATILIMIN TAMAMLANDI' :
+                      _turnuva['status'] == 'registration_closed' ? 'BAŞVURU SÜRESİ BİTTİ' :
+                      '25 YILDIZLA KATIL',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 17),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  _hata ?? (_turnuva['joined'] == true ? 'Bu turnuvaya kaydın alındı.' : 'Katılım bedeli: 25 yıldız'),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: _hata == null ? Colors.white70 : Colors.orangeAccent, fontSize: 11),
+                ),
               ],
             ),
           );
