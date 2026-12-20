@@ -1524,8 +1524,9 @@ class LiderlikTablosuSayfasi extends StatelessWidget {
       body: FutureBuilder(
         future: Supabase.instance.client
             .from('leaderboard')
-            .select('player_name, score')
-          .order('score', ascending: false),
+            .select('player_name, score, user_id')
+            .not('user_id', 'is', null)
+            .order('score', ascending: false),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(
@@ -1921,18 +1922,11 @@ Future<void> liderlikTablosunaKaydet() async {
   if (session == null || ad.isEmpty || enYuksekPuan < 0) return;
 
   try {
-    final guncellenen = await db
-        .from('leaderboard')
-        .update({'score': enYuksekPuan})
-        .eq('player_name', ad)
-        .select('player_name');
-
-    if (guncellenen.isEmpty) {
-      await db.from('leaderboard').insert({
-        'player_name': ad,
-        'score': enYuksekPuan,
-      });
-    }
+    await db.from('leaderboard').upsert({
+      'user_id': session.user.id,
+      'player_name': ad,
+      'score': enYuksekPuan,
+    }, onConflict: 'user_id');
 
     debugPrint('Liderlik skoru güncellendi: $ad - $enYuksekPuan');
   } catch (e) {
