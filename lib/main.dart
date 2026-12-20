@@ -1801,13 +1801,13 @@ class TurnuvalarimSayfasi extends StatelessWidget {
                 const Text('TURNUVA KURALLARI',
                     style: TextStyle(color: _gold, fontWeight: FontWeight.w900, fontSize: 18)),
                 const SizedBox(height: 14),
-                _rule(Icons.star_rounded, 'Katılım bedeli: 10 yıldız.'),
+                _rule(Icons.star_rounded, 'Katılım bedeli: 25 yıldız.'),
                 _rule(Icons.groups_rounded, 'Oyuncular en fazla 16 kişilik gruplarda eşleşir.'),
                 _rule(Icons.looks_one_rounded, 'Her oyuncu aynı turnuvaya yalnızca 1 kez katılabilir.'),
                 _rule(Icons.account_tree_rounded, 'Eleme usulünde kazananlar bir üst tura yükselir.'),
                 _rule(Icons.flag_rounded, 'Kazananlar çeyrek final, yarı final ve büyük finale kadar ilerler.'),
                 _rule(Icons.emoji_events_rounded, 'Turnuva şampiyonu ödül havuzundaki tüm yıldızları alır.'),
-                _rule(Icons.refresh_rounded, 'Yeni turnuva açıldığında yeniden 10 yıldızla katılabilirsin.'),
+                _rule(Icons.refresh_rounded, 'Yeni turnuva açıldığında yeniden 25 yıldızla katılabilirsin.'),
               ],
             ),
           );
@@ -1829,7 +1829,7 @@ class TurnuvalarimSayfasi extends StatelessWidget {
                 Icon(Icons.schedule_rounded, color: _gold, size: 30),
                 SizedBox(width: 10),
                 Expanded(
-                  child: Text('Turnuva açıldığında belirlenen başvuru süresi boyunca 10 yıldızla kayıt olabilirsin. Süre bitince başvurular kapanır; kayıtlı oyuncular çevrim içi olarak sırayla eşleşir ve eleme maçlarını oynar. Kazananlar bir üst tura çıkar ve büyük finale kadar devam eder.',
+                  child: Text('Turnuva açıldığında belirlenen başvuru süresi boyunca 25 yıldızla kayıt olabilirsin. Süre bitince başvurular kapanır; kayıtlı oyuncular çevrim içi olarak sırayla eşleşir ve eleme maçlarını oynar. Kazananlar bir üst tura çıkar ve büyük finale kadar devam eder.',
                       style: TextStyle(color: Colors.white, height: 1.25)),
                 ),
               ],
@@ -1841,7 +1841,7 @@ class TurnuvalarimSayfasi extends StatelessWidget {
               children: [
                 Icon(Icons.lock_clock_rounded, color: _gold, size: 28),
                 SizedBox(height: 5),
-                Text('10 YILDIZLA KATIL', textAlign: TextAlign.center,
+                Text('25 YILDIZLA KATIL', textAlign: TextAlign.center,
                     style: TextStyle(color: _gold, fontWeight: FontWeight.w900, fontSize: 18)),
                 SizedBox(height: 4),
                 Text('Katılım sistemi hazırlanıyor', textAlign: TextAlign.center,
