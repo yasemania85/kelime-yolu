@@ -817,18 +817,18 @@ if (Supabase.instance.client.auth.currentSession != null)
       children: [
         Icon(
           Icons.logout,
-          color: Colors.white70,
-          size: mobil ? 10 : 14,
+          color: Colors.white,
+          size: mobil ? 14 : 18,
         ),
-        SizedBox(width: mobil ? 3 : 5),
+        SizedBox(width: mobil ? 5 : 7),
         Text(
           'Çıkış',
           style: TextStyle(
-            color: Colors.white70,
-            fontSize: mobil ? 8 : 11,
-            fontWeight: FontWeight.w500,
+            color: Colors.white,
+            fontSize: mobil ? 11 : 14,
+            fontWeight: FontWeight.w600,
             decoration: TextDecoration.underline,
-            decorationColor: Colors.white54,
+            decorationColor: Colors.white,
           ),
         ),
       ],
