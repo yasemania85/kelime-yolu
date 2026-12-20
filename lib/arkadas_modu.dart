@@ -422,8 +422,10 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
               child: Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 1100),
-                  child: ListView(
+                  child: SingleChildScrollView(
                     padding: const EdgeInsets.all(14),
+                    child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Container(
                         padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
@@ -592,6 +594,7 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
                         ),
                       ))),
                     ],
+                    ),
                   ),
                 ),
               ),
