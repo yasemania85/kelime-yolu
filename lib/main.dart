@@ -1545,10 +1545,15 @@ class LiderlikTablosuSayfasi extends StatelessWidget {
 final Map<String, dynamic> enYuksekPuanlar = {};
 
 for (final oyuncu in hamOyuncular) {
-  final ad = oyuncu['player_name'].toString();
+  final ad = oyuncu['player_name'].toString().trim();
+  final anahtar = ad.toLowerCase();
 
-  if (!enYuksekPuanlar.containsKey(ad)) {
-    enYuksekPuanlar[ad] = oyuncu;
+  // Her nickname yalnızca bir kez listelenir; aynı nickte en yüksek skor kalır.
+  final onceki = enYuksekPuanlar[anahtar];
+  if (onceki == null ||
+      ((oyuncu['score'] as num?)?.toInt() ?? 0) >
+          ((onceki['score'] as num?)?.toInt() ?? 0)) {
+    enYuksekPuanlar[anahtar] = oyuncu;
   }
 }
 
