@@ -278,68 +278,312 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
           ]),
     ));
 
+  Widget _panel({required Widget child, EdgeInsets padding = const EdgeInsets.all(12)}) =>
+      Container(
+        padding: padding,
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            colors: [Color(0xFF3B075E), Color(0xFF210038), Color(0xFF31004B)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: const Color(0xFFE83BFF), width: 1.4),
+          boxShadow: const [BoxShadow(color: Color(0x554F00A8), blurRadius: 12)],
+        ),
+        child: child,
+      );
+
+  Widget _sectionTitle(IconData icon, String title, int count) => Row(
+        children: [
+          Icon(icon, color: const Color(0xFFFFD34F), size: 23),
+          const SizedBox(width: 9),
+          Expanded(child: Text(title, style: const TextStyle(
+            color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900))),
+          if (count > 0)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+              decoration: const BoxDecoration(
+                color: Color(0xFFE91E63), shape: BoxShape.circle),
+              child: Text('$count', style: const TextStyle(
+                color: Colors.white, fontWeight: FontWeight.w900)),
+            ),
+        ],
+      );
+
+  Widget _inviteTile(Map<String, dynamic> item, {required bool incoming}) {
+    final name = (item['other_name'] ?? 'Arkadaşın').toString();
+    return Container(
+      margin: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+      decoration: BoxDecoration(
+        color: const Color(0xFF3B1260),
+        borderRadius: BorderRadius.circular(13),
+        border: Border.all(color: const Color(0xFFB52BFF)),
+      ),
+      child: Row(children: [
+        const CircleAvatar(
+          radius: 20,
+          backgroundColor: Color(0xFF7823A7),
+          child: Icon(Icons.person, color: Colors.white)),
+        const SizedBox(width: 9),
+        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(name, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+          Text('2’li maç daveti', style: const TextStyle(color: Colors.white70, fontSize: 11)),
+          Text(kalanDavetSuresi(item) + ' · süre', style: const TextStyle(color: Colors.white54, fontSize: 10)),
+        ])),
+        if (incoming) ...[
+          ElevatedButton(
+            onPressed: () => davetiKabulEt(item),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFF13B85A), foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8)),
+            child: const Text('Kabul Et', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold))),
+          const SizedBox(width: 5),
+          IconButton(
+            tooltip: 'Reddet',
+            onPressed: () async {
+              try {
+                await db.from('friend_matches').update({'status': 'rejected'}).eq('id', item['id']);
+                await yukle();
+              } catch (e) { mesaj('Davet reddedilemedi: $e'); }
+            },
+            icon: const Icon(Icons.close, color: Colors.redAccent)),
+        ] else
+          const Text('Yanıt bekleniyor', style: TextStyle(
+            color: Color(0xFFFFD34F), fontSize: 10, fontWeight: FontWeight.bold)),
+      ]),
+    );
+  }
+
+  Widget _modeCard({
+    required IconData icon,
+    required String title,
+    required String description,
+    required String button,
+    required VoidCallback onTap,
+  }) => Expanded(child: Container(
+        padding: const EdgeInsets.fromLTRB(10, 14, 10, 12),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(colors: [Color(0xFF4A0875), Color(0xFF23003C)]),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: const Color(0xFFFFD34F), width: 1.5),
+          boxShadow: const [BoxShadow(color: Color(0x66D000FF), blurRadius: 13)],
+        ),
+        child: Column(children: [
+          Icon(icon, color: const Color(0xFFFFD34F), size: 48),
+          const SizedBox(height: 7),
+          Text(title, textAlign: TextAlign.center, style: const TextStyle(
+            color: Color(0xFFFFE69A), fontSize: 19, fontWeight: FontWeight.w900)),
+          const SizedBox(height: 6),
+          Text(description, textAlign: TextAlign.center, style: const TextStyle(
+            color: Colors.white, fontSize: 12, height: 1.35)),
+          const SizedBox(height: 12),
+          SizedBox(width: double.infinity, child: ElevatedButton(
+            onPressed: onTap,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFFFFC928),
+              foregroundColor: const Color(0xFF321052),
+              padding: const EdgeInsets.symmetric(vertical: 11),
+            ),
+            child: Text(button, textAlign: TextAlign.center,
+              style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 11)),
+          )),
+        ]),
+      ));
+
+  Future<void> _dortluTurnuvaBilgi() async {
+    mesaj('4’lü turnuva ekranı tasarımda hazır. Çok oyunculu turnuva altyapısı tamamlandığında davetler burada açılacak.');
+  }
+
   @override
   Widget build(BuildContext context) {
+    final compact = MediaQuery.of(context).size.width < 680;
     return Scaffold(
-      backgroundColor: const Color(0xFF16072F),
+      backgroundColor: const Color(0xFF16002B),
       appBar: AppBar(
-        title: const Text('ARKADAŞINLA OYNA'),
-        backgroundColor: const Color(0xFF291052),
+        title: const Text('ARKADAŞLARINLA OYNA',
+          style: TextStyle(fontWeight: FontWeight.w900, fontSize: 17)),
+        backgroundColor: const Color(0xFF3B075E),
         foregroundColor: Colors.white,
         actions: [
           IconButton(
-            tooltip: 'İstekleri yenile',
+            tooltip: 'Yenile',
             onPressed: veriYukleniyor ? null : yukle,
             icon: const Icon(Icons.refresh),
           ),
         ],
       ),
-      body: yukleniyor ? const Center(child: CircularProgressIndicator())
-        : RefreshIndicator(onRefresh: yukle, child: ListView(padding: const EdgeInsets.all(16), children: [
-          baslik('OYUNCU ARA'),
-          Row(children: [
-            Expanded(child: TextField(controller: arama, style: const TextStyle(color: Colors.white),
-              decoration: const InputDecoration(hintText: 'Kullanıcı adını yaz', hintStyle: TextStyle(color: Colors.white54)))),
-            IconButton(onPressed: ara, icon: const Icon(Icons.search, color: Color(0xFFFFD34F))),
-          ]),
-          ...sonuclar.map((p) => satir(p['display_name'].toString(), 'ARKADAŞ EKLE', () => istekGonder(p['id'].toString()))),
-          baslik('GELEN ARKADAŞLIK İSTEKLERİ'),
-          if (istekler.isEmpty) bos('Bekleyen istek yok.'),
-          ...istekler.map((r) => FutureBuilder(
-            future: db.from('profiles').select('display_name').eq('id', r['sender_id']).maybeSingle(),
-            builder: (context, snap) => satir(snap.data?['display_name']?.toString() ?? 'Oyuncu', 'Kabul',
-              () => istekCevapla(r['id'].toString(), true),
-              reject: () => istekCevapla(r['id'].toString(), false)))),
-          baslik('GELEN MAÇ DAVETLERİ'),
-          if (davetler.isEmpty) bos('Bekleyen maç daveti yok.'),
-          ...davetler.map((d) => satir(
-            (d['other_name'] ?? 'Arkadaşın').toString() + ' · Karışık Sorular',
-            'Maça katıl · ' + kalanDavetSuresi(d), () => davetiKabulEt(d))),
-          baslik('GÖNDERDİĞİM DAVETLER'),
-          if (gidenDavetler.isEmpty) bos('Bekleyen gönderilmiş davetin yok.'),
-          ...gidenDavetler.map((d) => satir(
-            (d['other_name'] ?? 'Arkadaşın').toString() + ' · Karışık Sorular',
-            'Bekleme odası · ' + kalanDavetSuresi(d), () async {
-              await Navigator.push(context, MaterialPageRoute(
-                builder: (_) => ArkadasMacSayfasi(matchId: d['id'].toString())));
-              await yukle();
-            })),
-          baslik('DEVAM EDEN MAÇLAR'),
-          if (aktifMaclar.isEmpty) bos('Devam eden maçın yok.'),
-          ...aktifMaclar.map((d) => satir(
-            (d['other_name'] ?? 'Arkadaşın').toString() + ' · Karışık Sorular',
-            'Maça dön', () async {
-              await Navigator.push(context, MaterialPageRoute(
-                builder: (_) => ArkadasMacSayfasi(matchId: d['id'].toString())));
-              await yukle();
-            })),
-          baslik('ARKADAŞLARIM'),
-          if (arkadaslar.isEmpty) bos('Henüz arkadaş eklemedin.'),
-          ...arkadaslar.map((p) => satir(p['display_name'].toString(), 'OYNA', () => macDaveti(p))),
-          const Padding(padding: EdgeInsets.only(top: 20),
-            child: Text('Her soru için 60 saniye. İlk doğru cevap 1 puan kazandırır.',
-              textAlign: TextAlign.center, style: TextStyle(color: Colors.white70))),
-        ])),
+      body: yukleniyor
+          ? const Center(child: CircularProgressIndicator(color: Color(0xFFFFD34F)))
+          : RefreshIndicator(
+              onRefresh: yukle,
+              color: const Color(0xFFFFD34F),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1100),
+                  child: ListView(
+                    padding: const EdgeInsets.all(14),
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            colors: [Color(0xFF4B0875), Color(0xFF210038)]),
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: const Color(0xFFE83BFF), width: 1.5),
+                        ),
+                        child: Column(children: [
+                          const Icon(Icons.groups_rounded, color: Color(0xFFFFD34F), size: 54),
+                          const SizedBox(height: 5),
+                          const Text('Arkadaşlarınla Oyna',
+                            style: TextStyle(color: Color(0xFFFFDF79), fontSize: 25, fontWeight: FontWeight.w900)),
+                          const SizedBox(height: 6),
+                          const Text('Arkadaşlarını davet et, gelen davetleri kabul et ve 2’li maçta ya da 4’lü turnuvada birlikte yarış!',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(color: Colors.white, fontSize: 13, height: 1.35)),
+                        ]),
+                      ),
+                      const SizedBox(height: 14),
+                      if (compact)
+                        Column(children: [
+                          _modeCard(
+                            icon: Icons.bolt_rounded,
+                            title: '2’Lİ MAÇ',
+                            description: 'Bir arkadaşını davet et, karşılıklı bilgi yarışına başla!',
+                            button: '2’Lİ MAÇ BAŞLAT',
+                            onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
+                          ),
+                          const SizedBox(height: 12),
+                          _modeCard(
+                            icon: Icons.emoji_events_rounded,
+                            title: '4’LÜ TURNUVA',
+                            description: '4 arkadaşın katılımıyla eleme usulü mini turnuva.',
+                            button: '4’LÜ TURNUVA BAŞLAT',
+                            onTap: _dortluTurnuvaBilgi,
+                          ),
+                        ])
+                      else
+                        Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                          _modeCard(
+                            icon: Icons.bolt_rounded,
+                            title: '2’Lİ MAÇ',
+                            description: 'Bir arkadaşını davet et, karşılıklı bilgi yarışına başla!',
+                            button: '2’Lİ MAÇ BAŞLAT',
+                            onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
+                          ),
+                          const SizedBox(width: 14),
+                          _modeCard(
+                            icon: Icons.emoji_events_rounded,
+                            title: '4’LÜ TURNUVA',
+                            description: '4 arkadaşın katılımıyla eleme usulü mini turnuva.',
+                            button: '4’LÜ TURNUVA BAŞLAT',
+                            onTap: _dortluTurnuvaBilgi,
+                          ),
+                        ]),
+                      const SizedBox(height: 14),
+                      if (compact)
+                        Column(children: [
+                          _panel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            _sectionTitle(Icons.mail_rounded, 'GELEN MAÇ DAVETLERİ', davetler.length),
+                            if (davetler.isEmpty) bos('Bekleyen maç daveti yok.')
+                            else ...davetler.map((d) => _inviteTile(d, incoming: true)),
+                          ])),
+                          const SizedBox(height: 10),
+                          _panel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            _sectionTitle(Icons.send_rounded, 'GÖNDERDİĞİN MAÇ DAVETLERİ', gidenDavetler.length),
+                            if (gidenDavetler.isEmpty) bos('Bekleyen gönderilmiş davetin yok.')
+                            else ...gidenDavetler.map((d) => _inviteTile(d, incoming: false)),
+                          ])),
+                        ])
+                      else
+                        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Expanded(child: _panel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            _sectionTitle(Icons.mail_rounded, 'GELEN MAÇ DAVETLERİ', davetler.length),
+                            if (davetler.isEmpty) bos('Bekleyen maç daveti yok.')
+                            else ...davetler.map((d) => _inviteTile(d, incoming: true)),
+                          ]))),
+                          const SizedBox(width: 12),
+                          Expanded(child: _panel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            _sectionTitle(Icons.send_rounded, 'GÖNDERDİĞİN MAÇ DAVETLERİ', gidenDavetler.length),
+                            if (gidenDavetler.isEmpty) bos('Bekleyen gönderilmiş davetin yok.')
+                            else ...gidenDavetler.map((d) => _inviteTile(d, incoming: false)),
+                          ]))),
+                        ]),
+                      const SizedBox(height: 14),
+                      _panel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        _sectionTitle(Icons.person_add_alt_1_rounded, 'ARKADAŞINI DAVET ET', 0),
+                        const SizedBox(height: 10),
+                        Row(children: [
+                          Expanded(child: TextField(
+                            controller: arama,
+                            style: const TextStyle(color: Colors.white),
+                            decoration: InputDecoration(
+                              hintText: 'Kullanıcı adını yaz...',
+                              hintStyle: const TextStyle(color: Colors.white60),
+                              prefixIcon: const Icon(Icons.person, color: Color(0xFFE83BFF)),
+                              filled: true,
+                              fillColor: const Color(0xFF260039),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(13),
+                                borderSide: const BorderSide(color: Color(0xFFE83BFF))),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(13),
+                                borderSide: const BorderSide(color: Color(0xFFFFD34F), width: 1.5)),
+                            ),
+                            onSubmitted: (_) => ara(),
+                          )),
+                          const SizedBox(width: 8),
+                          ElevatedButton.icon(
+                            onPressed: ara,
+                            icon: const Icon(Icons.send_rounded, size: 18),
+                            label: Text(compact ? 'Davet' : 'Davet Gönder'),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: const Color(0xFFFFC928),
+                              foregroundColor: const Color(0xFF321052),
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 15)),
+                          ),
+                        ]),
+                        if (sonuclar.isNotEmpty) ...[
+                          const SizedBox(height: 8),
+                          ...sonuclar.map((p) => satir(
+                            p['display_name'].toString(), '2’Lİ MAÇ DAVET ET',
+                            () => macDaveti(p))),
+                        ],
+                      ])),
+                      const SizedBox(height: 12),
+                      _panel(child: Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 14,
+                        runSpacing: 10,
+                        children: const [
+                          Text('ⓘ  NASIL OYNANIR?',
+                            style: TextStyle(color: Color(0xFFFFD34F), fontWeight: FontWeight.w900, fontSize: 14)),
+                          Text('👥  2’li Maç: Seçtiğin arkadaşınla aynı anda soruları yanıtlayarak yarış.',
+                            style: TextStyle(color: Colors.white, fontSize: 12)),
+                          Text('🏆  4’lü Turnuva: Dört oyunculu eleme usulü turnuva.',
+                            style: TextStyle(color: Colors.white, fontSize: 12)),
+                        ],
+                      )),
+                      const SizedBox(height: 10),
+                      ...aktifMaclar.map((d) => _panel(child: ListTile(
+                        title: Text((d['other_name'] ?? 'Arkadaşın').toString(),
+                          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                        subtitle: const Text('Devam eden maç', style: TextStyle(color: Colors.white70)),
+                        trailing: TextButton(
+                          onPressed: () async {
+                            await Navigator.push(context, MaterialPageRoute(
+                              builder: (_) => ArkadasMacSayfasi(matchId: d['id'].toString())));
+                            await yukle();
+                          },
+                          child: const Text('MAÇA DÖN', style: TextStyle(color: Color(0xFFFFD34F))),
+                        ),
+                      ))),
+                    ],
+                  ),
+                ),
+              ),
+            ),
     );
   }
 }
