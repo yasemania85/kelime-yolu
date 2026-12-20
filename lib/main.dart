@@ -1515,65 +1515,75 @@ class _TurnuvaBilgiSatiri extends StatelessWidget {
 class LiderlikTablosuSayfasi extends StatelessWidget {
   const LiderlikTablosuSayfasi({super.key});
 
+  Future<List<Map<String, dynamic>>> _oyunculariGetir() async {
+    final db = Supabase.instance.client;
+
+    // Skorları hesap kimliğiyle, görünen nickname'leri profillerden al.
+    final skorlar = await db
+        .from('leaderboard')
+        .select('user_id, score')
+        .not('user_id', 'is', null)
+        .order('score', ascending: false);
+
+    final profiller = await db
+        .from('profiles')
+        .select('id, display_name');
+
+    final adlar = <String, String>{
+      for (final profil in profiller)
+        profil['id'].toString(): (profil['display_name'] ?? '').toString(),
+    };
+
+    final gorunenler = <String, Map<String, dynamic>>{};
+    for (final skor in skorlar) {
+      final uid = skor['user_id'].toString();
+      final ad = adlar[uid]?.trim() ?? '';
+      if (ad.isEmpty) continue;
+
+      // Bir hesap tek satırdır; aynı nickname'e ait olası eski kayıtlar
+      // en yüksek skorla temsil edilir.
+      final onceki = gorunenler[uid];
+      final puan = (skor['score'] as num?)?.toInt() ?? 0;
+      final oncekiPuan = (onceki?['score'] as num?)?.toInt() ?? -1;
+      if (onceki == null || puan > oncekiPuan) {
+        gorunenler[uid] = {
+          'user_id': uid,
+          'player_name': ad,
+          'score': puan,
+        };
+      }
+    }
+
+    final sonuc = gorunenler.values.toList()
+      ..sort((a, b) => (b['score'] as int).compareTo(a['score'] as int));
+    return sonuc.take(10).toList();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Liderlik Tablosu'),
-      ),
-      body: FutureBuilder(
-        future: Supabase.instance.client
-            .from('leaderboard')
-            .select('player_name, score, user_id')
-            .not('user_id', 'is', null)
-            .order('score', ascending: false),
+      appBar: AppBar(title: const Text('Liderlik Tablosu')),
+      body: FutureBuilder<List<Map<String, dynamic>>>(
+        future: _oyunculariGetir(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
-
           if (snapshot.hasError) {
-            return Center(
-              child: Text('Hata: ${snapshot.error}'),
-            );
+            return Center(child: Text('Hata: ${snapshot.error}'));
           }
-
-         final hamOyuncular = snapshot.data ?? [];
-
-final Map<String, dynamic> enYuksekPuanlar = {};
-
-for (final oyuncu in hamOyuncular) {
-  final ad = oyuncu['player_name'].toString().trim();
-  final anahtar = ad.toLowerCase();
-
-  // Her nickname yalnızca bir kez listelenir; aynı nickte en yüksek skor kalır.
-  final onceki = enYuksekPuanlar[anahtar];
-  if (onceki == null ||
-      ((oyuncu['score'] as num?)?.toInt() ?? 0) >
-          ((onceki['score'] as num?)?.toInt() ?? 0)) {
-    enYuksekPuanlar[anahtar] = oyuncu;
-  }
-}
-
-final oyuncular = enYuksekPuanlar.values.take(10).toList(); 
-
+          final oyuncular = snapshot.data ?? [];
           if (oyuncular.isEmpty) {
             return const Center(
               child: Text('Henüz puan kaydı bulunmuyor.'),
             );
           }
-
           return ListView.builder(
             itemCount: oyuncular.length,
             itemBuilder: (context, index) {
               final oyuncu = oyuncular[index];
-
               return ListTile(
-                leading: CircleAvatar(
-                  child: Text('${index + 1}'),
-                ),
+                leading: CircleAvatar(child: Text('${index + 1}')),
                 title: Text(oyuncu['player_name'].toString()),
                 trailing: Text('${oyuncu['score']} puan'),
               );
