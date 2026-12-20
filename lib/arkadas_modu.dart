@@ -478,6 +478,48 @@ class _ArkadaslarimSayfasiState extends State<ArkadaslarimSayfasi> {
     }
   }
 
+  Future<void> startFriendMatch(Map<String,dynamic> friend) async {
+    final questions = <Map<String, String>>[];
+    for (final section in sehirBolumleri) {
+      final count = math.min(section.sorular.length, section.kelimeler.length);
+      for (var i = 0; i < count; i++) {
+        questions.add({
+          'question': section.sorular[i],
+          'answer': section.kelimeler[i],
+        });
+      }
+    }
+    if (questions.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Maç soruları henüz hazır değil.')),
+      );
+      return;
+    }
+    questions.shuffle(math.Random());
+    final mixedQuestions = questions.take(math.min(20, questions.length)).toList();
+    try {
+      final matchId = await db.rpc('create_friend_match', params: {
+        'p_friend_id': friend['id'].toString(),
+        'p_section_index': 0,
+        'p_questions': mixedQuestions,
+      });
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('${friend['display_name']} kişisine maç daveti gönderildi.')),
+      );
+      await Navigator.push(context, MaterialPageRoute(
+        builder: (_) => ArkadasMacSayfasi(matchId: matchId.toString()),
+      ));
+      await loadFriends();
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Maç daveti gönderilemedi: $e')),
+        );
+      }
+    }
+  }
+
   Future<void> showAddFriend() async {
     arama.clear();
     results = [];
@@ -529,17 +571,31 @@ class _ArkadaslarimSayfasiState extends State<ArkadaslarimSayfasi> {
         const SizedBox(width: 15),
         Expanded(child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis,
           style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16))),
-        Container(
-          width: 48, height: 35,
-          decoration: BoxDecoration(color: const Color(0xFF260039), borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0xFFD94BFF), width: 1.4)),
-          child: IconButton(
-            padding: EdgeInsets.zero,
-            tooltip: 'Arkadaşı kaldır',
-            onPressed: () => removeFriend(person),
-            icon: const Icon(Icons.person_remove_alt_1, color: Colors.white, size: 21),
+        Row(mainAxisSize: MainAxisSize.min, children: [
+          Container(
+            width: 48, height: 35,
+            decoration: BoxDecoration(color: const Color(0xFF4B1267), borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: gold, width: 1.4)),
+            child: IconButton(
+              padding: EdgeInsets.zero,
+              tooltip: 'Maç Yap',
+              onPressed: () => startFriendMatch(person),
+              icon: const Icon(Icons.sports_esports_rounded, color: gold, size: 21),
+            ),
           ),
-        ),
+          const SizedBox(width: 6),
+          Container(
+            width: 42, height: 35,
+            decoration: BoxDecoration(color: const Color(0xFF260039), borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: const Color(0xFFD94BFF), width: 1.4)),
+            child: IconButton(
+              padding: EdgeInsets.zero,
+              tooltip: 'Arkadaşı kaldır',
+              onPressed: () => removeFriend(person),
+              icon: const Icon(Icons.person_remove_alt_1, color: Colors.white, size: 20),
+            ),
+          ),
+        ]),
       ]),
     );
   }
