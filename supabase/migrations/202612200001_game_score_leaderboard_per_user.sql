@@ -20,8 +20,7 @@ where older.user_id is not null
   );
 
 create unique index if not exists leaderboard_user_id_uidx
-  on public.leaderboard(user_id)
-  where user_id is not null;
+  on public.leaderboard(user_id);
 
 alter table public.leaderboard enable row level security;
 
