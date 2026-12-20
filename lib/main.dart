@@ -1553,6 +1553,7 @@ class LiderlikTablosuSayfasi extends StatelessWidget {
         .from('leaderboard')
         .select('user_id, score')
         .not('user_id', 'is', null)
+        .gt('score', 0)
         .order('score', ascending: false);
 
     final profiller = await db
@@ -1988,14 +1989,26 @@ Future<void> liderlikTablosunaKaydet() async {
 
     if (ad.isEmpty) return;
 
-    // user_id tekil anahtardır: aynı oyuncunun mevcut skoru güncellenir.
+    // Sunucudaki daha yüksek skor, eski cihaz kaydıyla geriye düşürülmez.
+    final mevcut = await db
+        .from('leaderboard')
+        .select('score')
+        .eq('user_id', session.user.id)
+        .maybeSingle();
+    final sunucuPuani = (mevcut?['score'] as num?)?.toInt() ?? 0;
+    final aktarilacakPuan =
+        enYuksekPuan > sunucuPuani ? enYuksekPuan : sunucuPuani;
+
+    if (aktarilacakPuan <= 0) return;
+
+    // user_id tekil anahtardır: her kayıtlı profil tek güncel skor satırı tutar.
     await db.from('leaderboard').upsert({
       'user_id': session.user.id,
       'player_name': ad,
-      'score': enYuksekPuan,
+      'score': aktarilacakPuan,
     }, onConflict: 'user_id');
 
-    debugPrint('Liderlik skoru güncellendi: $ad - $enYuksekPuan');
+    debugPrint('Liderlik skoru güncellendi: $ad - $aktarilacakPuan');
   } catch (e) {
     // Skor senkronu başarısız olsa da yerel oyun kaydı korunur.
     debugPrint('Liderlik skoru senkron hatası: $e');
