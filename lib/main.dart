@@ -1874,31 +1874,58 @@ String bulunanKelime = secilenler
   }
 
  
-// Bonus kelime kontrolü
+// Bonus kelime kontrolü: TDK doğrulaması ve ortak havuz kaydı sunucuda yapılır.
 if (bulunanKelime.length >= 3 &&
-    TurkceSozluk.gecerliMi(bulunanKelime) &&
     TurkceSozluk.harflerdenOlusuyorMu(cevap, bulunanKelime) &&
     !bulunanEkKelimeler.contains(bulunanKelime)) {
   setState(() {
-    bulunanEkKelimeler.add(bulunanKelime);
-    puan += 2;
-    yildiz++;
-
-    mesaj = 'Yeni kelime buldun! ⭐ 1 ipucu yıldızı kazandın!';
-
-    secilenler.clear();
+    mesaj = 'Kelime kontrol ediliyor...';
   });
 
-  enYuksekPuaniKaydet();
-  return;
+  try {
+    final sonuc = await Supabase.instance.client.functions.invoke(
+      'validate-and-register-bonus-word',
+      body: {'word': TurkceSozluk.duzelt(bulunanKelime)},
+    );
+
+    final veri = sonuc.data;
+    final gecerli = veri is Map && veri['valid'] == true;
+    if (!gecerli) {
+      setState(() {
+        mesaj = 'Bu kelime TDK sözlüğünde bulunamadı.';
+      });
+      return;
+    }
+
+    final ilkKesif = veri['is_new'] == true;
+    setState(() {
+      bulunanEkKelimeler.add(bulunanKelime);
+      puan += 2;
+      final kazanilanYildiz = ilkKesif ? 5 : 1;
+      yildiz += kazanilanYildiz;
+      mesaj = ilkKesif
+          ? 'Tebrikler! Bu kelimeyi ilk sen keşfettin! ⭐ 5 yıldız kazandın!'
+          : 'Bonus kelime bulundu! ⭐ 1 ipucu yıldızı kazandın!';
+      secilenler.clear();
+    });
+
+    await enYuksekPuaniKaydet();
+    await ilerlemeyiKaydet();
+    return;
+  } catch (e) {
+    debugPrint('Bonus kelime doğrulama hatası: $e');
+    setState(() {
+      mesaj = 'Kelime şu anda doğrulanamıyor. Lütfen tekrar dene.';
+    });
+    return;
+  }
 }
 
-
-  setState(() {
-    mesaj = bulunanEkKelimeler.contains(bulunanKelime)
-        ? 'Bu bonus kelimeyi zaten buldun!'
-        : 'Olmadı, tekrar dene!';
-  });
+setState(() {
+  mesaj = bulunanEkKelimeler.contains(bulunanKelime)
+      ? 'Bu bonus kelimeyi zaten buldun!'
+      : 'Olmadı, tekrar dene!';
+});
 }
 
 Future<void> enYuksekPuaniKaydet() async {
