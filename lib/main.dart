@@ -1905,25 +1905,39 @@ Future<void> enYuksekPuaniKaydet() async {
   final prefs = await SharedPreferences.getInstance();
 
   await prefs.setInt('enYuksekPuan', enYuksekPuan);
-await prefs.setInt('puan', puan);
+  await prefs.setInt('puan', puan);
+  await prefs.setString('enYuksekPuanSahibi', enYuksekPuanSahibi);
 
-  await prefs.setString(
-    'enYuksekPuanSahibi',
-    enYuksekPuanSahibi,
-  );
+  // Kişisel en yüksek skor değiştikçe kayıtlı oyuncunun tek skor kaydını güncelle.
+  await liderlikTablosunaKaydet();
 }
+
 Future<void> liderlikTablosunaKaydet() async {
+  final db = Supabase.instance.client;
+  final session = db.auth.currentSession;
+  final ad = oyuncuAdi.trim().toLowerCase();
+
+  // Misafir oyuncular genel sıralamaya eklenmez.
+  if (session == null || ad.isEmpty || enYuksekPuan < 0) return;
+
   try {
-    debugPrint('Puan gönderiliyor: $oyuncuAdi - $puan');
+    final guncellenen = await db
+        .from('leaderboard')
+        .update({'score': enYuksekPuan})
+        .eq('player_name', ad)
+        .select('player_name');
 
-    await Supabase.instance.client.from('leaderboard').insert({
-      'player_name': oyuncuAdi,
-      'score': puan,
-    });
+    if (guncellenen.isEmpty) {
+      await db.from('leaderboard').insert({
+        'player_name': ad,
+        'score': enYuksekPuan,
+      });
+    }
 
-    debugPrint('PUAN BAŞARIYLA KAYDEDİLDİ!');
+    debugPrint('Liderlik skoru güncellendi: $ad - $enYuksekPuan');
   } catch (e) {
-    debugPrint('PUAN KAYIT HATASI: $e');
+    // Skor senkronu başarısız olsa da yerel oyun kaydı korunur.
+    debugPrint('Liderlik skoru senkron hatası: $e');
   }
 }
 
