@@ -362,7 +362,7 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
     required String description,
     required String button,
     required VoidCallback onTap,
-  }) => Expanded(child: Container(
+  }) => Container(
         padding: const EdgeInsets.fromLTRB(10, 14, 10, 12),
         decoration: BoxDecoration(
           gradient: const LinearGradient(colors: [Color(0xFF4A0875), Color(0xFF23003C)]),
@@ -390,7 +390,7 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
               style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 11)),
           )),
         ]),
-      ));
+      );
 
   Future<void> _dortluTurnuvaBilgi() async {
     mesaj('4’lü turnuva ekranı tasarımda hazır. Çok oyunculu turnuva altyapısı tamamlandığında davetler burada açılacak.');
@@ -447,12 +447,12 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
                       const SizedBox(height: 14),
                       if (compact)
                         Column(children: [
-                          _modeCard(
+                          Expanded(child: _modeCard(
                             icon: Icons.bolt_rounded,
                             title: '2’Lİ MAÇ',
                             description: 'Bir arkadaşını davet et, karşılıklı bilgi yarışına başla!',
                             button: '2’Lİ MAÇ BAŞLAT',
-                            onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
+                            onTap: () { if (arama.text.trim().isEmpty) { mesaj('Maç yapmak istediğin arkadaşının kullanıcı adını yaz.'); } else { ara(); } },
                           ),
                           const SizedBox(height: 12),
                           _modeCard(
@@ -470,16 +470,16 @@ class _ArkadasModuSayfasiState extends State<ArkadasModuSayfasi> {
                             title: '2’Lİ MAÇ',
                             description: 'Bir arkadaşını davet et, karşılıklı bilgi yarışına başla!',
                             button: '2’Lİ MAÇ BAŞLAT',
-                            onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
-                          ),
+                            onTap: () { if (arama.text.trim().isEmpty) { mesaj('Maç yapmak istediğin arkadaşının kullanıcı adını yaz.'); } else { ara(); } },
+                          )),
                           const SizedBox(width: 14),
-                          _modeCard(
+                          Expanded(child: _modeCard(
                             icon: Icons.emoji_events_rounded,
                             title: '4’LÜ TURNUVA',
                             description: '4 arkadaşın katılımıyla eleme usulü mini turnuva.',
                             button: '4’LÜ TURNUVA BAŞLAT',
                             onTap: _dortluTurnuvaBilgi,
-                          ),
+                          )),
                         ]),
                       const SizedBox(height: 14),
                       if (compact)
