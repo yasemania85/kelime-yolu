@@ -448,6 +448,36 @@ class _AnaSayfaState extends State<AnaSayfa> {
         _tamamlananBolumSayisi = tamamlanan;
         _anaEkranPuan = kayitliPuan;
       });
+
+      // Ana ekranda gösterilen güncel puanı giriş yapmış profilin
+      // tek liderlik kaydına aktar.
+      final session = Supabase.instance.client.auth.currentSession;
+      if (session != null && kayitliPuan > 0) {
+        try {
+          final db = Supabase.instance.client;
+          final profil = await db
+              .from('profiles')
+              .select('display_name')
+              .eq('id', session.user.id)
+              .maybeSingle();
+          final ad = (profil?['display_name'] ??
+                  session.user.userMetadata?['username'] ??
+                  '')
+              .toString()
+              .trim();
+
+          if (ad.isNotEmpty) {
+            await db.from('leaderboard').upsert({
+              'user_id': session.user.id,
+              'player_name': ad,
+              'score': kayitliPuan,
+            }, onConflict: 'user_id');
+            debugPrint('Ana ekran puanı liderlik tablosuna aktarıldı: $ad - $kayitliPuan');
+          }
+        } catch (e) {
+          debugPrint('Ana ekran puanı liderlik senkron hatası: $e');
+        }
+      }
     } catch (e) {
       debugPrint('Ana ekran bölüm bilgisi yüklenemedi: $e');
     }
