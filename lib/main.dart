@@ -399,6 +399,128 @@ class AnaSayfa extends StatefulWidget {
 }
 
 class _AnaSayfaState extends State<AnaSayfa> {
+  static const List<String> _profilAvatarlari = [
+    '👸', '🧔', '👩‍🚀', '🧑‍🎤',
+    '😎', '🐺', '🦉', '👨‍🚀',
+    '🇹🇷', '🎮', '🏔️', '🗼',
+  ];
+
+  Future<void> _profilGorseliSec(BuildContext context, String mevcut) async {
+    String secilen = mevcut;
+    final sonuc = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, dialogSetState) => Dialog(
+          backgroundColor: Colors.transparent,
+          child: Container(
+            constraints: const BoxConstraints(maxWidth: 390),
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xFF3B0878), Color(0xFF18052F), Color(0xFF260744)],
+              ),
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(color: const Color(0xFFFFD56A), width: 2),
+              boxShadow: const [
+                BoxShadow(color: Color(0xAAE83BFF), blurRadius: 24, spreadRadius: 2),
+              ],
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.person, color: Colors.white, size: 22),
+                    const SizedBox(width: 8),
+                    const Expanded(
+                      child: Text(
+                        'Profil Görseli Seç',
+                        style: TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.pop(dialogContext),
+                      icon: const Icon(Icons.close, color: Colors.white),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 13,
+                  runSpacing: 13,
+                  children: _profilAvatarlari.map((avatar) {
+                    final aktif = secilen == avatar;
+                    return InkWell(
+                      borderRadius: BorderRadius.circular(40),
+                      onTap: () => dialogSetState(() => secilen = avatar),
+                      child: Container(
+                        width: 62,
+                        height: 62,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: const LinearGradient(
+                            colors: [Color(0xFF8D23D8), Color(0xFF32105B)],
+                          ),
+                          border: Border.all(
+                            color: aktif ? const Color(0xFFFFD56A) : Colors.white70,
+                            width: aktif ? 3 : 1.5,
+                          ),
+                          boxShadow: aktif
+                              ? const [BoxShadow(color: Color(0xAAFFD56A), blurRadius: 12)]
+                              : null,
+                        ),
+                        child: Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            Center(child: Text(avatar, style: const TextStyle(fontSize: 31))),
+                            if (aktif)
+                              const Positioned(
+                                right: -3,
+                                bottom: -3,
+                                child: CircleAvatar(
+                                  radius: 11,
+                                  backgroundColor: Color(0xFFFFD56A),
+                                  child: Icon(Icons.check, color: Color(0xFF32105B), size: 15),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                ),
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () => Navigator.pop(dialogContext, secilen),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFFFFC928),
+                      foregroundColor: const Color(0xFF3B0878),
+                      padding: const EdgeInsets.symmetric(vertical: 13),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                    ),
+                    child: const Text('Seç ve Kaydet', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+
+    if (sonuc != null) {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('profilAvatar', sonuc);
+      if (mounted) setState(() {});
+    }
+  }
+
   static const Color arkaPlan = Color(0xFF16072F);
   static const Color panel = Color(0xFF291052);
   static const Color mor = Color(0xFF8B35F5);
@@ -754,13 +876,25 @@ Expanded(
         ),
         child: Row(
           children: [
-            CircleAvatar(
-              radius: mobil ? 14 : 25,
-              backgroundColor: mor,
-              child: Icon(
-                Icons.person,
-                color: Colors.white,
-                size: mobil ? 17 : 30,
+            InkWell(
+              borderRadius: BorderRadius.circular(40),
+              onTap: () => _profilGorseliSec(
+                context,
+                prefs?.getString('profilAvatar') ?? '',
+              ),
+              child: CircleAvatar(
+                radius: mobil ? 14 : 25,
+                backgroundColor: mor,
+                child: (prefs?.getString('profilAvatar') ?? '').isNotEmpty
+                    ? Text(
+                        prefs!.getString('profilAvatar')!,
+                        style: TextStyle(fontSize: mobil ? 18 : 29),
+                      )
+                    : Icon(
+                        Icons.person,
+                        color: Colors.white,
+                        size: mobil ? 17 : 30,
+                      ),
               ),
             ),
             SizedBox(width: mobil ? 5 : 8),
