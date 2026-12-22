@@ -763,8 +763,6 @@ sorular: [
     ],
   ),
 
-,
-
   SehirBolumu(
     ad: '13. Bölüm',
     kelimeler: [
