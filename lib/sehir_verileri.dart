@@ -729,4 +729,38 @@ sorular: [
       'Türk halk edebiyatında saz eşliğinde şiir söyleyen kişiye ne denir?',
     ],
   ),
+
+  SehirBolumu(
+    ad: '12. Bölüm',
+    kelimeler: [
+      'BANDIRMA', 'PİRİREİS', 'RETİNA', 'HAFIZA', 'TORNA',
+      'FATURA', 'BOWLING', 'TAHSİLAT', 'ZİYNET', 'ÇÖMLEK',
+      'OYUNCAK', 'METEOR', 'FEDERER', 'MİHRAP', 'KELEBEK',
+      'MATADOR', 'BOYOZ', 'TANTUNİ', 'ASPENDOS', 'KIRKPINAR',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Atatürk\'ü Samsun\'a götüren vapurun adı nedir?',
+      'Kitab-ı Bahriye adlı eseri hazırlayan Osmanlı denizcisi kimdir?',
+      'Gözün arka bölümünde ışığı algılayan tabakaya ne denir?',
+      'Bilgisayarda bilgilerin saklandığı bellek yapısına ne denir?',
+      'Metal parçaları kesip şekillendiren tezgâh nedir?',
+      'Satılan ürün veya hizmet karşılığında düzenlenen ödeme belgesi nedir?',
+      'Topun lobutlara doğru yuvarlandığı salon sporu nedir?',
+      'Bir müşteriden borç veya alacak karşılığında para toplama işlemine ne denir?',
+      'Altın ve gümüşten yapılan değerli takılara genel olarak ne denir?',
+      'Kil, çamur ve benzeri malzemelerden şekillendirilip pişirilen kaba ne denir?',
+      'Çocukların eğlenmek için kullandığı, insan veya hayvan biçimindeki nesne nedir?',
+      'Dünya\'nın atmosferine giren küçük gök taşlarının ışık oluşturmasına ne denir?',
+      'İsviçreli, çok sayıda Grand Slam şampiyonluğu kazanmış tenisçi kimdir?',
+      'Camilerde imamın namaz kıldırırken durduğu girintili mimari bölüm nedir?',
+      'Yüzmede kurbağalama dışında, yunus hareketiyle yapılan stil nedir?',
+      'İspanya\'da boğa güreşçisi için kullanılan ad nedir?',
+      'İzmir\'in meşhur, gevrek yapılı hamur işi nedir?',
+      'Mersin\'in meşhur sokak lezzeti olan etli dürümün adı nedir?',
+      'Antalya\'da Roma döneminden kalma ünlü tiyatronun bulunduğu antik kent hangisidir?',
+      'Türkiye\'de geleneksel olarak Edirne\'de düzenlenen yağlı güreş organizasyonunun adı nedir?',
+    ],
+  ),
+
 ];
