@@ -763,4 +763,39 @@ sorular: [
     ],
   ),
 
+,
+
+  SehirBolumu(
+    ad: '13. Bölüm',
+    kelimeler: [
+      'ÖLÜDENİZ', 'ZURNA', 'AŞURE', 'YELKEN', 'ECEVİT',
+      'SOYADI', 'BURSA', 'HAREM', 'PİNGPONG', 'ENDERUN',
+      'SAMSUN', 'HALFETİ', 'ŞARKÖY', 'EHRAM', 'ALFABE',
+      'PAPAZKARASI', 'ARHAVİ', 'KAYSERİ', 'MEBUSAN', 'SÜLEYMAN',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Turkuaz denizi ve yamaç paraşütüyle tanınan plajın adı nedir?',
+      'Halk müziğinde davulla birlikte sık kullanılan nefesli çalgı nedir?',
+      'Muharrem ayında geleneksel olarak hazırlanan tatlı nedir?',
+      'Rüzgâr gücüyle hareket eden teknelerle yapılan spor nedir?',
+      '1974 Kıbrıs Barış Harekâtı sırasında başbakan olan siyasetçi kimdir?',
+      '1934\'te kişilere aile adı verilmesini düzenleyen kanunun adı nedir?',
+      'Gölyazı, Uluabat Gölü kıyısında hangi ilimizdedir?',
+      'Osmanlı döneminde padişahın özel yaşam alanına ne denirdi?',
+      'Masa tenisinde kullanılan küçük topa ne denir?',
+      'Osmanlı sarayında eğitim verilen seçkin okulun adı nedir?',
+      'Kızılırmak Deltası hangi ilimizin kıyısındadır?',
+      'Fırat Nehri kıyısındaki sular altında kalan tarihî yerleşim hangisidir?',
+      'Tekirdağ\'ın üzüm bağları ve sahilleriyle tanınan ilçesi hangisidir?',
+      'Bayburt ve çevresinde kadınların giydiği geleneksel dokuma giysi nedir?',
+      '1928 yılında Arap harflerinin yerine kabul edilen yeni yazı sisteminin genel adı nedir?',
+      'Kırklareli\'nin Vize ilçesi çevresinde üretilen meşhur üzüm çeşidi nedir?',
+      'Karadeniz\'in tarihî taş köprüleriyle tanınan Artvin ilçesi hangisidir?',
+      'Osmanlı\'nın ünlü mimarı Mimar Sinan\'ın doğduğu şehir hangisidir?',
+      'Osmanlı\'da 1876 yılında açılan ilk meclisin adı nedir?',
+      'Anadolu Selçuklu Devleti\'nin kurucusu kimdir?',
+    ],
+  ),
+
 ];
