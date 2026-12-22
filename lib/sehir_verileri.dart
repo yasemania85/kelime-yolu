@@ -696,4 +696,37 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '11. Bölüm',
+    kelimeler: [
+      'SENYÖR', 'OLİMPOS', 'FRANG', 'KENYA', 'PEKİN',
+      'BEYİNCİK', 'KODLAMA', 'TAKAS', 'VERGİ', 'ATEŞKES',
+      'RAHİP', 'MOTOR', 'SİSMOGRAF', 'KREDİ', 'KAHİRE',
+      'KOPARMA', 'NAKAVT', 'MOTORİN', 'CEVHER', 'OZAN',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Orta Çağ\'da Avrupa\'da şövalyelerin bağlılık yemini ettiği toprak sahibi soyluya ne denirdi?',
+      'Antik Yunan\'da tanrıların yaşadığına inanılan dağın adı nedir?',
+      'İsviçre\'nin resmî para birimi nedir?',
+      'Afrika\'nın doğusunda yer alan, başkenti Nairobi olan ülke hangisidir?',
+      'Çin\'in başkenti hangi şehirdir?',
+      'İnsan vücudunda dengeyi sağlamada önemli rol oynayan beyin bölümü nedir?',
+      'Bilgisayar programlarının komutlarını yazma işlemine ne denir?',
+      'Bir malın başka bir malla doğrudan değiştirilmesine dayanan ticaret biçimi nedir?',
+      'Devletin kamu harcamalarını karşılamak için vatandaşlardan aldığı zorunlu ödeme nedir?',
+      'Savaşan tarafların çatışmaları durdurmak için yaptığı anlaşmaya ne denir?',
+      'Antik Mısır\'da mumyalama işlemini dinî törenler eşliğinde yöneten görevlilere ne denirdi?',
+      'Elektrik enerjisini mekanik enerjiye dönüştüren makine nedir?',
+      'Deprem sırasında yer hareketlerini kaydeden cihaza ne denir?',
+      'Bankaların müşterilerine borç olarak verdiği paraya ne denir?',
+      'Mısır\'ın başkenti hangi şehirdir?',
+      'Halterde ağırlığın baş üzerine tek hamlede kaldırıldığı hareket nedir?',
+      'Boks maçında sporcunun yere düşüp mücadeleye devam edememesi durumuna ne denir?',
+      'Petrolün işlenmesiyle elde edilen yakıtlardan biri nedir?',
+      'Madenlerden çıkarılan ve ekonomik değeri olan doğal madde nedir?',
+      'Türk halk edebiyatında saz eşliğinde şiir söyleyen kişiye ne denir?',
+    ],
+  ),
 ];
