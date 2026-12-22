@@ -770,7 +770,7 @@ sorular: [
     kelimeler: [
       'ÖLÜDENİZ', 'ZURNA', 'AŞURE', 'YELKEN', 'ECEVİT',
       'SOYADI', 'BURSA', 'HAREM', 'PİNGPONG', 'ENDERUN',
-      'SAMSUN', 'HALFETİ', 'ŞARKÖY', 'EHRAM', 'ALFABE',
+      'SAMSUN', 'HALFETİ', 'ŞARKÖY', 'EHRAM', 'MUĞLA',
       'PAPAZKARASI', 'ARHAVİ', 'KAYSERİ', 'MEBUSAN', 'SÜLEYMAN',
     ],
     ekKelimeler: [],
@@ -789,7 +789,7 @@ sorular: [
       'Fırat Nehri kıyısındaki sular altında kalan tarihî yerleşim hangisidir?',
       'Tekirdağ\'ın üzüm bağları ve sahilleriyle tanınan ilçesi hangisidir?',
       'Bayburt ve çevresinde kadınların giydiği geleneksel dokuma giysi nedir?',
-      '1928 yılında Arap harflerinin yerine kabul edilen yeni yazı sisteminin genel adı nedir?',
+      'Saklıkent Kanyonu hangi iki ilin sınırında yer alır?',
       'Kırklareli\'nin Vize ilçesi çevresinde üretilen meşhur üzüm çeşidi nedir?',
       'Karadeniz\'in tarihî taş köprüleriyle tanınan Artvin ilçesi hangisidir?',
       'Osmanlı\'nın ünlü mimarı Mimar Sinan\'ın doğduğu şehir hangisidir?',
