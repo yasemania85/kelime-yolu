@@ -864,4 +864,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '16. Bölüm',
+    kelimeler: [
+      'TANGANİKA', 'KARAIN', 'OLİMPİYA', 'PAYİTAHT', 'MEDDAH',
+      'PORTOLAN', 'TROMBOSİT', 'MİKROFON', 'AVANOS', 'DOKUMA',
+      'YÖRÜNGE', 'KATİP', 'İTİRAZ', 'TEMPO', 'NEKTAR',
+      'KEÇE', 'PROTOKOL', 'REPLİKA', 'LAGÜN', 'AVUSTRALYA',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Afrika’daki Tanganika Gölü hangi iki ülkenin sınırları arasında yer alır?',
+      'Antalya yakınlarında bulunan, tarih öncesi kalıntılarıyla tanınan mağara hangisidir?',
+      'Antik Yunan’da ilk Olimpiyat Oyunlarının düzenlendiği kutsal alan neresidir?',
+      'Bir devletin hükümdarının veya yönetiminin bulunduğu başkent ya da merkez için kullanılan tarihî kelime nedir?',
+      'Geleneksel Türk halk tiyatrosunda hikâyeler anlatıp taklitler yapan sanatçıya ne denir?',
+      'Akdeniz’de kullanılan eski deniz haritalarına verilen ad nedir?',
+      'Kanın pıhtılaşmasında görev alan hücre parçacıkları nedir?',
+      'Ses dalgalarını elektrik sinyaline dönüştüren cihaz nedir?',
+      'Türkiye’de çömlekçilik geleneğiyle tanınan Nevşehir ilçesi hangisidir?',
+      'İpliklerin birbirinin altından ve üstünden geçirilmesiyle kumaş oluşturma işlemine ne denir?',
+      'Bir gök cisminin başka bir gök cisminin çevresinde izlediği yola ne denir?',
+      'Resmî yazışmaları hazırlayan veya yazı işlerini yürüten görevliye ne denir?',
+      'Bir kararın veya duruma karşı çıkıp kabul etmediğini bildirmeye ne denir?',
+      'Müzik eserinin çalınma hızına ne denir?',
+      'Arıların bal yapmak için çiçeklerden topladığı tatlı sıvıya ne denir?',
+      'Koyun yününden elde edilen, dokunmamış geleneksel malzeme nedir?',
+      'Bilgisayarların veya ağ cihazlarının iletişim kurallarını belirleyen standartlar bütününe ne denir?',
+      'Bir sanat eserinin veya nesnenin aslına benzetilerek yapılmış kopyasına ne denir?',
+      'Denizden kıyı kordonu ile ayrılmış sığ su alanına ne denir?',
+      'Dünyanın en büyük mercan resif sistemi hangi ülkede bulunmaktadır?',
+    ],
+  ),
+
 ];
