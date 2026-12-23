@@ -1068,4 +1068,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '22. Bölüm',
+    kelimeler: [
+      'UŞAK', 'BAHRİYE', 'İNSÜLİN', 'DEFLASYON', 'ŞEVKETİBOSTAN',
+      'VOLGA', 'YÜZDE', 'OMURİLİK', 'PERŞEMBE', 'BİLANÇO',
+      'EKO', 'TELKÂRİ', 'LOB', 'EKOSİSTEM', 'NÖTRON',
+      'MÜHÜRDAR', 'İNDİRME', 'SAHNE', 'GİRDİ', 'DENİZLİ',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Türkiye’de Ulubey Kanyonu hangi ilimizde bulunmaktadır?',
+      'Osmanlı Devleti’nde denizcilik alanında eğitim veren askerî okulun adı nedir?',
+      'İnsan vücudunda kan şekerinin düşürülmesinde görev alan hormon nedir?',
+      'Bir ekonomide mal ve hizmetlerin genel fiyat seviyesinin sürekli düşmesine ne denir?',
+      'Ege mutfağında zeytinyağlı yemek olarak hazırlanan, adıyla bilinen yabani ot hangisidir?',
+      'Avrupa kıtasının en uzun nehri hangisidir?',
+      'Bir bütünün 100 eşit parçaya bölünmesiyle elde edilen oranı ifade eden kavram nedir?',
+      'Beyin ile vücut arasındaki sinir iletilerini taşıyan, omurga kanalı içinde uzanan yapı nedir?',
+      'Türkiye’de Cittaslow unvanına sahip, Ordu iline bağlı sahil ilçesi hangisidir?',
+      'Bir işletmenin belirli tarihteki varlıklarını, borçlarını ve öz kaynaklarını gösteren mali tablo nedir?',
+      'Sesin bir yüzeye çarpıp geri dönmesiyle duyulan kısa tekrarına ne denir?',
+      'İnce metal tellerin bükülüp birleştirilmesiyle yapılan geleneksel süsleme sanatı nedir?',
+      'Teniste topu rakibin üzerinden aşırtarak arka sahaya gönderen vuruşa ne denir?',
+      'Canlıların birbirleriyle ve yaşadıkları çevreyle ilişkilerini kapsayan doğal sistem nedir?',
+      'Atom çekirdeğinde yüksüz olarak bulunan parçacık nedir?',
+      'Osmanlı sarayında padişahın mührünü muhafaza etmekle görevli kişi kimdir?',
+      'İnternet üzerinden bir dosyanın uzak bir kaynaktan kendi cihazına aktarılması işlemine ne denir?',
+      'Tiyatroda oyuncuların performans sergilediği oyun alanına ne denir?',
+      'Üretim sürecinde kullanılan mal veya hizmetlere verilen genel ad nedir?',
+      'Pamukkale travertenlerinin bulunduğu ilimiz hangisidir?',
+    ],
+  ),
+
 ];
