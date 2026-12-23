@@ -1442,4 +1442,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '33. Bölüm',
+    kelimeler: [
+      'SARNIÇ', 'KROM', 'ŞİRAZE', 'FİRKETE', 'KILAVUZ',
+      'KONİK', 'FİRUZE', 'KÜREK', 'MİSKAL', 'KÜTÜK',
+      'KORİDOR', 'KAMERİYE', 'MİRASÇI', 'HASEKİ', 'KARANFİL',
+      'FIRÇA', 'KÖRFEZ', 'SIRÇA', 'SAYVAN', 'KILIF',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Yağmur sularının yer altında biriktirilmesi amacıyla yapılan tarihî su deposuna ne denir?',
+      'Paslanmaz çelik üretiminde kullanılan, atom numarası 24 olan metal element nedir?',
+      'Kitapların sırt kısmında sayfaları bir arada tutan, ciltte kullanılan bölüme ne denir?',
+      'Saçları toplamak veya tutturmak için kullanılan U biçimli metal araca ne denir?',
+      'Bir yolculukta gidilecek yönü gösteren ve yol tarifinde yardımcı olan kişiye ne denir?',
+      'Tabanı daire biçiminde olup tepesi tek noktada birleşen geometrik şekle benzeyen biçim nasıl adlandırılır?',
+      'Mavi veya yeşilimsi mavi rengiyle tanınan, takı yapımında kullanılan değerli taş nedir?',
+      'Küçük tekneleri veya kayıkları hareket ettirmek için kullanılan, ucunda geniş yassı parça bulunan araç nedir?',
+      'Eski dönemlerde ağırlık ölçümünde kullanılan, küçük ve hassas kütle birimi nedir?',
+      'Bir ağacın kesildikten sonra geriye kalan gövde parçasına ne denir?',
+      'Bir binada odaları birbirine bağlayan uzun geçiş alanına ne denir?',
+      'Bahçe veya avlularda gölgelik oluşturmak için yapılan küçük, üstü örtülü oturma yapısına ne denir?',
+      'Bir kişinin kendisinden sonra mal varlığını devralma hakkına sahip olan kimseye ne denir?',
+      'Osmanlı sarayında padişahın gözde eşi veya cariyesine verilen unvan nedir?',
+      'Hoş kokulu, kırmızı çiçekleriyle bilinen ve baharat olarak da kullanılan bitki nedir?',
+      'Bir yüzeye boya sürmek veya temizlik yapmak için kullanılan kıllı araç nedir?',
+      'Denizin karaya doğru sokularak oluşturduğu geniş su alanına ne denir?',
+      'Eski Türkçede cam anlamında kullanılan sözcük nedir?',
+      'Geleneksel mimaride avlu veya yapı önünde gölgelik sağlayan örtülü bölüme ne denir?',
+      'Cam veya porselen gibi kırılgan eşyaların korunması için kullanılan, içi yumuşak malzemeyle kaplı koruyucu parçaya ne denir?',
+    ],
+  ),
+
 ];
