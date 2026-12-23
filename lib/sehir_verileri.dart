@@ -1408,4 +1408,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '32. Bölüm',
+    kelimeler: [
+      'AKİK', 'KABOTAJ', 'KÜMBET', 'NİŞASTA', 'KARİNA',
+      'MAYOZ', 'PİSTON', 'MÜZE', 'KONİ', 'PERVANE',
+      'SİLİKA', 'TİMSAH', 'AKORT', 'MORS', 'DİZEL',
+      'SÜTUN', 'KALAMAR', 'LİG', 'KAPİTAL', 'MİMARİ',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Yarı değerli taşlardan biri olan, genellikle kırmızımsı kahverengi tonlarda bulunan kuvars türü nedir?',
+      'Bir geminin kıyı sularında veya aynı ülkenin limanları arasında yük ve yolcu taşıma faaliyetine ne denir?',
+      'Osmanlı ve Selçuklu mimarisinde kubbeli, küçük türbe veya anıt yapı türü nedir?',
+      'Bitkilerin depo besin maddesi olarak kullandığı, patates ve tahıllarda bulunan karbonhidrat nedir?',
+      'Bir deniz aracının su altında kalan ön-arka doğrultudaki ana gövde bölümüne ne denir?',
+      'Hücre bölünmesinde üreme hücrelerinin oluşmasını sağlayan bölünme türü nedir?',
+      'Motorlarda yakıtın yanmasıyla hareket sağlayan silindir içindeki hareketli parçaya ne denir?',
+      'Tarihî veya sanatsal eserlerin korunarak sergilendiği kuruma ne denir?',
+      'Geometrik olarak tabanı daire, tepesi tek noktadan oluşan cisim nedir?',
+      'Bir geminin veya uçağın yönünü belirlemeye yardımcı olan, rüzgârla dönen kanatlı mekanizma nedir?',
+      'Silisyum ve oksijenden oluşan, cam ve seramik üretiminde kullanılan mineral ailesi nedir?',
+      'Afrika’da yaşayan, güçlü çenesi ve yarı sucul yaşamıyla tanınan büyük sürüngen nedir?',
+      'Bir müzik eserinde çalgıların seslerini doğru frekans ve uyuma getirme işlemine ne denir?',
+      'Eski dönemlerde mesajların elektrik sinyalleriyle iletilmesini sağlayan iletişim kodu nedir?',
+      'Sıkıştırılarak ateşlenen yakıtla çalışan içten yanmalı motor türü nedir?',
+      'Bir yapının üst bölümünü taşıyan, genellikle taş veya tuğladan yapılan dikey mimari elemana ne denir?',
+      'Denizlerde yaşayan, uzun gövdeli ve kolları bulunan yenilebilir kafadan bacaklı canlı nedir?',
+      'Bir spor dalında farklı takımların sezon boyunca karşılaştığı organizasyona ne denir?',
+      'Bir kurumun veya şirketin sermayesini ve ekonomik varlıklarını ifade eden kavram nedir?',
+      'Bir yapının tasarımını, biçimini ve yapı sanatına ilişkin özelliklerini ifade eden kavram nedir?',
+    ],
+  ),
+
 ];
