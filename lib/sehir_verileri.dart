@@ -1482,7 +1482,7 @@ sorular: [
     kelimeler: [
       'ÇENGEL', 'MANGAL', 'KÜVET', 'BİLEZİK', 'PERVAZ',
       'KILÇIK', 'MİSKET', 'ÇAKIL', 'FİNCAN', 'KAMÇI',
-      'KÖŞK', 'SANDAL', 'KARTUŞ', 'ÇUHADAR', 'KÖMÜR',
+      'KÖŞK', 'SANDAL', 'KARTUŞ', 'AŞÇIBAŞI', 'KÖMÜR',
       'KAVUN', 'ŞİMŞEK', 'YELPAZE', 'KAYIŞ', 'SÜSEN',
     ],
     ekKelimeler: [],
@@ -1500,7 +1500,7 @@ sorular: [
       'Genellikle bahçe veya koruluk içinde yapılan, tek ya da iki katlı, gösterişli küçük yapı nedir?',
       'Kıyı sularında kullanılan, genellikle kürekle hareket ettirilen küçük tekne türü nedir?',
       'Yazıcı ve fotokopi makinelerinde kullanılan, toner veya mürekkep barındıran değiştirilebilir hazneye ne denir?',
-      'Osmanlı sarayında padişahın giysi ve dış giyim işlerinde hizmet eden görevliye ne denirdi?',
+      'Osmanlı döneminde saray mutfağında yemeklerin hazırlanmasından sorumlu baş aşçıya ne denirdi?',
       'Yer altından çıkarılan, yakıt ve ısınma amacıyla kullanılan siyah renkli fosil yakıt nedir?',
       'Yaz aylarında yetişen, yeşil veya sarı kabuklu, tatlı ve sulu bir meyve nedir?',
       'Bulutlar arasında elektrik boşalması sırasında görülen parlak ışığa ne denir?',
