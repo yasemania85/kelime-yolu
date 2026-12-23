@@ -1238,4 +1238,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '27. Bölüm',
+    kelimeler: [
+      'SİCİLYA', 'TUNUS', 'CENOVA', 'HİPOTEZ', 'ENTROPİ',
+      'PRİZMA', 'DOPPLER', 'GÖLGE', 'KİLERCİ', 'FOTOSFER',
+      'KAKTÜS', 'LAVANTA', 'KİMYAGER', 'MİNYATÜR', 'BALE',
+      'SENFONİ', 'PİKTOGRAM', 'SÖZLEŞME', 'ANONİM', 'ISTAKOZ',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Akdeniz’in en büyük adası hangisidir?',
+      'Kuzey Afrika’da bulunan ve başkenti Tunus olan ülke hangisidir?',
+      'İtalya’nın önemli tarihî liman şehirlerinden biri hangisidir?',
+      'Bilimsel araştırmalarda doğruluğu deney ve gözlemlerle sınanan önerme nedir?',
+      'Termodinamikte enerjinin yayılması ve düzensizlikle ilişkilendirilen fiziksel büyüklük nedir?',
+      'Beyaz ışığı farklı renklere ayırabilen üçgen biçimli saydam optik cisim nedir?',
+      'Kaynak ile gözlemci arasındaki hareket nedeniyle dalga frekansının değişmesi olayına ne denir?',
+      'Bir cismin ışığı geçirmeyip arkasında karanlık bölge oluşturmasıyla ortaya çıkan görüntü nedir?',
+      'Osmanlı sarayında yiyeceklerin ve kilerin düzeninden sorumlu görevliye ne denirdi?',
+      'Güneş’in ışık yaydığı ve Dünya’dan görülebilen dış yüzey tabakası nedir?',
+      'Gövdesinde su depolayabilen, dikenli yapısıyla bilinen bitki türü nedir?',
+      'Mor çiçekleri ve hoş kokusuyla bilinen, kozmetik ve parfüm üretiminde kullanılan bitki nedir?',
+      'Kimya bilimi alanında çalışan uzman kişiye ne denir?',
+      'Osmanlı ve İslam sanatında küçük boyutlu, ayrıntılı resimlerle yapılan geleneksel sanat nedir?',
+      'Müzik eşliğinde belirli teknik ve figürlerle yapılan sahne dansı nedir?',
+      'Birden fazla müzik bölümünden oluşan, genellikle orkestra için bestelenen büyük ölçekli eser nedir?',
+      'Bilgi veya kavramları basit ve anlaşılır bir görsel sembolle ifade eden işaret nedir?',
+      'Tarafların karşılıklı hak ve yükümlülüklerini belirleyen yazılı anlaşmaya ne denir?',
+      'Yazarı veya bestecisi bilinmeyen eserlere verilen ad nedir?',
+      'Denizlerde yaşayan, sert kabuklu ve büyük kıskaçları bulunan deniz canlısı nedir?',
+    ],
+  ),
+
 ];
