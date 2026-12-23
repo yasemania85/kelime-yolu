@@ -1374,4 +1374,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '31. Bölüm',
+    kelimeler: [
+      'HALİÇ', 'DESİBEL', 'STOMA', 'İRTİFA', 'İMBAT',
+      'İSTİRİDYE', 'KÜNK', 'AÇIÖLÇER', 'KÜLÜNK', 'KOLCU',
+      'KIVILCIM', 'MİHENK', 'TENEKE', 'KARST', 'MİKROÇİP',
+      'DÖNENCE', 'İZOHİPS', 'SÜLFÜR', 'SİFON', 'FİLİGRAN',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Denizin karanın içine doğru sokulduğu, genellikle akarsu ağızlarında oluşan geniş su girintisine ne denir?',
+      'Ses şiddeti seviyesini ölçmek için kullanılan birim nedir?',
+      'Bitki yapraklarında gaz alışverişini ve su buharı çıkışını sağlayan küçük gözeneklere ne denir?',
+      'Deniz seviyesine göre bir noktanın yüksekliğini ifade eden kavram nedir?',
+      'Ege kıyılarında özellikle yaz aylarında denizden karaya doğru esen serin rüzgârın adı nedir?',
+      'Denizlerde yaşayan, iki parçalı sert kabuğa sahip yenilebilir yumuşakça nedir?',
+      'Geleneksel yapılarda suyun taşınması için kullanılan, pişmiş topraktan yapılmış boruya ne denir?',
+      'Açıları ölçmek ve çizmek için kullanılan yarım daire biçimindeki matematik aracı nedir?',
+      'Taş ve madenleri kırmak veya parçalamak için kullanılan geleneksel ağır kazma türü nedir?',
+      'Osmanlı döneminde çarşı ve pazarlarda düzeni sağlamak ve denetim yapmakla görevli kişiye ne denirdi?',
+      'Yanma sırasında ortaya çıkan küçük, parlak ve sıcak parçacığa ne denir?',
+      'Altın ve değerli metallerin saflığını sınamak için kullanılan mihenk taşından adını alan ölçüt nedir?',
+      'İnce sac levhadan üretilen, genellikle kap ve kutu yapımında kullanılan metal malzeme nedir?',
+      'Kireç taşlarının yer altı ve yer üstü sularıyla çözünmesi sonucunda oluşan arazi şekillerine ne denir?',
+      'Elektronik cihazlarda işlem ve veri depolama görevlerinde kullanılan çok küçük yarı iletken devreye ne denir?',
+      'Dünya üzerinde Güneş ışınlarının yıl içinde dik açıyla gelebildiği en kuzey ve güney sınırlarını belirleyen hayalî çizgilere ne denir?',
+      'Haritalarda deniz seviyesine göre aynı yükseltideki noktaları birleştiren eğri çizgiye ne denir?',
+      'Kimyada kükürt adıyla da bilinen, sembolü S olan element nedir?',
+      'Sıvıların basınç farkından yararlanılarak bir kaptan başka bir kaba aktarılmasını sağlayan düzenek nedir?',
+      'İnce metal tellerin bükülüp kıvrılarak zarif takı ve süs eşyaları oluşturulması tekniğine ne denir?',
+    ],
+  ),
+
 ];
