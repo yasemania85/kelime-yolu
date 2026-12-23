@@ -1340,4 +1340,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '30. Bölüm',
+    kelimeler: [
+      'ARKEOPARK', 'SAÇILMA', 'GALVANİZ', 'KORAL', 'BOĞUM',
+      'SÜZGEÇ', 'AMFİ', 'BASINÇ', 'TABLET', 'SÜRGÜN',
+      'POLİFONİ', 'OVERLOK', 'OMURGA', 'GENLEŞME', 'İSTİNSAH',
+      'KATALİTİK', 'EKSEN', 'MACUN', 'ŞABLON', 'DENGE',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Bir ülkenin veya şehrin tarihî ve kültürel eserlerini koruma amacıyla oluşturulan açık hava sergileme alanına ne denir?',
+      'Işığın, küçük parçacıklarla etkileşerek farklı yönlere dağılması olayına ne denir?',
+      'Bir yüzeyin üzerine ince metal tabakası kaplanması işlemine ne denir?',
+      'Denizlerde yaşayan, sert dış iskeletli ve resiflerin oluşumunda rol oynayan canlı topluluğuna ne denir?',
+      'Deniz seviyesinden yüksekte, iki dağ arasındaki alçak geçide ne denir?',
+      'Bir sıvıyı katı parçacıklardan ayırmak için kullanılan gözenekli araç nedir?',
+      'Antik Yunan tiyatrolarında seyircilerin oturduğu, basamaklı yarım daire biçimindeki bölüme ne denir?',
+      'Bir cismin yüzeyine uygulanan kuvvetin birim alana düşen miktarına ne denir?',
+      'Eski çağlarda yazı yazmak ve hesap yapmak için kullanılan, üzerine işaret kazınabilen küçük taş veya kil levhaya ne denir?',
+      'Bitkide gövde veya kökten çıkan yeni dal ya da filiz nedir?',
+      'Bir müzik eserinde aynı anda birden fazla bağımsız ezginin duyulmasına dayanan müzik dokusu nedir?',
+      'Kumaş kenarlarını kesip dikerek sökülmeye karşı koruyan dikiş işlemi nedir?',
+      'Bir geminin boydan boya uzanan ve yapısal dayanıklılığını sağlayan temel alt taşıyıcı bölümüne ne denir?',
+      'Bir maddenin ısı etkisiyle hacminin artmasına ne denir?',
+      'Bir eserin el yazısıyla yeniden kopyalanması işlemine ne denir?',
+      'Otomobil egzozunda zararlı gazları daha az zararlı maddelere dönüştüren parçanın adı nedir?',
+      'Bir cismin dönme hareketinin çevresinde gerçekleştiği hayalî doğruya ne denir?',
+      'Yüzeydeki çatlak ve boşlukları doldurmak için kullanılan yoğun kıvamlı malzeme nedir?',
+      'Bir deseni belirli biçimde çoğaltmak için kesilerek hazırlanmış, boya aktarımında kullanılan araç nedir?',
+      'Bir sistemde farklı unsurların uyumlu ve dengeli durumda olmasına ne denir?',
+    ],
+  ),
+
 ];
