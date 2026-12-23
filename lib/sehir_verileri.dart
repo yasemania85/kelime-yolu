@@ -796,4 +796,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '14. Bölüm',
+    kelimeler: [
+      'ALPARSLAN', 'VAHDETTİN', 'NİL', 'ALYUVAR', 'FELLAH',
+      'KIZILIRMAK', 'DEMİR', 'ONBİR', '1923', 'JÜPİTER',
+      'KUZEY', 'SAFİYEALİ', 'FOTOSENTEZ', 'TOKYO', 'AĞZIYUMUK',
+      'ONALTI', 'AY', 'AMPERMETRE', 'GELİBOLU', 'SIFIR',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Malazgirt Savaşı\'nda Selçuklu ordusunun hükümdarı kimdi?',
+      'Osmanlı Devleti\'nin son padişahı kimdir?',
+      'Afrika\'nın en uzun nehri hangisidir?',
+      'Vücudumuzda oksijen taşıyan kan hücrelerine ne denir?',
+      'Hatay\'ın baharatlı, etli ve bulgurlu yöresel köftesi nedir?',
+      'Türkiye\'nin en uzun nehri hangisidir?',
+      'Kimyasal sembolü Fe olan element hangisidir?',
+      'Bir futbol takımında sahada kaç oyuncu bulunur?',
+      'Türkiye Cumhuriyeti hangi yıl ilan edilmiştir?',
+      'Güneş Sistemi\'nin en büyük gezegeni hangisidir?',
+      'Kutup Yıldızı hangi yönü gösterir?',
+      'Türkiye\'nin ilk kadın doktoru kimdir?',
+      'Bitkilerin güneş ışığıyla besin üretmesine ne denir?',
+      'Japonya\'nın başkenti neresidir?',
+      'Afyonkarahisar\'ın haşhaş ezmesiyle hazırlanan hamur işi nedir?',
+      'Satrançta oyunun başında her oyuncunun kaç taşı vardır?',
+      'Dünya\'nın doğal uydusu hangisidir?',
+      'Elektrik akımını ölçen cihazın adı nedir?',
+      'Çanakkale Boğazı\'nın Avrupa yakasındaki tarihi kent hangisidir?',
+      'Suyun donma sıcaklığı kaç santigrat derecedir?',
+    ],
+  ),
+
 ];
