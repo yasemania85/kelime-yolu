@@ -1102,4 +1102,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '23. Bölüm',
+    kelimeler: [
+      'KÜTAHYA', 'ÜRDÜN', 'KAPAKÇIK', 'OHM', 'TULUM',
+      'SİNGAPUR', 'KÜP', 'LİZOZOM', 'SAFRAN', 'REHİN',
+      'BAROMETRE', 'TEZHİP', 'BADMİNTON', 'SÜRÜNGEN', 'ELEKTRON',
+      'MÜTEVELLİ', 'TARAYICI', 'PERDE', 'BÜTÇE', 'FİNLANDİYA',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Antik Aizanoi kentindeki Zeus Tapınağı hangi ilimizde bulunmaktadır?',
+      'Dünyaca ünlü antik Petra kenti hangi ülkededir?',
+      'Kalpte kanın geriye kaçmasını önleyen yapılara ne denir?',
+      'Elektriksel direncin uluslararası birim sistemi içindeki ölçü birimi nedir?',
+      'Karadeniz bölgesinde tulum adıyla bilinen, nefesle çalınan geleneksel çalgı nedir?',
+      'Güneydoğu Asya’da bulunan ada şehir devleti hangisidir?',
+      'Altı eşit kare yüzü bulunan geometrik cisim nedir?',
+      'Hücre içinde atık maddelerin parçalanmasında görevli organel nedir?',
+      'Karabük’ün adıyla özdeşleşen, değerli baharat olarak kullanılan bitki hangisidir?',
+      'Bir borcun karşılığında taşınır bir malın güvence olarak verilmesine ne denir?',
+      'Atmosfer basıncını ölçen meteoroloji cihazı nedir?',
+      'Kitap ve levhaların altın yaldızlı motiflerle süslenmesi sanatına ne denir?',
+      'Raket ve tüylü topla oynanan olimpik spor dalı nedir?',
+      'Vücut sıcaklıkları çevre sıcaklığına bağlı değişen omurgalı hayvanların genel adı nedir?',
+      'Atom çekirdeğinin çevresinde bulunan negatif yüklü parçacık nedir?',
+      'Osmanlı döneminde vakıfların yönetiminden sorumlu kişiye ne denirdi?',
+      'İnternet sayfalarını görüntülemek için kullanılan yazılıma ne denir?',
+      'Tiyatro sahnesini izleyiciden ayıran kumaş bölüme ne denir?',
+      'Bir devletin belirli dönem için gelir ve giderlerini gösteren mali plana ne denir?',
+      'Kuzey Avrupa’da eğitim sistemi ve binlerce gölüyle tanınan ülke hangisidir?',
+    ],
+  ),
+
 ];
