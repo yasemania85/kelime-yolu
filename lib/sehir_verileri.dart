@@ -898,4 +898,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '17. Bölüm',
+    kelimeler: [
+      'BEYŞEHİR', 'NİŞANCI', 'BREZİLYA', 'DONMA', 'CURA',
+      'KOLEZYUM', 'BAĞIRSAK', 'AZOT', 'BAYKAL', 'BİSİKLET',
+      'BEYİN', 'TERZİBAŞI', 'CİRİT', 'ARMONİ', 'YANSIMA',
+      'ÇİMLENME', 'ANAHTAR', 'PLATON', 'YAPTIRIM', 'VENEZUELA',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Türkiye’nin büyük tatlı su göllerinden biri olan göl hangisidir?',
+      'Osmanlı döneminde padişahın tuğrasını çeken ve resmî belgeleri düzenleyen görevli kimdir?',
+      'Dünyanın en büyük yağmur ormanları hangi ülkededir?',
+      'Bir maddenin sıvı hâlden katı hâle geçmesine ne denir?',
+      'Türk halk müziğinde kullanılan küçük boyutlu telli çalgı nedir?',
+      'Antik Roma’da gladyatör dövüşlerinin yapıldığı büyük yapıya ne denir?',
+      'İnsan vücudunda besinlerin emiliminin büyük bölümü hangi organda gerçekleşir?',
+      'Dünya atmosferinde en fazla bulunan gaz hangisidir?',
+      'Dünyanın en derin tatlı su gölü hangisidir?',
+      'İki tekerlekli, insan gücüyle hareket eden ulaşım aracı nedir?',
+      'Beynin düşünme, hafıza ve bilinç gibi işlevlerden sorumlu en büyük bölümü nedir?',
+      'Osmanlı saray mutfağında aşçıların başındaki görevliye ne denirdi?',
+      'Türkiye’de at üzerinde oynanan geleneksel takım sporu nedir?',
+      'Bir müzik eserinde aynı anda duyulan farklı seslerin uyumuna ne denir?',
+      'Işığın bir yüzeye çarpıp geri dönmesi olayına ne denir?',
+      'Bir bitkinin tohumdan yeni bir bitki oluşturma sürecinin başlangıcı nedir?',
+      'Elektrik devresinde akımı açıp kapatmaya yarayan elemana ne denir?',
+      'Antik Yunan filozoflarından Sokrates’in öğrencisi kimdir?',
+      'Bir ülkenin başka bir ülkeye uyguladığı ekonomik veya siyasi kısıtlamaya ne denir?',
+      'Angel Şelalesi hangi ülkede bulunmaktadır?',
+    ],
+  ),
+
 ];
