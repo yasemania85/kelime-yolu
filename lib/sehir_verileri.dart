@@ -1204,4 +1204,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '26. Bölüm',
+    kelimeler: [
+      'HİDROJEN', 'KOROZYON', 'KALDERA', 'MİTOZ', 'İZOTOP',
+      'SÜNEKLİK', 'AKUSTİK', 'KARANTİNA', 'RÖNESANS', 'TİTANİK',
+      'KUMSAL', 'SİLÜET', 'KABARTMA', 'TEŞVİK', 'DOKTRİN',
+      'SARKAÇ', 'KİNETİK', 'KAVİS', 'POLİMER', 'AHTAPOT',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Evrenin en bol bulunan kimyasal elementi hangisidir?',
+      'Metallerin çevresel etkiler nedeniyle zamanla aşınması ve bozulması olayına ne denir?',
+      'Volkanın tepe kısmında büyük bir çökme sonucunda oluşan geniş çukura ne denir?',
+      'Bir hücrenin kendisiyle aynı genetik özelliklere sahip iki yeni hücre oluşturduğu bölünme nedir?',
+      'Proton sayıları aynı, nötron sayıları farklı olan atomlara ne denir?',
+      'Metallerin ince tel hâline getirilebilme özelliğine ne denir?',
+      'Sesin oluşumunu, yayılmasını ve özelliklerini inceleyen bilim dalı nedir?',
+      'Bulaşıcı hastalıkların yayılmasını önlemek amacıyla kişilerin belirli süre ayrı tutulmasına ne denir?',
+      'Avrupa\'da sanat, bilim ve düşünce alanlarında büyük değişimlerin yaşandığı tarihî dönem nedir?',
+      '1912 yılında ilk seferinde buzdağına çarparak batan ünlü yolcu gemisinin adı nedir?',
+      'Deniz veya göl kıyısında kumların birikmesiyle oluşan kıyı alanına ne denir?',
+      'Bir nesnenin veya kişinin yalnızca dış hatlarının görünmesiyle oluşan görüntüye ne denir?',
+      'Taş, ahşap veya başka bir yüzey üzerinde yükseltilmiş figürlerle oluşturulan sanat tekniği nedir?',
+      'Devletin belirli bir ekonomik faaliyeti desteklemek amacıyla sağladığı mali veya ayni yardıma ne denir?',
+      'Bir düşünce sisteminin veya siyasi yaklaşımın dayandığı temel ilkeler bütününe ne denir?',
+      'Bir noktadan asılıp yer çekimi etkisiyle ileri geri salınan düzeneğe ne denir?',
+      'Hareket hâlindeki cisimlerin sahip olduğu enerji türü nedir?',
+      'Bir çizginin veya yolun düz olmayıp dönerek ilerleyen bölümüne ne denir?',
+      'Çok sayıda küçük molekülün birleşmesiyle oluşan büyük moleküllü kimyasal maddeye ne denir?',
+      'Denizlerde yaşayan, sekiz kolu ve mürekkep kesesi bulunan yumuşakça nedir?',
+    ],
+  ),
+
 ];
