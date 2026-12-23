@@ -1476,4 +1476,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '34. Bölüm',
+    kelimeler: [
+      'ÇENGEL', 'MANGAL', 'KÜVET', 'BİLEZİK', 'PERVAZ',
+      'KILÇIK', 'MİSKET', 'ÇAKIL', 'FİNCAN', 'KAMÇI',
+      'KÖŞK', 'SANDAL', 'KARTUŞ', 'ÇUHADAR', 'KÖMÜR',
+      'KAVUN', 'ŞİMŞEK', 'YELPAZE', 'KAYIŞ', 'SÜSEN',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Bir şeyi asmak veya tutturmak için kullanılan, ucu kıvrık metal parçaya ne denir?',
+      'Açık havada yemek pişirmek veya ısınmak için kullanılan, kömür ya da odun yakılan araç nedir?',
+      'Banyo yapmak için kullanılan, içine su doldurulan sabit yıkanma teknesine ne denir?',
+      'Bileğe takılan, genellikle metal veya değerli taşlardan yapılan takı nedir?',
+      'Kapı ve pencere kenarlarını örten, duvarla doğrama arasındaki birleşimi kapatan ince parçaya ne denir?',
+      'Balıkların etinde bulunan ince ve sert kemiksi parçaya ne denir?',
+      'Çocukların oyun oynarken kullandığı, cam veya taş malzemeden yapılan küçük yuvarlak oyun taşına ne denir?',
+      'Taş parçalarının doğal yollarla ufalanmasıyla oluşan küçük, yuvarlak taneli malzeme nedir?',
+      'Çay veya kahve içmek için kullanılan, kulplu ve küçük hacimli kap nedir?',
+      'Hayvanları yönlendirmek veya kontrol etmek için kullanılan, ucunda kayış bulunan araç nedir?',
+      'Genellikle bahçe veya koruluk içinde yapılan, tek ya da iki katlı, gösterişli küçük yapı nedir?',
+      'Kıyı sularında kullanılan, genellikle kürekle hareket ettirilen küçük tekne türü nedir?',
+      'Yazıcı ve fotokopi makinelerinde kullanılan, toner veya mürekkep barındıran değiştirilebilir hazneye ne denir?',
+      'Osmanlı sarayında padişahın giysi ve dış giyim işlerinde hizmet eden görevliye ne denirdi?',
+      'Yer altından çıkarılan, yakıt ve ısınma amacıyla kullanılan siyah renkli fosil yakıt nedir?',
+      'Yaz aylarında yetişen, yeşil veya sarı kabuklu, tatlı ve sulu bir meyve nedir?',
+      'Bulutlar arasında elektrik boşalması sırasında görülen parlak ışığa ne denir?',
+      'Sıcak havalarda serinlemek için elle sallanan, açılıp kapanabilen eşya nedir?',
+      'Saat, makine veya çeşitli eşyaları bağlamak için kullanılan sağlam ve esnek şeride ne denir?',
+      'Kılıç biçimli yaprakları ve gösterişli çiçekleriyle bilinen süs bitkisi nedir?',
+    ],
+  ),
+
 ];
