@@ -1034,4 +1034,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '21. Bölüm',
+    kelimeler: [
+      'TOKAT', 'KARLOFÇA', 'KULAK', 'RESESYON', 'MIHLAMA',
+      'MARIANA', 'YARIÇAP', 'RİBOZOM', 'SAVUR', 'CİRO',
+      'SİSMOMETRE', 'FAYANS', 'SMAÇ', 'GÖÇ', 'PROTON',
+      'SIRKATİBİ', 'DNS', 'DİYALOG', 'EROZYON', 'İZLANDA',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Türkiye’nin en büyük doğal mağaralarından biri olan Ballıca Mağarası hangi ilimizdedir?',
+      '1699 yılında Osmanlı Devleti ile Avrupa devletleri arasında imzalanan ve Osmanlı’nın büyük toprak kayıpları yaşadığı antlaşma hangisidir?',
+      'İnsan vücudunda işitme ve denge duyusundan sorumlu organ hangisidir?',
+      'Ekonomik faaliyetlerin yavaşladığı, üretim ve ticaretin gerilediği döneme ne denir?',
+      'Mısır unu ve peynirle hazırlanan geleneksel Karadeniz yemeği nedir?',
+      'Dünyanın en derin okyanus çukuru hangisidir?',
+      'Bir dairenin merkezinden çevresine uzanan doğru parçasına ne denir?',
+      'Hücrede protein üretiminden sorumlu küçük yapılar nelerdir?',
+      'Mardin’de tarihi taş evleriyle tanınan ilçelerden biri hangisidir?',
+      'Bir işletmenin mal ve hizmet satışlarından elde ettiği toplam gelire ne denir?',
+      'Deprem dalgalarını kaydeden ve ölçen cihaz nedir?',
+      'Sırlı ve genellikle süslemeli seramik kaplama malzemesine ne denir?',
+      'Basketbolda oyuncunun topu potaya yukarıdan bastırarak sayı yapmasına ne denir?',
+      'Hayvanların mevsimlere göre bir bölgeden başka bir bölgeye toplu hareketine ne denir?',
+      'Atom çekirdeğinde pozitif elektrik yükü taşıyan parçacık nedir?',
+      'Osmanlı sarayında padişahın gizli yazışmalarını yürüten görevliye ne denirdi?',
+      'Alan adlarını IP adreslerine dönüştüren internet sistemi hangi kısaltmayla bilinir?',
+      'Bir tiyatro eserinde karakterlerin karşılıklı konuşmasına ne denir?',
+      'Toprağın su ve rüzgâr etkisiyle aşınıp taşınmasına ne denir?',
+      'Kuzey ışıklarının görülebildiği ve volkanik faaliyetleriyle tanınan ada ülkesi hangisidir?',
+    ],
+  ),
+
 ];
