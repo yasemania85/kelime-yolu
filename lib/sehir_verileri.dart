@@ -932,4 +932,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '18. Bölüm',
+    kelimeler: [
+      'AKSARAY', 'İMROZ', 'NEFRON', 'SATIŞ', 'FASIL',
+      'ARAPÇÖLÜ', 'YÜZSEKSEN', 'SEPETÇİK', 'ADIYAMAN', 'PARİTE',
+      'ÖNBELLEK', 'KİRGAMİ', 'PASLAŞMA', 'PLATO', 'ADAPTASYON',
+      'MUHTESİP', 'PAKETLEME', 'KEMAN', 'DAĞITIM', 'GECEGÜNDÜZ',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Türkiye’de peri bacalarıyla ünlü Ihlara Vadisi hangi ilimizdedir?',
+      'Osmanlı Devleti’nin ilk deniz savaşının yapıldığı ada hangisidir?',
+      'İnsan vücudunda kanı süzerek idrar oluşumunda görev alan böbrek birimi nedir?',
+      'Bir ülkenin başka ülkelere sattığı ürün ve hizmetlere ne denir?',
+      'Osmanlı döneminde padişahın huzurunda sunulan müzik topluluğu ve eserler bütününe ne ad verilirdi?',
+      'Dünyanın en büyük sıcak çölü hangisidir?',
+      'Bir üçgenin iç açılarının toplamı kaç derecedir?',
+      'Arıların çiçeklerden topladığı polenleri arka bacaklarında taşıdığı yapıya ne denir?',
+      'Nemrut Dağı’ndaki dev heykeller hangi ilimizin sınırları içerisindedir?',
+      'Bir ülkenin para biriminin başka para birimleri karşısındaki değişim oranına ne denir?',
+      'Bilgisayarda sık kullanılan verilere hızlı erişim için kullanılan geçici bellek türü nedir?',
+      'Kâğıt katlama sanatının Japonya dışındaki farklı bir türüne verilen ad nedir?',
+      'Bir futbol maçında topun takım arkadaşına aktarılmasına ne denir?',
+      'Deniz seviyesinden yüksekte bulunan geniş ve düz arazi şekline ne denir?',
+      'Bir canlının çevresine uyum sağlamasını kolaylaştıran kalıtsal özelliğe ne denir?',
+      'Osmanlı döneminde çarşı ve pazarlarda esnafı denetleyen görevli kimdir?',
+      'Bilgisayar ağlarında iletilen veri birimlerine genel olarak ne denir?',
+      'Yayla çalınan telli müzik aleti nedir?',
+      'Ürünlerin üreticiden tüketiciye ulaştırılması sürecine ne denir?',
+      'Dünya’nın kendi ekseni etrafındaki dönüşü sonucunda oluşan günlük döngü nedir?',
+    ],
+  ),
+
 ];
