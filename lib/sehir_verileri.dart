@@ -1170,4 +1170,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '25. Bölüm',
+    kelimeler: [
+      'EFES', 'MARMARİS', 'HİTİT', 'SARDES', 'KARAKUM',
+      'FİYORD', 'KATALİZÖR', 'KÜTLE', 'MİNERAL', 'BİYOM',
+      'KONÇERTO', 'KANTAT', 'KAMUFLAJ', 'KARİKATÜR', 'MÜZAKERE',
+      'SERMAYE', 'MÜŞTERİ', 'GİŞE', 'FOÇA', 'METEOROLOJİ',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Antik Çağ\'da Artemis Tapınağı ile tanınan, İzmir\'in Selçuk ilçesindeki antik kent hangisidir?',
+      'Muğla\'da yat turizmi ve doğal koylarıyla tanınan ilçe hangisidir?',
+      'Anadolu\'da başkent Hattuşa olan eski uygarlık hangisidir?',
+      'Lidya Krallığı\'nın önemli merkezlerinden biri olan ve Manisa Salihli yakınlarında bulunan antik kent hangisidir?',
+      'Türkmenistan\'da geniş bir alanı kaplayan çölün adı nedir?',
+      'Buzulların aşındırmasıyla oluşan, denizin kara içine sokulduğu dar ve derin kıyı vadisine ne denir?',
+      'Kimyasal tepkimenin hızını artırırken tepkime sonunda harcanmadan kalan maddeye ne denir?',
+      'Bir cismin madde miktarını ifade eden fiziksel büyüklük nedir?',
+      'Doğada bulunan, belirli kimyasal bileşime ve kristal yapıya sahip inorganik maddeye ne denir?',
+      'Belirli iklim ve bitki örtüsü özellikleriyle tanımlanan geniş doğal yaşam alanına ne denir?',
+      'Bir solistin orkestra eşliğinde çaldığı veya söylediği, genellikle birden fazla bölümden oluşan müzik eseri nedir?',
+      'Koro ve solistlerin seslendirdiği, çoğunlukla dinî veya törensel konulu çok bölümlü müzik eseri nedir?',
+      'Kişi veya araçların çevreleriyle görsel olarak uyum sağlayarak fark edilmelerini zorlaştıran yönteme ne denir?',
+      'Bir kişiyi veya olayı abartılı çizgilerle mizahi biçimde anlatan resim türü nedir?',
+      'Tarafların bir konu üzerinde karşılıklı görüş alışverişi yaparak anlaşmaya çalışmasına ne denir?',
+      'Bir işletmenin faaliyetlerini sürdürmek ve yatırım yapmak için kullandığı para ve varlıkların toplamına ne denir?',
+      'Bir işletmeden mal veya hizmet satın alan kişiye ne denir?',
+      'Tiyatro, sinema veya gösteri biletlerinin satıldığı yere ne denir?',
+      'Osmanlı döneminde önemli bir deniz ticaret merkezi olan, tarihi limanı ve taş evleriyle tanınan Ege ilçesi hangisidir?',
+      'Atmosfer olaylarını ve hava durumunu inceleyen bilim dalı nedir?',
+    ],
+  ),
+
 ];
