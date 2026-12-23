@@ -1136,4 +1136,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '24. Bölüm',
+    kelimeler: [
+      'ÇILDIR', 'ÜÇÜNCÜAHMET', 'LÖKOSİT', 'REEKSPORT', 'KETE',
+      'PANTANAL', 'ÇAP', 'MİTOKONDRİ', 'DARGEÇİT', 'PAZARLAMA',
+      'BAROGRAF', 'KÖSELE', 'ONİKİDEN', 'MUTASYON', 'VOLT',
+      'HAZİNDAR', 'DERLEYİCİ', 'PRELÜD', 'RÜSUM', 'HAZAR',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Doğu Anadolu Bölgesi’nde Ardahan ve Kars illeri arasında bulunan göl hangisidir?',
+      'Osmanlı Devleti’nde Avrupa’ya geçici elçi gönderen padişah kimdir?',
+      'Bağışıklık sisteminde görev alan beyaz kan hücrelerine ne denir?',
+      'Bir ülkeden alınan malın başka bir ülkeye yeniden satılması işlemine ne denir?',
+      'Doğu Anadolu’da yapılan, ince hamur ve iç harçla hazırlanan geleneksel yiyecek nedir?',
+      'Dünyanın en büyük tropikal sulak alanlarından biri olan Pantanal hangi doğal bölgede bulunur?',
+      'Bir çemberin merkezinden geçen ve çemberin iki noktasını birleştiren doğru parçası nedir?',
+      'Hücrede enerji üretiminden sorumlu organel nedir?',
+      'Mardin’de tarihi taş evleriyle tanınan ilçelerden biri hangisidir?',
+      'Bir işletmenin ürün ve hizmetlerini tanıtıp müşterilere ulaştırmak için yürüttüğü faaliyetlerin tümüne ne denir?',
+      'Atmosfer basıncının zaman içindeki değişimini sürekli kaydeden cihaz nedir?',
+      'Deri yüzeyini işleyerek dayanıklı hâle getirmede kullanılan malzeme nedir?',
+      'Atıcılıkta hedefin en yüksek puanlı merkezine yapılan isabetli atış nasıl ifade edilir?',
+      'Bir canlının genetik yapısında meydana gelen kalıcı değişikliğe ne denir?',
+      'Elektrik devresinde iki nokta arasındaki potansiyel farkın birimi nedir?',
+      'Osmanlı sarayında hazineyi korumakla görevli kişi kimdir?',
+      'Bir programın kaynak kodunu başka bir dile veya makine koduna dönüştüren yazılım nedir?',
+      'Bir müzik eserinin başlangıcında çalınan kısa giriş bölümüne ne denir?',
+      'Devletin vatandaşlardan ve işletmelerden zorunlu olarak topladığı kamu gelirleri için kullanılan eski terim nedir?',
+      'Dünyanın en büyük iç denizi olarak kabul edilen su kütlesi hangisidir?',
+    ],
+  ),
+
 ];
