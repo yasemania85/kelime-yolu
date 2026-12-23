@@ -1000,4 +1000,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '20. Bölüm',
+    kelimeler: [
+      'KAPADOKYA', 'FAS', 'KARACİĞER', 'İSTİHDAM', 'TARHANA',
+      'BOLİVYA', 'ASAL', 'TROPOSFER', 'SAFRANBOLU', 'İPOTEK',
+      'KUVARS', 'HATTAT', 'RALLİ', 'AMFİBİ', 'YOĞUNLUK',
+      'MÜEZZİN', 'MODEM', 'SONAT', 'ENDEKS', 'ASYA',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Türkiye’de peri bacaları ve yer altı şehirleriyle tanınan tarihi bölge hangisidir?',
+      'Dünyanın en eski üniversitelerinden biri kabul edilen El-Karaviyyin Üniversitesi hangi ülkededir?',
+      'İnsan vücudunda safra sıvısını üreten organ hangisidir?',
+      'Bir ülkede çalışan veya çalışmak isteyen insanların ekonomik faaliyetlere katılmasına ne denir?',
+      'Buğday unu, yoğurt ve çeşitli malzemelerle hazırlanan, kurutularak saklanan geleneksel Türk yiyeceği nedir?',
+      'Dünyanın en büyük tuz düzlüğü hangi ülkede bulunmaktadır?',
+      'Yalnızca 1’e ve kendisine tam bölünebilen, 1’den büyük doğal sayılara ne denir?',
+      'Hava olaylarının büyük bölümünün gerçekleştiği atmosfer katmanı hangisidir?',
+      'Geleneksel Osmanlı evleriyle UNESCO Dünya Mirası Listesi’nde yer alan Karabük ilçesi hangisidir?',
+      'Bir borcun ödenmemesi durumunda taşınmazın alacaklıya güvence olarak gösterilmesine dayanan hukuki işlem nedir?',
+      'Saat yapımında ve elektronik cihazlarda kullanılan kristal yapılı mineral nedir?',
+      'Geleneksel hat sanatını icra eden sanatçıya ne denir?',
+      'Otomobillerin belirlenmiş parkurlarda hız ve sürüş becerisiyle yarıştığı motor sporu nedir?',
+      'Hem karada hem suda yaşayabilen omurgalı hayvan sınıfı nedir?',
+      'Sesin bir ortamda yayılma hızını etkileyen fiziksel özelliklerden biri nedir?',
+      'Camilerde ezan okuyan görevliye ne denir?',
+      'Bilgisayarların internet veya başka ağlara bağlanmasını sağlayan iletişim cihazı nedir?',
+      'Klasik müzikte genellikle birden fazla bölümden oluşan çalgı eserine ne denir?',
+      'Borsa veya ekonomik göstergelerde belirli değerlerin genel değişimini ölçen göstergeye ne denir?',
+      'Dünyanın en büyük yarımadası olan Arap Yarımadası hangi kıtadadır?',
+    ],
+  ),
+
 ];
