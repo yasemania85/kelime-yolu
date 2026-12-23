@@ -830,4 +830,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '15. Bölüm',
+    kelimeler: [
+      'TUZLUGÖL', 'ESKİŞEHİR', 'SÖĞÜT', 'GÜRBULAK', 'ORDU',
+      'ÇİTA', 'KUT', 'DİVAN', 'İZMİR', 'TURKUAZ',
+      'MUAHEDE', 'GIRTLAK', 'YANKI', 'AMPUL', 'İHRACAT',
+      'İTHALAT', 'KİRİŞ', 'TEMSİL', 'TAÇ', 'ALTİMETRE',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Türkiye’nin en büyük ikinci gölü hangisidir?',
+      'Türkiye’nin ilk yerli otomobili Devrim’in üretildiği şehir hangisidir?',
+      'Osmanlı Devleti’nin kuruluş döneminde önemli bir merkez olan Bilecik ilçesi hangisidir?',
+      'Türkiye’nin doğusunda, İran sınırında bulunan önemli sınır kapısı hangisidir?',
+      'Karadeniz kıyısında bulunan ve fındık üretimiyle tanınan ilimiz hangisidir?',
+      'Dünyanın en hızlı kara hayvanı hangisidir?',
+      'Eski Türklerde hükümdarlık yetkisinin Tanrı tarafından verildiğine inanılan anlayış nedir?',
+      'Osmanlı döneminde devlet işlerinin görüşüldüğü yüksek yönetim kurulu nedir?',
+      'Türkiye’de ilk demir yolu hattının açıldığı şehir hangisidir?',
+      'Mavi ile yeşil arasında yer alan, değerli taşlara da adını veren renk nedir?',
+      'Bir ülkenin başka bir ülkeyle yaptığı resmî anlaşmaya ne denir?',
+      'İnsan vücudunda ses tellerinin bulunduğu organ hangisidir?',
+      'Sesin bir yüzeye çarpıp geri dönmesine ne denir?',
+      'Elektrik enerjisini ışığa dönüştüren aydınlatma aracının genel adı nedir?',
+      'Bir ülkenin başka ülkelere sattığı mallara ne denir?',
+      'Bir ülkenin başka ülkelerden satın aldığı mallara ne denir?',
+      'Geleneksel Türk okçuluğunda okun gerildiği yayın ipine ne denir?',
+      'Bir tiyatro eserinin sahnede canlandırılmasına ne denir?',
+      'Futbolda topun taç çizgisini geçmesiyle oyunun yeniden başlamasını sağlayan atış nedir?',
+      'Deniz seviyesinden yüksekliği ölçen alet nedir?',
+    ],
+  ),
+
 ];
