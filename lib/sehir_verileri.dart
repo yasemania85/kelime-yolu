@@ -1272,4 +1272,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '28. Bölüm',
+    kelimeler: [
+      'GOBİ', 'KORAL', 'MERCEK', 'AKOR', 'TUNDRA',
+      'DİYOT', 'KULVAR', 'İSKONTO', 'ARŞİV', 'FİLİZ',
+      'RAKUN', 'KÜRE', 'RİTİM', 'BALÖZÜ', 'NÜKLEER',
+      'PİGMENT', 'KALİBRE', 'ZIMBA', 'KROKİ', 'BİYOPSİ',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Asya kıtasında, Moğolistan ile Çin arasında uzanan geniş çöl hangisidir?',
+      'Denizlerde yaşayan, sert dış iskeletli ve resiflerin oluşumunda rol oynayan canlı topluluğuna ne denir?',
+      'Işığı kırarak görüntünün oluşmasını sağlayan saydam optik araç nedir?',
+      'Müzikte aynı anda seslendirilen en az üç farklı notanın oluşturduğu ses birleşimine ne denir?',
+      'Soğuk iklim bölgelerinde ağaçların yetişemediği, yosun ve likenlerin görüldüğü doğal alan nedir?',
+      'Elektrik akımını temel olarak tek yönde geçiren elektronik devre elemanı nedir?',
+      'Atletizm pistinde veya yüzme havuzunda yarışmacılara ayrılan bölüme ne denir?',
+      'Bir ürünün satış fiyatı üzerinden yapılan fiyat indiriminin ticari adı nedir?',
+      'Tarihî belgelerin ve önemli kayıtların düzenli biçimde saklandığı yere ne denir?',
+      'Tohumun çimlenmesinden sonra toprak üzerinde beliren ilk genç bitki sürgünü nedir?',
+      'Siyah göz çevresi lekeleriyle tanınan, Kuzey Amerika kökenli memeli hayvan hangisidir?',
+      'Matematikte bütün noktaları merkezinden eşit uzaklıkta bulunan üç boyutlu geometrik cisim nedir?',
+      'Müzikte seslerin ve vuruşların belirli düzen içinde akışına ne denir?',
+      'Arıların bal üretmek için çiçeklerden topladığı tatlı sıvıya ne denir?',
+      'Atom çekirdeğiyle ve çekirdek enerjisiyle ilgili olan kavram nedir?',
+      'Canlılara, bitkilere ve çeşitli maddelere renk veren kimyasal maddeye ne denir?',
+      'Bir ölçü aletinin veya mekanik parçanın belirlenmiş ölçü standardına uygunluğunu ifade eden kavram nedir?',
+      'Kâğıtları metal tel kullanarak birbirine tutturmaya yarayan kırtasiye aracı nedir?',
+      'Bir bölgenin veya arazinin kuşbakışı, basitleştirilmiş çizimle gösterilmesine ne denir?',
+      'Hastalıkların teşhisi amacıyla vücuttan doku örneği alınarak incelenmesi işlemine ne denir?',
+    ],
+  ),
+
 ];
