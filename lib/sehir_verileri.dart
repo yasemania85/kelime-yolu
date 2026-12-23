@@ -1306,4 +1306,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '29. Bölüm',
+    kelimeler: [
+      'MENDERES', 'AKİS', 'AKSON', 'SERENAT', 'PELİKAN',
+      'BAMBU', 'KAKAO', 'KÜLÇE', 'PLEVRA', 'ROTASYON',
+      'DİPTİK', 'EMÜLSİYON', 'OSMOZ', 'PERGEL', 'UYDU',
+      'TAHLİL', 'YUMRU', 'KONSOLOS', 'KANTAR', 'GRAVÜR',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Akarsuların yataklarında kıvrımlar oluşturarak akmasına ne denir?',
+      'Ses dalgalarının bir yüzeye çarptıktan sonra geri dönmesiyle oluşan fiziksel olaya ne denir?',
+      'Sinir hücresinde elektriksel uyarıları hücre gövdesinden uzağa taşıyan uzantı nedir?',
+      'Bir kişinin sevdiği insana gece açık havada seslendirdiği müzik eserine ne denir?',
+      'Gagalarının altında geniş deri kesesi bulunan su kuşu hangisidir?',
+      'Gövdesi odunsu olsa da botanik açıdan otlar familyasında yer alan, hızlı büyüyen bitki nedir?',
+      'Çikolata üretiminde kullanılan, tropikal bölgelerde yetişen ağacın meyvesinden elde edilen ürün nedir?',
+      'Eritilmiş metalin kalıba dökülerek tek parça hâlinde katılaştırılmasıyla elde edilen biçime ne denir?',
+      'Akciğerleri dıştan çevreleyen çift katlı zarın adı nedir?',
+      'Bir cismin kendi ekseni etrafında dönme hareketine ne denir?',
+      'Birden fazla panelden oluşan resim veya sunak eserine ne denir?',
+      'Bir sıvının başka bir sıvı içerisinde küçük damlacıklar hâlinde dağılmasıyla oluşan karışım nedir?',
+      'Suyun yarı geçirgen bir zardan az yoğun ortamdan çok yoğun ortama geçmesine ne denir?',
+      'Daire ve yay çizmek için kullanılan, iki kollu geometrik çizim aracı nedir?',
+      'Geceleri gökyüzünde ışık saçan, kendi ışığını üretmeyip bir yıldızdan aldığı ışığı yansıtan gök cismi nedir?',
+      'Bir metnin veya konuşmanın anlam ve yapı bakımından ayrıntılı incelenmesine ne denir?',
+      'Bazı bitkilerin toprak altında besin depolamak için geliştirdiği, soğan biçimindeki yapıya ne denir?',
+      'Bir ülkenin başka bir ülkedeki vatandaşlarına resmî hizmet veren diplomatik görevli kimdir?',
+      'Bir malın belirli bir ağırlığa ulaşması için kullanılan geleneksel ölçü aracına ne denir?',
+      'Metal, ahşap veya taş yüzey üzerine oyularak yapılan ve baskı yoluyla çoğaltılabilen resim tekniğine ne denir?',
+    ],
+  ),
+
 ];
