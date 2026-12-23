@@ -966,4 +966,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '19. Bölüm',
+    kelimeler: [
+      'KASTAMONU', 'MAHMUT', 'KORNEA', 'MERKEZBANKASI', 'KISIR',
+      'ŞANLIURFA', 'KARE', 'SOLUKBORUSU', 'MİDYAT', 'NETKÂR',
+      'MEDCEZİR', 'KİLİMCİLİK', 'AS', 'HABİTAT', 'SÜRTÜNME',
+      'ÇEŞNİCİ', 'PİKSEL', 'PARTİSYON', 'KAZANÇ', 'HAWAİ',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Türkiye’nin en büyük kanyonlarından biri olan Valla Kanyonu hangi ilimizdedir?',
+      'Osmanlı Devleti’nde modern posta teşkilatının kurulması hangi padişah döneminde gerçekleşmiştir?',
+      'İnsan gözünün ön kısmında bulunan, ışığın kırılmasına yardımcı olan saydam tabaka nedir?',
+      'Bir ülkede para basma ve para politikasını yürütme yetkisine sahip temel kurum nedir?',
+      'Türk mutfağında ince bulgurla hazırlanan, soğuk servis edilen geleneksel yemek nedir?',
+      'Dünyanın en eski anıtsal tapınak alanlarından Göbeklitepe hangi ilimizdedir?',
+      'Bir sayının kendisiyle çarpılması sonucu elde edilen değere ne denir?',
+      'Soluk borusu olarak da bilinen, havayı gırtlaktan bronşlara taşıyan organ nedir?',
+      'Türkiye’de taş evleri ve dar sokaklarıyla ünlü tarihi ilçe hangisidir?',
+      'Bir işletmenin gelirlerinden giderleri çıkarıldıktan sonra kalan olumlu sonuç nedir?',
+      'Denizlerde su seviyesinin düzenli olarak yükselip alçalması olayına ne denir?',
+      'İpliklerle desen oluşturularak yapılan geleneksel yer yaygısı sanatı nedir?',
+      'Teniste rakibin karşılayamadığı servis atışıyla doğrudan kazanılan sayıya ne denir?',
+      'Bir canlının doğal olarak yaşadığı ve ihtiyaçlarını karşıladığı çevreye ne denir?',
+      'Bir cismin hareketine karşı koyarak hareketi zorlaştıran kuvvet nedir?',
+      'Osmanlı sarayında padişaha sunulacak yemekleri önceden tadan görevliye ne denirdi?',
+      'Bilgisayar ekranında görüntüyü oluşturan en küçük nokta nedir?',
+      'Müzik eserinin tüm partilerini ve sesleri birlikte gösteren notalı yazılı belgeye ne denir?',
+      'Bir iş veya ticari faaliyet sonucunda elde edilen maddi olumlu fark nedir?',
+      'Mauna Loa yanardağının bulunduğu ada grubu hangi adla bilinir?',
+    ],
+  ),
+
 ];
