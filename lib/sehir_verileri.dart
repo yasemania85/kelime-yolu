@@ -2800,4 +2800,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '73. Bölüm',
+    kelimeler: [
+      'ANTİK', 'AROMA', 'ASANSÖR', 'BAKIR', 'BOZKIR',
+      'CİLA', 'ÇORAK', 'DARBUKA', 'EMAYE', 'ENZİM',
+      'ETÜT', 'FİBER', 'FREKANS', 'GÖZENEK', 'İSOT',
+      'KEHRİBAR', 'LİKİT', 'ÖRÜNTÜ', 'RADAR', 'SODYUM',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Eski çağlardan kalma uygarlık, yapı veya eserleri tanımlamak için kullanılan kelime nedir?',
+      'Bir yiyecek veya içeceğe kendine özgü koku ve tat veren özelliğe ne denir?',
+      'Binalarda insanları ve yükleri katlar arasında dikey olarak taşıyan düzeneğe ne denir?',
+      'Elektrik kablolarında yaygın kullanılan, kızılımsı renkte bir metal hangisidir?',
+      'Ağaçların seyrek olduğu, çoğunlukla otlarla kaplı geniş doğal alanlara ne denir?',
+      'Ahşap veya metal yüzeylere parlaklık ve koruma kazandırmak için uygulanan işleme ne denir?',
+      'Tuzluluk veya verimsizlik nedeniyle tarıma elverişsiz hâle gelmiş toprağı tanımlayan kelime nedir?',
+      'Türk müziğinde parmaklarla vurularak çalınan, kadeh biçimli vurmalı çalgı hangisidir?',
+      'Metal yüzey üzerine yüksek sıcaklıkta eritilerek uygulanan cam benzeri koruyucu kaplamaya ne denir?',
+      'Canlılarda kimyasal tepkimeleri hızlandıran biyolojik katalizörlere ne denir?',
+      'Bir konuyu ayrıntılı incelemek veya müzikte teknik beceriyi geliştirmek amacıyla yapılan çalışmaya ne denir?',
+      'İnce ve uzun liflerden oluşan, tekstil ve iletişim teknolojilerinde kullanılan malzeme türüne ne denir?',
+      'Bir olayın belirli bir zaman aralığında kaç kez tekrarlandığını ifade eden fiziksel büyüklük nedir?',
+      'Bir yüzeyde veya maddede bulunan küçük delik ya da boşlukların her birine ne denir?',
+      'Şanlıurfa mutfağıyla özdeşleşmiş, koyu renkli ve acı aromalı biber çeşidi nedir?',
+      'Fosilleşmiş ağaç reçinesinden oluşan ve takı yapımında kullanılan sarımsı doğal madde nedir?',
+      'Akışkan durumda bulunan, belirli bir şekli olmayıp kabının biçimini alan maddeyi tanımlayan kelime nedir?',
+      'Belirli bir kurala göre tekrar eden şekil, sayı veya düzen dizisine ne denir?',
+      'Radyo dalgalarıyla cisimlerin konumunu ve uzaklığını belirleyen sistemin adı nedir?',
+      'Sofra tuzunun yapısında bulunan, kimyasal simgesi Na olan element hangisidir?',
+    ],
+  ),
+
 ];
