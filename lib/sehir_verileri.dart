@@ -2471,4 +2471,35 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '63. Bölüm',
+    kelimeler: [
+      'ZEUGMA', 'AHLAT', 'TANZİMAT', 'SALTANAT', 'PASİNLER', 'KÖSEDAĞ', 'KARAGÖZ', 'HACİVAT', 'KURGU', 'MAKAM', 'REBAB', 'NEY', 'SİTAR', 'ÇEVGAN', 'MATRAK', 'ARBİTRAJ', 'YAZILIM', 'MÜZAYEDE', 'KADIRGA', 'MÜZİK'
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Gaziantep\'te bulunan, Roma döneminden kalma mozaikleriyle dünyaca tanınan antik yerleşim hangisidir?',
+      'Selçuklu mezar taşları ve kümbetleriyle tanınan Bitlis ilçesi hangisidir?',
+      'Osmanlı Devleti\'nde 1839 yılında başlayan kapsamlı yenileşme dönemine ne ad verilir?',
+      'Türkiye Büyük Millet Meclisi tarafından 1922 yılında kaldırılan yönetim biçimi nedir?',
+      'Büyük Selçuklu Devleti ile Bizans arasında 1048 yılında yapılan savaşın adı nedir?',
+      'Anadolu Selçuklu Devleti\'nin Moğollara yenildiği 1243 tarihli savaş hangisidir?',
+      'Geleneksel Türk gölge tiyatrosunda perdeye yansıtılan başkarakterlerden biri kimdir?',
+      'Karagöz oyunlarında bilgili ve konuşkan karakter olarak bilinen kişi kimdir?',
+      'Bir filmde çekilen sahnelerin anlamlı bir bütün oluşturacak şekilde düzenlenmesine ne denir?',
+      'Türk müziğinde belirli ses dizisi ve melodik seyir özelliklerine dayanan yapıya ne denir?',
+      'Tarihî Türk ve Doğu müziğinde kullanılan, yayla çalınan telli çalgı nedir?',
+      'Kamıştan yapılan, üflenerek çalınan ve tasavvuf müziğinde önemli yeri olan çalgı nedir?',
+      'Hindistan müziğinde kullanılan, uzun saplı ve çok telli geleneksel çalgı nedir?',
+      'Eski Türk ve İran kültürlerinde at üzerinde, değnekle topa vurularak oynanan oyun nedir?',
+      'Osmanlı döneminde askerî eğitimde de kullanılan, tahta kılıçlarla yapılan geleneksel mücadele oyunu nedir?',
+      'Bir varlığın farklı piyasalardaki fiyat farkından yararlanarak kazanç elde etme işlemine ne denir?',
+      'Bilgisayara hangi işlemleri yapacağını bildiren programların genel adına ne denir?',
+      'Bir malın teklif artırımıyla en yüksek fiyatı veren kişiye satıldığı yönteme ne denir?',
+      'Osmanlı donanmasında kürek gücüyle hareket eden uzun savaş gemisine ne ad verilirdi?',
+      'Seslerin ritim, melodi ve armoni gibi unsurlarla düzenlenmesiyle oluşan sanat dalı nedir?',
+    ],
+  ),
+
 ];
