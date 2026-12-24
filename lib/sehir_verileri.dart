@@ -2868,4 +2868,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '75. Bölüm',
+    kelimeler: [
+      'ANKET', 'ARDIÇ', 'ARENA', 'ARMA', 'AVANS',
+      'AYAZ', 'BAKLA', 'BEYAZ', 'BLOK', 'CİVCİV',
+      'ÇEŞME', 'ÇİLEK', 'DANS', 'DEFNE', 'DERBİ',
+      'DİNAMİT', 'EKOLOJİ', 'ESKİZ', 'ETİK', 'EVRAK',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Bir topluluğun görüşlerini, tercihlerini veya alışkanlıklarını öğrenmek amacıyla hazırlanan soru formuna ne denir?',
+      'İğne yapraklı, bazı türlerinin meyveleri baharat olarak kullanılan ağaç hangisidir?',
+      'Antik Roma'da gladyatör dövüşlerinin yapıldığı, günümüzde de spor karşılaşmalarına ev sahipliği yapan alana ne denir?',
+      'Bir aileyi, şehri veya kurumu temsil eden simgesel şekil ve işaretlerin oluşturduğu görsele ne denir?',
+      'Bir çalışana veya kişiye hak edeceği ücretin önceden ödenen bölümüne ne denir?',
+      'Özellikle açık havada hissedilen kuru ve keskin soğuk hava durumuna ne denir?',
+      'İlkbaharda yetişen, yeşil kabuklu ve içindeki taneleri yemeklerde kullanılan baklagil hangisidir?',
+      'Işığın görünür renklerinin birleşmesiyle oluşan renge ne denir?',
+      'Birbirine bitişik veya bütün hâlinde düzenlenmiş yapı ya da yapı grubuna ne denir?',
+      'Yumurtadan yeni çıkmış yavru tavuğa ne denir?',
+      'İnsanların içme veya kullanma suyunu aldığı, genellikle musluklu su yapısına ne denir?',
+      'Yüzeyinde küçük çekirdekleri bulunan, kırmızı renkli ve hoş kokulu meyve hangisidir?',
+      'Müzik veya ritim eşliğinde yapılan düzenli beden hareketlerine dayalı sanat ve etkinlik nedir?',
+      'Yaprakları yemeklere aroma vermek için kullanılan, Akdeniz ikliminde yetişen bitki hangisidir?',
+      'Aynı şehirden veya bölgeden iki rakip spor takımının karşılaştığı önemli müsabakaya ne denir?',
+      'Madencilik ve inşaatta kontrollü patlatma amacıyla kullanılan patlayıcı madde nedir?',
+      'Canlıların birbirleriyle ve çevreleriyle ilişkilerini inceleyen bilim dalı nedir?',
+      'Bir tasarım veya sanat eserinin ayrıntıya girilmeden yapılan ilk taslak çizimine ne denir?',
+      'İnsan davranışlarının doğru ve yanlış yönlerini inceleyen ahlak felsefesi alanına ne denir?',
+      'Resmî veya özel işlerde kullanılan belge ve yazıların genel adına ne denir?',
+    ],
+  ),
+
 ];
