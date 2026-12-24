@@ -3358,7 +3358,7 @@ sorular: [
       'Bir seçimde veya yarışmada belirli bir göreve gelmek için başvuran kişiye ne denir?',
       'Hayvan yemi olarak kullanılan, malt üretiminde de değerlendirilen tahıl nedir?',
       'Giysilerin dolapta kırışmadan durmasını sağlayan, omuz biçimindeki araca ne denir?',
-      'Güneş Sistemi'nde üzerinde yaşam bulunan, Güneş'e yakınlık bakımından üçüncü sıradaki gezegen hangisidir?',
+      'Güneş sisteminde üzerinde yaşam bulunan ve Güneş'e yakınlık bakımından üçüncü sırada yer alan gezegen hangisidir?',
       'Bir yetkili tarafından yerine getirilmesi istenen kesin talimata ne denir?',
       'Bir sanatçının veya yazarın ortaya koyduğu özgün ürüne ne denir?',
       'İki değer veya durum arasındaki ayrılığı belirten sonuca ne denir?',
