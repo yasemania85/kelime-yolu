@@ -3174,4 +3174,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '84. Bölüm',
+    kelimeler: [
+      'ADAPTÖR', 'ADİL', 'AFİŞ', 'AĞIT', 'AHENK',
+      'ALAMET', 'ALEZ', 'AYDIN', 'ABARTMA', 'ABDEST',
+      'ABİYE', 'ABORDAJ', 'ACENTE', 'AÇIKÇA', 'ADACIK',
+      'AFET', 'AĞAÇLIK', 'AYDINLIK', 'AYRAN', 'AZİZ',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Elektronik cihazların farklı fiş, bağlantı veya gerilim gereksinimlerine uyum sağlamasını sağlayan ara parçaya ne denir?',
+      'Bir karar verirken kişilere eşit ve hakkaniyetli davranan kimseyi tanımlayan sözcük nedir?',
+      'Bir konserin tarihini, yerini ve tanıtımını duyurmak için duvara asılan büyük görsel ilana ne denir?',
+      'Halk edebiyatında ölümün ardından duyulan acıyı dile getiren ezgili şiir türü nedir?',
+      'Bir müzik topluluğunda farklı seslerin kulağa uyumlu gelmesini sağlayan niteliğe ne denir?',
+      'Bir olayın yaklaştığını veya bir durumun varlığını gösteren belirtiye ne denir?',
+      'Yatağı ter, sıvı ve kirden korumak amacıyla şiltenin üzerine geçirilen koruyucu örtüye ne denir?',
+      'Bilgi ve düşünce üretimiyle toplumun kültürel yaşamına katkıda bulunan kişiye ne denir?',
+      'Bir durumu gerçekte olduğundan daha büyük veya etkili göstermeye ne denir?',
+      'Namaz gibi ibadetlerden önce belirli organları usulüne uygun yıkayarak yapılan dinî temizliğe ne denir?',
+      'Düğün ve davet gibi özel günlerde giyilen gösterişli kadın kıyafetine ne denir?',
+      'Deniz savaşında bir geminin başka bir gemiye yanaşıp güverte üzerinden çatışmaya girmesi yöntemine ne denir?',
+      'Bir işletme veya kuruluş adına bilet, seyahat ya da sigorta gibi hizmetleri sunan aracı işletmeye ne denir?',
+      'Bir düşüncenin gizlemeden, herkesin anlayabileceği biçimde ifade edilmesini anlatan zarf nedir?',
+      'Deniz, göl veya akarsu içinde bulunan küçük kara parçasına ne denir?',
+      'Can ve mal kaybına yol açabilen, toplumun yaşamını ciddi biçimde aksatan büyük doğal veya insan kaynaklı olaya ne denir?',
+      'Ağaçların yoğun biçimde bulunduğu veya ağaçlarla kaplı olan alanı tanımlayan sözcük nedir?',
+      'Bir ortamın yeterince ışık almış, karanlık olmayan durumuna ne denir?',
+      'Yoğurdun su ve tuzla çalkalanmasıyla hazırlanan geleneksel içecek nedir?',
+      'Değer verilen, saygı duyulan veya kutsal kabul edilen kişiyi niteleyen sözcük nedir?',
+    ],
+  ),
+
 ];
