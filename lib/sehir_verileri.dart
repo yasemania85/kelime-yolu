@@ -3446,4 +3446,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '92. Bölüm',
+    kelimeler: [
+      'ACİL', 'ADALET', 'BRONZ', 'CAMBAZ', 'DEFTER',
+      'ECZANE', 'EJDERHA', 'FLÜT', 'GALERİ', 'HAZİNE',
+      'KASK', 'KONSER', 'LALE', 'NUMUNE', 'PARFÜM',
+      'PİLOT', 'PRİZ', 'RADYO', 'TERZİ', 'YENGEÇ',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Beklemeye tahammülü olmayan, hemen müdahale edilmesi gereken durumu anlatan sözcük nedir?',
+      'Herkese hakkını verme ve haklı ile haksızı ayırt etme anlayışına ne denir?',
+      'Bakır ve kalayın birleştirilmesiyle elde edilen alaşım nedir?',
+      'Tehlikeli ve ustalık gerektiren hareketler yaparak gösteri sunan kişiye ne denir?',
+      'Yazı yazmak, not tutmak veya hesap kaydetmek için kullanılan yaprakları bir arada bulunan araca ne denir?',
+      'İlaçların hazırlandığı ve satıldığı sağlık kuruluşuna ne denir?',
+      'Efsanelerde genellikle kanatlı, büyük ve ateş püskürtebilen yaratık olarak anlatılan varlık nedir?',
+      'Üzerindeki deliklere parmaklarla basılarak ve üflenerek çalınan müzik aleti nedir?',
+      'Resim ve heykel gibi sanat eserlerinin sergilendiği yere ne denir?',
+      'Değerli para, mücevher veya kıymetli eşyaların saklandığı birikime ne denir?',
+      'Bisiklet veya motosiklet kullanırken başı darbelerden korumak için takılan ekipman nedir?',
+      'Sanatçıların müzik eserlerini dinleyiciler önünde seslendirdiği etkinliğe ne denir?',
+      'İlkbaharda açan, soğanlı yapıya sahip ve farklı renklerde yetişen süs bitkisi nedir?',
+      'Bir ürünün veya maddenin özelliklerini incelemek amacıyla alınan küçük örneğe ne denir?',
+      'Güzel koku vermek amacıyla vücuda veya giysilere sıkılan kokulu sıvı nedir?',
+      'Uçak veya helikopteri kullanmak üzere eğitim almış kişiye ne denir?',
+      'Elektrikli cihazların fiş takılarak şebekeye bağlandığı duvar bağlantı noktasına ne denir?',
+      'Ses yayınlarının elektromanyetik dalgalar aracılığıyla dinleyicilere ulaştırıldığı iletişim aracına ne denir?',
+      'Kumaşları ölçüp biçerek kişiye özel giysi diken meslek sahibine ne denir?',
+      'Yanlara doğru yürüyebilen, sert kabuklu ve kıskaçlı deniz canlısı nedir?',
+    ],
+  ),
+
 ];
