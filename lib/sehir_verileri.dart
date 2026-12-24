@@ -2834,4 +2834,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '74. Bölüm',
+    kelimeler: [
+      'AKSİS', 'ALBAY', 'ALÇI', 'AMBAR', 'ANFORA',
+      'ARAZİ', 'ARMUT', 'ASMA', 'ASTAR', 'AVİZE',
+      'BAKRAÇ', 'BALYA', 'BARİYER', 'BEZİK', 'BOHÇA',
+      'BONCUK', 'BULDOZER', 'CÜZDAN', 'DAĞAR', 'DEMET',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Bir grafikte veya koordinat sisteminde değerlerin ölçüldüğü referans doğrularından her birine ne denir?',
+      'Türk Silahlı Kuvvetlerinde binbaşı ile tuğgeneral arasındaki askerî rütbe nedir?',
+      'Kırık kemikleri hareketsiz tutmak veya duvarları düzeltmek için kullanılan yapı malzemesi nedir?',
+      'Tahıl, eşya veya ürünlerin saklandığı büyük depoya ne denir?',
+      'Antik çağlarda şarap ve zeytinyağı taşımakta kullanılan, iki kulplu uzun gövdeli kaba ne denir?',
+      'Üzerinde tarım, yapılaşma veya başka faaliyetler yapılabilen toprak parçasına ne denir?',
+      'Genellikle yeşil veya sarı kabuklu, sulu ve tatlı bir meyve hangisidir?',
+      'Üzüm salkımları veren, sarılarak veya tırmanarak büyüyen bitki nedir?',
+      'Giysilerin iç kısmına düzgünlük ve dayanıklılık sağlamak için dikilen kumaş katmanına ne denir?',
+      'Tavana asılarak birden fazla ışık kaynağıyla ortamı aydınlatan dekoratif lambaya ne denir?',
+      'Geleneksel olarak süt veya su taşımakta kullanılan, kulplu metal kaba ne denir?',
+      'Saman, ot, pamuk veya benzeri ürünlerin sıkıştırılıp bağlanmasıyla oluşturulan pakete ne denir?',
+      'Araçların veya insanların belirli bir alana geçişini engellemek için kullanılan fiziksel engele ne denir?',
+      'İskambil kâğıtlarıyla oynanan, puan toplamaya dayalı geleneksel kart oyununun adı nedir?',
+      'Giysi veya eşyaların içine konularak sarıldığı dört köşeli kumaşa ne denir?',
+      'Takı, süsleme ve el işi yapımında kullanılan, ortası delikli küçük süs tanesine ne denir?',
+      'İnşaat ve yol çalışmalarında toprağı iterek düzleştiren paletli iş makinesi nedir?',
+      'Para, kart ve kimlik gibi küçük eşyaların taşındığı katlanabilir kişisel eşya nedir?',
+      'İçine yiyecek veya çeşitli malzemeler konulan, genellikle deri ya da kumaştan yapılmış torbaya ne denir?',
+      'Çiçeklerin veya bitkilerin bir araya getirilip bağlanmasıyla oluşturulan topluluğa ne denir?',
+    ],
+  ),
+
 ];
