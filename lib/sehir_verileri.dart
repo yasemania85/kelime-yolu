@@ -1680,4 +1680,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '40. Bölüm',
+    kelimeler: [
+      'BAVUL', 'MERDİVEN', 'PİPET', 'KİLİT', 'MIZRAK',
+      'KAVŞAK', 'KALIP', 'FİLTRE', 'BÜYÜTEÇ', 'KLARNET',
+      'ŞEMSİYE', 'ÇİVİ', 'KURDELE', 'İSKELE', 'KABLO',
+      'RÖLE', 'YAMAÇ', 'KEPÇE', 'PİKNİK', 'DÜRBÜN',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Yolculuk sırasında kıyafet ve kişisel eşyaları taşımak için kullanılan büyük çantaya ne denir?',
+      'Farklı yükseklikteki katlar arasında basamaklarla geçiş sağlayan yapıya ne denir?',
+      'Bardaktaki içeceği ağıza çekerek içmeye yarayan ince boruya ne denir?',
+      'Kapı, dolap veya çekmecelerin izinsiz açılmasını önleyen mekanizmaya ne denir?',
+      'Eski savaşlarda kullanılan, ucunda sivri metal bulunan uzun saplı silah nedir?',
+      'Birden fazla yolun kesiştiği veya birleştiği noktaya ne denir?',
+      'Bir malzemeye belirli bir biçim vermek için kullanılan şekillendirici araca ne denir?',
+      'Bir sıvı veya gazın içindeki istenmeyen parçacıkları ayırmaya yarayan düzeneğe ne denir?',
+      'Küçük nesneleri daha büyük ve ayrıntılı görmeye yarayan mercekli araca ne denir?',
+      'Tek kamışlı ağızlığı ve tuş sistemiyle çalınan, genellikle ahşap veya sert plastikten üretilen üflemeli müzik aleti nedir?',
+      'Yağmurdan veya güneşten korunmak için açılıp kapanabilen taşınabilir eşya nedir?',
+      'Ahşap parçaları birbirine tutturmak için çekiçle çakılan sivri metal parçaya ne denir?',
+      'Hediye paketlerini ve çeşitli eşyaları süslemek için kullanılan ince kumaş şeridine ne denir?',
+      'Gemilerin yanaştığı, yolcu veya yük indirip bindirdiği kıyı yapısına ne denir?',
+      'Elektrik veya veri iletiminde kullanılan, bir ya da daha fazla iletken damardan oluşan bağlantı elemanı nedir?',
+      'Elektrik devrelerinde küçük bir kontrol sinyaliyle başka bir devreyi açıp kapatan elektromekanik elemana ne denir?',
+      'Bir dağın veya tepenin eğimli yan yüzeyine ne denir?',
+      'İnşaat makinelerinde toprak ve benzeri malzemeleri kazıp yüklemek için kullanılan geniş ağızlı parçaya ne denir?',
+      'Açık havada, genellikle doğada yemek yiyerek ve dinlenerek geçirilen etkinliğe ne denir?',
+      'Uzakta bulunan nesneleri daha yakından görmeye yarayan optik araca ne denir?',
+    ],
+  ),
+
 ];
