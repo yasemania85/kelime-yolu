@@ -3072,4 +3072,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '81. Bölüm',
+    kelimeler: [
+      'ABARTI', 'ABİDE', 'ABLA', 'ABONMAN', 'ABRAŞ',
+      'ACENTA', 'AÇIKGÖZ', 'AÇMA', 'ADRES', 'AFAKİ',
+      'AĞUSTOS', 'AHŞAP', 'ALACA', 'ÇAPAK', 'DİREK',
+      'KAMARA', 'PARSEL', 'RAY', 'SEDİR', 'ZİRAAT',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Bir olayın veya durumun gerçekte olduğundan daha büyük ya da etkileyici gösterilmesine ne denir?',
+      'Tarihî bir olayı veya önemli bir kişiyi anmak amacıyla yapılan anıtsal yapıya ne denir?',
+      'Bir kişinin kendisinden yaşça büyük kız kardeşine ne denir?',
+      'Toplu taşıma veya belirli hizmetlerden belli bir süre boyunca yararlanmayı sağlayan ön ödemeli karta ya da üyeliğe ne denir?',
+      'Halk arasında yüzünde veya vücudunda benekleri bulunan kişi için kullanılan sözcük nedir?',
+      'Bir kurum veya işletme adına belirli hizmetleri yürütmek üzere yetkilendirilmiş ticari aracıya ne denir?',
+      'Fırsatları çabuk fark eden, kurnaz ve uyanık davranan kişiyi tanımlayan kelime nedir?',
+      'Hamurun halka veya örgü biçiminde hazırlanıp fırında pişirilmesiyle yapılan yumuşak hamur işi nedir?',
+      'Bir kişinin veya kurumun bulunduğu yeri tarif eden konum bilgisine ne denir?',
+      'Gerçeklere dayanmayan, kesin bilgi içermeyen ve tahmine dayalı söz veya anlatıma ne denir?',
+      'Kuzey Yarımküre'de yaz mevsiminin son ayı olan, yılın sekizinci ayı hangisidir?',
+      'Ağaçtan elde edilen, mobilya ve yapı işlerinde kullanılan doğal malzemeye ne denir?',
+      'Birden fazla rengin karışık biçimde bulunduğu, tek renkli olmayan görünümü tanımlayan kelime nedir?',
+      'Göz kenarında uyku sonrasında birikebilen kurumuş salgıya ne denir?',
+      'Elektrik tellerini, bayrakları veya aydınlatma araçlarını taşımak için dikilen uzun destek parçasına ne denir?',
+      'Gemilerde yolcuların veya mürettebatın dinlenmesi ve konaklaması için ayrılmış odaya ne denir?',
+      'Kadastro çalışmalarında sınırları belirlenmiş, ayrı bir mülkiyet konusu olabilen arazi parçasına ne denir?',
+      'Trenlerin tekerlekleri üzerinde ilerlediği, demiryolu hattını oluşturan metal uzun parçaya ne denir?',
+      'Genellikle duvar kenarına yerleştirilen, üzerinde oturulan veya uzanılan geleneksel uzun mobilyaya ne denir?',
+      'Toprağı işleyerek bitkisel üretim yapma ve tarımsal faaliyetlerle uğraşma alanına ne denir?',
+    ],
+  ),
+
 ];
