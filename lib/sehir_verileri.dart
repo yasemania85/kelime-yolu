@@ -4118,4 +4118,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '107. Bölüm',
+    kelimeler: [
+      'KERTERİZ', 'MİYOP', 'TROMBİN', 'FİYORT', 'SARKOM',
+      'LARENKS', 'TÜMSEK', 'KOTRA', 'ÇEKÜL', 'KORNET',
+      'TARHUN', 'SİSTİT', 'KOMPRES', 'DİSKO', 'TIRPAN',
+      'LİGAMENT', 'ŞİST', 'KRETASE', 'KONKAV', 'KONTRA',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Denizcilikte bir kıyı noktasının veya sabit nesnenin gemiye göre pusula açısıyla belirlenen yönüne ne denir?',
+      'Uzağı net görememe, yakındaki nesneleri ise daha net görme durumuyla ortaya çıkan göz kusuru nedir?',
+      'Kanın pıhtılaşması sırasında fibrinojeni fibrine dönüştüren enzim nedir?',
+      'Buzulların aşındırdığı derin vadilerin deniz sularıyla dolması sonucu oluşan kıyı şekline ne denir?',
+      'Kas, kemik ve bağ dokusu gibi destek dokularından kaynaklanabilen kötü huylu tümör türüne ne denir?',
+      'İnsanlarda ses tellerinin bulunduğu ve ses oluşumunda görev alan solunum yolu organı nedir?',
+      'Çevresindeki araziye göre hafifçe yükselen küçük toprak veya arazi çıkıntısına ne denir?',
+      'Özellikle kıyı denizciliğinde kullanılan küçük, genellikle yelkenli tekne türüne ne denir?',
+      'İnşaatta duvar ve direk gibi yapı elemanlarının düşey doğrultuda olup olmadığını kontrol etmek için kullanılan araç nedir?',
+      'Pirinç üflemeli çalgılar ailesinde bulunan, trompete benzeyen müzik aleti nedir?',
+      'Yemeklerde baharat olarak kullanılan, kendine özgü aroması bulunan kokulu bitki nedir?',
+      'İdrar kesesinin iltihaplanmasıyla ortaya çıkan rahatsızlığın tıbbi adı nedir?',
+      'Yaralı veya ağrılı bölgeye sıcak ya da soğuk uygulamak amacıyla konulan ıslak veya kuru bez uygulamasına ne denir?',
+      'Elektronik dans müziği eşliğinde dans edilen eğlence mekânı veya müzik kültürü nedir?',
+      'Uzun sapına bağlı kavisli metal bıçakla ot ve ekin biçmek için kullanılan tarım aleti nedir?',
+      'İnsan vücudunda eklem çevresinde kemikleri birbirine bağlayarak eklemin sağlamlığını sağlayan bağ dokusuna ne denir?',
+      'Yapraklanma özelliği gösteren ve ince tabakalar hâlinde ayrılabilen metamorfik kayaç türü nedir?',
+      'Dinozorların kuşlar dışındaki türlerinin yok olduğu, Mezozoik Zaman’ın son jeolojik dönemi hangisidir?',
+      'Geometride yüzeyi veya eğrisi içe doğru çukurlaşan şekli tanımlayan terim nedir?',
+      'Futbolda rakibin hücumunu savuşturduktan sonra hızlı biçimde başlatılan hücuma ne denir?',
+    ],
+  ),
+
 ];
