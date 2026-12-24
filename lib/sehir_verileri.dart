@@ -3514,4 +3514,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '94. Bölüm',
+    kelimeler: [
+      'ALBATROS', 'ALÇIPAN', 'AMBULANS', 'BATİMETRE', 'BEZELYE',
+      'AŞILAMA', 'BANDAJ', 'BARAKA', 'BİZON', 'FAYDA',
+      'GAZEL', 'HAKİM', 'HURDA', 'HÜZÜN', 'KASAP',
+      'OLTA', 'SADAK', 'TALİH', 'ULAK', 'AÇMAZ',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Çok uzun kanatlarıyla okyanuslar üzerinde uzun süre süzülebilen büyük deniz kuşuna ne denir?',
+      'İç mekânlarda bölme duvar ve asma tavan yapımında kullanılan, iki yüzü karton kaplı alçı levhaya ne denir?',
+      'Acil hastaları sağlık kuruluşlarına taşımak için özel donanımla hazırlanmış araca ne denir?',
+      'Deniz ve göllerin derinliğini ölçmek için kullanılan araca ne denir?',
+      'Bakla biçimindeki yeşil kapsüllerinin içindeki yuvarlak taneleri yemeklerde kullanılan sebze nedir?',
+      'Bir bitkinin istenen özelliklere sahip başka bir bitkiden alınan parçayla birleştirilerek çoğaltılması yöntemine ne denir?',
+      'Yaralı bir bölgeyi sabitlemek veya korumak amacıyla çevresine sarılan tıbbi sargıya ne denir?',
+      'Genellikle basit malzemelerle yapılan, geçici barınma veya çalışma amacı taşıyan küçük yapıya ne denir?',
+      'Kuzey Amerika bozkırlarında yaşayan, iri gövdeli ve hörgüçlü yabani sığır türü nedir?',
+      'İktisatta bir mal veya hizmetin insanların ihtiyaçlarını karşılama özelliğine ne denir?',
+      'Divan edebiyatında genellikle aşk, güzellik ve duyguların işlendiği nazım biçimi nedir?',
+      'Hukuk davalarında karar veren ve duruşmaları yöneten yargı görevlisine ne denir?',
+      'Kullanım ömrünü tamamlamış, yeniden işlenerek değerlendirilebilen atık malzemeye ne denir?',
+      'Kayıp, özlem veya hayal kırıklığı karşısında hissedilen derin üzüntüye ne denir?',
+      'Hayvan etlerini parçalayıp hazırlayan ve satışını yapan meslek sahibine ne denir?',
+      'Ucunda iğne bulunan misina yardımıyla balık yakalamakta kullanılan araca ne denir?',
+      'Okçulukta okları taşımak ve korumak için kullanılan kaba ne denir?',
+      'Bir kişinin karşılaştığı olayların iyi veya kötü sonuçlanmasını belirlediğine inanılan kavrama ne denir?',
+      'Geçmişte hükümdarların veya devlet görevlilerinin emir ve haberlerini bir yerden başka bir yere götüren kişiye ne denirdi?',
+      'Çözüm bulunması güç olan, kişiyi çıkış yolu bulamaz duruma düşüren duruma ne denir?',
+    ],
+  ),
+
 ];
