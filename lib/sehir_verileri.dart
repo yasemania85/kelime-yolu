@@ -1714,4 +1714,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '41. Bölüm',
+    kelimeler: [
+      'FENER', 'KASET', 'KÜLAH', 'ŞAFT', 'SİMGE',
+      'SÜRAHİ', 'ÇEKİÇ', 'ÇADIR', 'KUMAŞ', 'FIRIN',
+      'TAVAN', 'KÖPRÜ', 'KANTİN', 'KEMER', 'KARTON',
+      'KİREMİT', 'ÇANTA', 'MUSLUK', 'ÇÖZÜM', 'MERMER',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Karanlık ortamlarda çevreyi aydınlatmak için kullanılan taşınabilir ışık aracına ne denir?',
+      'Ses veya görüntü kayıtlarını manyetik bant üzerinde saklayan dikdörtgen kutulu kayıt ortamı nedir?',
+      'Dondurma servisinde sıkça kullanılan, ucu sivri ve koni biçimindeki yiyecek kabına ne denir?',
+      'Motorlu makinelerde dönme hareketini bir parçadan diğerine aktaran mile ne denir?',
+      'Bir düşünceyi, kavramı veya nesneyi temsil eden işarete ne denir?',
+      'Su ve meyve suyu gibi içecekleri koyup servis etmek için kullanılan kulplu kaba ne denir?',
+      'Çivi çakmak veya sert bir cisme darbe uygulamak için kullanılan el aleti nedir?',
+      'Kamp ve doğa gezilerinde geçici barınak olarak kullanılan taşınabilir örtülü yapıya ne denir?',
+      'İpliklerin dokunması veya örülmesiyle elde edilen tekstil malzemesine ne denir?',
+      'Yiyeceklerin sıcak hava veya ısı yardımıyla pişirildiği kapalı mutfak cihazı nedir?',
+      'Bir odanın üst kısmını örten iç yüzeye ne denir?',
+      'Nehir, vadi veya yol gibi engellerin üzerinden geçiş sağlayan yapıya ne denir?',
+      'Okul veya iş yerlerinde yiyecek ve içecek satılan küçük işletmeye ne denir?',
+      'Pantolonun belden düşmesini önlemek için kullanılan, tokalı giysi aksesuarı nedir?',
+      'Kâğıda göre daha kalın ve sert olan, kutu ve ambalaj yapımında kullanılan malzeme nedir?',
+      'Eğimli çatıların üzerini kaplamak için kullanılan, genellikle pişmiş topraktan üretilen yapı malzemesi nedir?',
+      'Eşyaları bir yerden başka bir yere taşımak için kullanılan, kulplu veya askılı taşıma aracına ne denir?',
+      'Su tesisatında suyun akışını açıp kapatmaya yarayan araç nedir?',
+      'Bir problem veya güçlüğü ortadan kaldıran sonuca ne denir?',
+      'Yapı ve heykel yapımında kullanılan, kireç taşının başkalaşmasıyla oluşan doğal taş nedir?',
+    ],
+  ),
+
 ];
