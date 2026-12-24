@@ -2191,4 +2191,39 @@ sorular: [
     ],
   ),
 
+
+
+  SehirBolumu(
+    ad: '55. Bölüm',
+    kelimeler: [
+      'ÇÖKELTİ', 'TÖRPÜ', 'MÜLK', 'TAMİR', 'BİLMECE',
+      'SAYGI', 'KİTAPLIK', 'KARİZMA', 'TAYYARE', 'TASMA',
+      'AŞİRET', 'YALAK', 'SİNEK', 'TURŞU', 'KABAK',
+      'KALFA', 'USTA', 'YONTU', 'SÜVARİ', 'KASABA',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Bir sıvının içinde çözünmeyerek dibe biriken katı maddeye ne denir?',
+      'Metal, ahşap veya tırnak yüzeyini aşındırarak düzeltmek için kullanılan el aletine ne denir?',
+      'Bir kişiye veya kuruma ait olan taşınır ya da taşınmaz malın genel adına ne denir?',
+      'Bozulan veya zarar gören bir eşyanın yeniden çalışır ya da kullanılabilir hâle getirilmesine ne denir?',
+      'Cevabı düşünülerek bulunması gereken, zekâ ve dikkat gerektiren kısa soru veya söz oyununa ne denir?',
+      'Bir kişinin düşüncelerine, haklarına ve değerine önem vererek davranmaya ne denir?',
+      'Kitapların düzenli biçimde yerleştirildiği raflı mobilyaya ne denir?',
+      'Bir kişinin çevresinde hayranlık ve etkileyicilik uyandıran kişisel çekiciliğine ne denir?',
+      'Eski Türkçede motor gücüyle havada uçan taşıt için kullanılan kelime nedir?',
+      'Evcil hayvanların boynuna takılan, gezdirme veya kontrol amacıyla kullanılan kayışa ne denir?',
+      'Ortak soy veya akrabalık bağı etrafında birleşmiş geleneksel topluluk yapısına ne denir?',
+      'Hayvanların su içebilmesi için ahır veya meralarda bulunan uzun su kabına ne denir?',
+      'Genellikle iki kanatlı, bazı türleri hastalık taşıyabilen küçük uçan böcek nedir?',
+      'Sebze veya meyvelerin tuzlu su ya da sirke içinde bekletilerek hazırlanan yiyeceğine ne denir?',
+      'Yemeklerde ve tatlılarda kullanılan, kabakgiller familyasından bir sebze nedir?',
+      'Bir zanaat veya meslekte ustanın yanında çalışarak deneyim kazanmış ara kademe çalışanına ne denir?',
+      'Bir işi veya zanaatı ileri düzeyde bilen, deneyimli kişiye ne denir?',
+      'Taş veya ahşabın oyulup şekillendirilmesiyle ortaya çıkarılan sanat eserine ne denir?',
+      'At üzerinde savaşan veya görev yapan asker sınıfına ne denir?',
+      'Köyden büyük, şehirden küçük yerleşim birimine ne denir?',
+    ],
+  ),
+
 ];
