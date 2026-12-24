@@ -2568,4 +2568,37 @@ sorular: [
     ],
   ),
 
+  SehirBolumu(
+    ad: '66. Bölüm',
+    kelimeler: [
+      'AKINCI', 'AMFORA', 'ATLAS', 'BAĞIŞ', 'BEREKET',
+      'BİLDİRİ', 'DEHLİZ', 'DİVİT', 'GÜLLE', 'HATIRA',
+      'İHTİŞAM', 'KARİNE', 'MİZAN', 'MİMAR', 'NİŞANE',
+      'SÖZCÜK', 'TALİMAT', 'TEBLİĞ', 'VAKIF', 'YAZIT',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Osmanlı döneminde sınır bölgelerinde keşif yapan ve düşman topraklarına akın düzenleyen süvari askerine ne denirdi?',
+      'Antik çağlarda zeytinyağı ve şarap taşımak için kullanılan, genellikle iki kulplu toprak kaba ne denir?',
+      'Dünya ülkelerini, kıtaları ve coğrafi bölgeleri gösteren haritaların bir araya getirildiği kitaba ne denir?',
+      'Bir kişi veya kuruma herhangi bir karşılık beklemeden verilen para ya da mala ne denir?',
+      'Bir yerde ürünün, kazancın veya nimetin bol olması durumuna ne denir?',
+      'Bir kurumun veya topluluğun görüşlerini kamuoyuna duyurmak amacıyla yayımladığı yazılı açıklama nedir?',
+      'Bir binanın içinde odaları veya farklı bölümleri birbirine bağlayan uzun geçide ne denir?',
+      'Osmanlı döneminde yazı yazarken mürekkep taşımak için kullanılan küçük kaba ne ad verilirdi?',
+      'Atletizmde sporcuların belirli bir mesafeye fırlattığı ağır metal küreye ne denir?',
+      'Geçmişte yaşanan bir olayın veya karşılaşılan bir kişinin zihinde kalan izine ne denir?',
+      'Bir yapının veya törenin görkemi ve göz alıcı güzelliğini anlatan kelime nedir?',
+      'Bir olayın doğrudan kanıtı olmamakla birlikte onun hakkında sonuca ulaşmaya yardımcı olan belirtiye ne denir?',
+      'Terazi veya ölçü anlamına gelen, eski metinlerde de kullanılan kelime nedir?',
+      'Binaların tasarımını yapan, yapıların estetik ve işlevsel özelliklerini planlayan meslek sahibi kimdir?',
+      'Bir şeyi hatırlatan veya gösteren belirti, işaret ya da iz anlamına gelen kelime nedir?',
+      'Bir dilde anlam taşıyan, tek başına veya cümle içinde kullanılabilen ses ya da ses topluluğuna ne denir?',
+      'Bir işin nasıl yapılacağını açıklayan emir veya yönlendirmeye ne denir?',
+      'Resmî bir kararın veya bildirimin ilgili kişiye duyurulması işlemine ne denir?',
+      'Belirli bir toplumsal veya hayır amacına hizmet etmek üzere mal ve kaynakların tahsis edildiği kuruma ne denir?',
+      'Taş, mermer veya başka bir yüzey üzerine kazınarak yazılmış tarihî metne ne denir?',
+    ],
+  ),
+
 ];
