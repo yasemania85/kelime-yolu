@@ -2366,4 +2366,39 @@ sorular: [
     ],
   ),
 
+
+
+  SehirBolumu(
+    ad: '60. Bölüm',
+    kelimeler: [
+      'ÖNLÜK', 'ÖRDEK', 'PALET', 'PENSE', 'PERGOLA',
+      'RAHLE', 'RAKET', 'RENDE', 'ROZET', 'SABUN',
+      'SAKSI', 'SALÇA', 'SEHPA', 'SİLGİ', 'TABURE',
+      'TAHTA', 'TALAŞ', 'TAVA', 'TENTE', 'TERLİK',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Yemek yaparken veya çalışırken giysileri kirlenmekten korumak için giyilen giysiye ne denir?',
+      'Perdeli ayakları sayesinde suda kolayca yüzebilen, evcil ve yabani türleri bulunan su kuşu nedir?',
+      'Ressamların boyaları karıştırmak için kullandığı düz yüzeyli araca ne denir?',
+      'Telleri tutmak, bükmek veya sıkıştırmak için kullanılan iki kollu el aleti nedir?',
+      'Bahçe ve teraslarda gölge oluşturmak amacıyla kurulan, üstü açık veya sarmaşıklarla kaplı yapıya ne denir?',
+      'Özellikle dinî metinleri okurken kitabı üzerine koymak için kullanılan katlanabilir küçük sehpaya ne denir?',
+      'Tenis ve badminton gibi sporlarda topa veya tüylü topa vurmak için kullanılan spor aracı nedir?',
+      'Sebze, peynir veya benzeri yiyecekleri küçük parçalara ayırmak için kullanılan mutfak aracı nedir?',
+      'Giysiye iğneyle tutturulan, bir kurumu veya düşünceyi temsil eden küçük simgeye ne denir?',
+      'Su ile birlikte kullanıldığında kir ve yağı temizlemeye yarayan temizlik maddesi nedir?',
+      'Çiçek ve süs bitkilerinin yetiştirilmesi için kullanılan kap nedir?',
+      'Domates veya biberin ezilip yoğunlaştırılmasıyla hazırlanan yemeklik ürüne ne denir?',
+      'Oturma odalarında koltukların yanında veya önünde kullanılan küçük masa türüne ne denir?',
+      'Kalemle yazılmış yazıları veya çizimleri kâğıttan çıkarmaya yarayan araç nedir?',
+      'Sırt dayama yeri bulunmayan, genellikle üç veya dört ayaklı küçük oturma aracına ne denir?',
+      'Ağaç gövdesinin biçilmesiyle elde edilen, mobilya ve yapılarda kullanılan düz ahşap parçaya ne denir?',
+      'Ağaç veya metal işlenirken kesme ve rendeleme sonucunda ortaya çıkan küçük parçalara ne denir?',
+      'Yemekleri ocak üzerinde kızartmak veya kavurmak için kullanılan, genellikle saplı mutfak gereci nedir?',
+      'Balkon, dükkân veya pencereleri güneş ve yağmurdan korumak için açılıp kapanabilen örtüye ne denir?',
+      'Ev içinde veya plajda ayağa kolayca giyilip çıkarılan hafif ayakkabı türü nedir?',
+    ],
+  ),
+
 ];
