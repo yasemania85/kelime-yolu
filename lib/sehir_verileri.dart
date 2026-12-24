@@ -4084,4 +4084,38 @@ sorular: [
       'Belirli bir amaca ulaşmak için izlenen düzenli işlem ve uygulamalar bütününe ne denir?',
     ],
   ),
+
+  SehirBolumu(
+    ad: '106. Bölüm',
+    kelimeler: [
+      'ALVEOL', 'AMİLAZ', 'ASETİK', 'ASTROİT', 'BRONŞ',
+      'ÇANAK', 'DEBİ', 'EPİTEL', 'FREZE', 'KAM',
+      'LENTO', 'MİL', 'ORGAN', 'REAKTİF', 'SABİT',
+      'TANECİK', 'ALÜMİNYUM', 'KATOT', 'METRE', 'MİTİNG',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Akciğerlerde oksijen ve karbondioksit değişiminin gerçekleştiği mikroskobik hava keseciklerine ne denir?',
+      'Tükürükte ve pankreas salgısında bulunan, nişastanın parçalanmasını sağlayan enzime ne denir?',
+      'Sirkeye ekşi tadını veren ve kimyada etanoik asit olarak da bilinen asit hangi sözcükle tanımlanır?',
+      'Beyin ve omurilikte sinir hücrelerini destekleyen, yıldız biçimli glia hücresine ne denir?',
+      'Soluk borusunun akciğerlere doğru ayrılan iki ana hava yolundan her birine ne denir?',
+      'Bitkinin çiçeğinde taç yaprakların altında bulunan, çiçeği tomurcuk hâlindeyken koruyan yaprakların oluşturduğu bölüme ne denir?',
+      'Bir borudan veya kanaldan belirli bir sürede geçen sıvı miktarına ne denir?',
+      'Derinin dış yüzeyini ve iç organların bazı boşluklarını örten hücre dokusuna ne denir?',
+      'Metal, ahşap veya plastik yüzeylerden talaş kaldırarak şekil vermek için kullanılan takım tezgâhına ne denir?',
+      'Dönen hareketi, temas ettiği parçaya belirli bir doğrusal veya salınımlı harekete dönüştüren makine elemanına ne denir?',
+      'Kapı ve pencere açıklıklarının üstünde, duvar yükünü yan bölümlere aktaran yatay yapı elemanına ne denir?',
+      'Makinede dönme hareketini ve torku başka parçalara iletmek amacıyla kullanılan silindirik elemana ne denir?',
+      'Birden fazla dokunun belirli bir görevi yerine getirmek üzere bir araya gelmesiyle oluşan vücut yapısına ne denir?',
+      'Kimyada başka maddelerle tepkimeye girme eğilimi bulunan maddeyi tanımlayan sözcük nedir?',
+      'Konumu, değeri veya durumu değişmeyen bir şeyi tanımlamak için kullanılan sözcük nedir?',
+      'Maddenin yapısını oluşturan ve atom, molekül veya iyon gibi küçük birimleri kapsayan genel kavram nedir?',
+      'Hafifliği ve korozyona dayanıklılığı nedeniyle uçak gövdelerinde ve içecek kutularında kullanılan metal element nedir?',
+      'Elektrokimyasal hücrelerde indirgenme olayının gerçekleştiği elektrota ne denir?',
+      'Uluslararası Birim Sistemi’nde uzunluğun temel ölçü birimi nedir?',
+      'Bir topluluğun belirli bir düşünceyi veya talebi kamuoyuna duyurmak amacıyla geniş katılımla düzenlediği açık toplantıya ne denir?',
+    ],
+  ),
+
 ];
