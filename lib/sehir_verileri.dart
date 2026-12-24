@@ -4186,4 +4186,38 @@ sorular: [
     ],
   ),
 
+  SehirBolumu(
+    ad: '109. Bölüm',
+    kelimeler: [
+      'BİYOTİN', 'DİYAPAZON', 'EŞANJÖR', 'HİDROFİL', 'İZOTON',
+      'KONDANSER', 'LİTOGRAF', 'NİTRİL', 'OKSİT', 'PİROKSEN',
+      'PLANKTON', 'MİYELİN', 'PROTEİN', 'ZİRKONYUM', 'ZİMOGEN',
+      'TİTREŞİM', 'YALITKAN', 'AMNİYON', 'KİTİN', 'FOTOLİZ',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'B7 vitamini olarak bilinen ve vücutta yağ, karbonhidrat ve protein metabolizmasında görev alan vitamin nedir?',
+      'Belirli bir frekansta titreşerek müzik aletlerinin akort edilmesinde kullanılan metal araca ne denir?',
+      'Birbirine karışmayan iki akışkan arasında ısı aktarımı sağlayan cihaza ne denir?',
+      'Su moleküllerini çekme veya suyla kolay etkileşime girme özelliği taşıyan maddeler nasıl tanımlanır?',
+      'Ozmotik basınçları birbirine eşit olan iki çözeltiyi tanımlayan terim nedir?',
+      'Gaz veya buharı soğutarak sıvı hâle dönüştüren cihazın adı nedir?',
+      'Taş yüzey üzerine çizilen desenin baskı yoluyla kâğıda aktarılmasına dayanan yöntemin ürünü nedir?',
+      'Organik kimyada karbon ve azot arasında üçlü bağ içeren fonksiyonel grup hangi bileşik sınıfını tanımlar?',
+      'Bir elementin oksijenle birleşmesi sonucunda oluşan kimyasal bileşiğe ne denir?',
+      'Magmatik ve metamorfik kayaçlarda yaygın bulunan, koyu renkli silikat mineral grubuna ne denir?',
+      'Deniz ve göllerde akıntılarla sürüklenerek yaşayan küçük organizmaların genel adı nedir?',
+      'Sinir hücrelerinin aksonlarını çevreleyerek sinir iletimini hızlandıran yağlı kılıfa ne denir?',
+      'Amino asitlerin birbirine bağlanmasıyla oluşan ve canlılarda yapı ile işlev bakımından önemli görevler üstlenen molekül nedir?',
+      'Atom numarası 40 olan, nükleer sanayide ve dayanıklı alaşımlarda kullanılan metal element nedir?',
+      'Enzimlerin başlangıçta etkin olmayan öncül biçimine ne denir?',
+      'Bir cismin denge konumu çevresinde tekrarlayan ileri geri hareketine ne denir?',
+      'Elektrik akımının geçişine yüksek direnç gösteren malzemeler nasıl adlandırılır?',
+      'Anne karnındaki embriyoyu çevreleyen ve içinde amniyon sıvısı bulunan zarın adı nedir?',
+      'Böceklerin dış iskeletinde ve mantar hücre duvarında bulunan dayanıklı yapısal polisakkarit nedir?',
+      'Işık enerjisinin etkisiyle bir molekülün kimyasal bağlarının parçalanması olayına ne denir?',
+    ],
+  ),
+
+
 ];
