@@ -2902,4 +2902,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '76. Bölüm',
+    kelimeler: [
+      'AKREP', 'ALERJİ', 'ALFABE', 'ALICI', 'ALTIN',
+      'AMİGO', 'ANTİLOP', 'AYNA', 'BADE', 'BALAST',
+      'BATIK', 'BAYAT', 'BİBER', 'BUKET', 'BURGU',
+      'ÇAKI', 'DAMBIL', 'ELÇİ', 'EMZİK', 'HİLAL',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Kuyruğunun ucunda zehirli iğnesi bulunan, örümceğimsiler sınıfındaki eklembacaklı hangisidir?',
+      'Bağışıklık sisteminin polen, toz veya bazı besinlere karşı aşırı tepki vermesine ne denir?',
+      'Bir dildeki sesleri yazıyla göstermeye yarayan harflerin belirli sıraya göre dizilmesine ne denir?',
+      'Bir malı veya hizmeti satın alan kişiye ne denir?',
+      'Kuyumculukta kullanılan, kimyasal simgesi Au olan değerli metal hangisidir?',
+      'Spor karşılaşmalarında taraftarları tezahüratlarla yönlendiren kişiye ne denir?',
+      'Uzun ve ince bacaklarıyla hızlı koşabilen, çoğunlukla Afrika'da yaşayan boynuzlu otçul hayvan hangisidir?',
+      'Işığı yansıtarak karşısındaki nesnelerin görüntüsünü gösteren düz yüzeye ne denir?',
+      'Divan edebiyatında şarap anlamında kullanılan sözcük nedir?',
+      'Demiryolu raylarının altında bulunan, traversleri sabitleyen taş tabakasına ne denir?',
+      'Bir geminin deniz veya göl tabanına gömülmüş kalıntısına ne denir?',
+      'Tazeliğini kaybetmiş, özellikle ekmek ve yiyecekler için kullanılan kelime nedir?',
+      'Acı veya tatlı çeşitleri bulunan, yemeklerde ve salatalarda kullanılan sebze nedir?',
+      'Bir araya getirilerek düzenlenmiş çiçek topluluğuna ne denir?',
+      'Ahşap veya metal yüzeylerde delik açmaya yarayan, döner hareketle çalışan aletin adı nedir?',
+      'Katlanabilir küçük bıçağı ve çeşitli yardımcı parçaları bulunan cep aletine ne denir?',
+      'Ağırlık antrenmanlarında iki elle veya tek elle kaldırılan kısa saplı spor ekipmanına ne denir?',
+      'Bir devleti başka bir ülkede resmen temsil eden diplomata ne denir?',
+      'Bebeklerin sakinleşmek amacıyla ağızlarına aldığı, genellikle kauçuk veya silikondan yapılan ürüne ne denir?',
+      'Ayın ince yay biçiminde görünen evresine ne denir?',
+    ],
+  ),
+
 ];
