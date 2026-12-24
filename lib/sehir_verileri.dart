@@ -4152,4 +4152,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '108. Bölüm',
+    kelimeler: [
+      'ARŞİVİST', 'BATİMETRİ', 'BOKSİT', 'BORDÜR', 'ÇALGI',
+      'DAĞARCIK', 'DERİŞİM', 'EKOL', 'FİGÜRAN', 'FİYASKO',
+      'HADDE', 'HELEZON', 'HİPODROM', 'İMGELEM', 'İNTİBA',
+      'MECMUA', 'MENFEZ', 'PATOZ', 'SERİGRAFİ', 'METRONOM',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Tarihî belgeleri ve kayıtları düzenleyen, koruyan ve araştırmacıların erişimine sunan uzmana ne denir?',
+      'Deniz ve göl tabanlarının derinliklerini ölçme ve su altı haritalarını oluşturma alanına ne denir?',
+      'Alüminyum üretiminde kullanılan başlıca alüminyum cevherine ne denir?',
+      'Kaldırım ile taşıt yolu arasındaki sınırı belirlemek için kullanılan kenar taşına ne denir?',
+      'Müzik üretmek amacıyla ses çıkaran araçların genel adına ne denir?',
+      'Bir kişinin bildiği ve kullanabildiği sözcüklerin oluşturduğu birikime ne denir?',
+      'Bir çözeltide bulunan çözünen maddenin miktarını ifade eden kimya terimi nedir?',
+      'Sanat, bilim veya düşünce alanında ortak ilkeleri benimseyen akım ya da okul nasıl adlandırılır?',
+      'Film ve dizilerde genellikle arka planda kısa süreli rol alan oyuncuya ne denir?',
+      'Bir girişimin beklenen sonucu vermeyerek büyük başarısızlıkla sonuçlanmasına ne denir?',
+      'Metalleri merdaneler arasından geçirerek inceltmeye ve biçimlendirmeye yarayan tezgâha ne denir?',
+      'Vida veya yay biçiminde, sarmal olarak kıvrılan geometrik şekle ne denir?',
+      'At yarışlarının düzenlendiği özel pist ve tesislere ne ad verilir?',
+      'Zihinde daha önce görülmemiş veya yaşanmamış görüntü ve tasarımları canlandırma yetisine ne denir?',
+      'Bir kişi veya olay hakkında edinilen ilk izlenime ne denir?',
+      'Çeşitli yazıların, incelemelerin ve görsellerin bir araya getirildiği süreli yayına eski dilde ne denir?',
+      'Bir yapıda hava veya suyun geçmesini sağlayan açıklığa ne denir?',
+      'Tahılların başak veya saplarından tanelerini ayırmak için kullanılan tarım makinesine ne denir?',
+      'Mürekkebin elek biçimli bir kalıptan geçirilerek yüzeye aktarıldığı baskı tekniğine ne denir?',
+      'Müzisyenlerin belirli bir tempoda çalabilmesi için düzenli vuruşlar veren cihaza ne denir?',
+    ],
+  ),
+
 ];
