@@ -3242,4 +3242,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '86. Bölüm',
+    kelimeler: [
+      'ALİZE', 'ARITMA', 'BAĞLAM', 'BAKİYE', 'BALÇIK',
+      'BASKÜL', 'BATAKLIK', 'BUHAR', 'BURÇ', 'CİLT',
+      'DÜĞÜM', 'ELDİVEN', 'EŞARP', 'EVREN', 'İNCİ',
+      'KALORİ', 'KANUN', 'KAZAN', 'MERHEM', 'NEHİR',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Tropikal bölgelerde yıl boyunca genellikle aynı yönde esen düzenli rüzgârlara ne denir?',
+      'Suyun veya başka bir maddenin içindeki istenmeyen kirleticilerin uzaklaştırılması işlemine ne denir?',
+      'Bir sözcüğün veya ifadenin anlamını belirleyen çevresindeki metin ve koşulların bütününe ne denir?',
+      'Bir hesapta harcamalar veya ödemeler yapıldıktan sonra geriye kalan tutara ne denir?',
+      'Su ile toprağın karışması sonucu oluşan koyu kıvamlı çamura ne denir?',
+      'İnsanların veya eşyaların ağırlığını ölçmek için kullanılan alet nedir?',
+      'Suyun biriktiği, zemini sürekli ıslak ve çamurlu olan sulak araziye ne denir?',
+      'Suyun ısı etkisiyle gaz hâline dönüşmesi sonucunda oluşan maddeye ne denir?',
+      'Eski kalelerin savunma amacıyla yapılan, duvarlarından dışarı doğru yükselen kule bölümüne ne denir?',
+      'Bir kitabın sayfalarını bir arada tutan dış kapaklı bölümüne ne denir?',
+      'Bir ip veya ipin benzeri malzemenin kendi üzerine dolanıp sıkıştırılmasıyla oluşan bağlantıya ne denir?',
+      'Elleri soğuktan, kirden veya dış etkenlerden korumak için giyilen giysiye ne denir?',
+      'Genellikle kadınların başlarına veya boyunlarına bağladıkları ince kumaş aksesuar nedir?',
+      'İçinde galaksilerin, yıldızların, gezegenlerin ve tüm uzayın bulunduğu bütünlüğe ne denir?',
+      'Bazı deniz yumuşakçalarının içinde oluşan, takı yapımında kullanılan parlak ve değerli tanecik nedir?',
+      'Besinlerin vücuda sağladığı enerji miktarını ifade etmek için kullanılan ölçü birimi nedir?',
+      'Devlet tarafından konulan ve toplumdaki kişilerin uymak zorunda olduğu yazılı hukuk kuralına ne denir?',
+      'Yemek pişirmek veya su ısıtmak amacıyla kullanılan, genellikle geniş ve derin metal kaba ne denir?',
+      'Ciltteki bazı sorunların giderilmesi amacıyla sürülerek kullanılan yarı katı ilaç türüne ne denir?',
+      'Kaynağından doğup yatağı boyunca akarak denize, göle veya başka bir akarsuya ulaşan büyük su akıntısına ne denir?',
+    ],
+  ),
+
 ];
