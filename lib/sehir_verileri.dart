@@ -1748,4 +1748,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '42. Bölüm',
+    kelimeler: [
+      'TERMOS', 'HİGROMETRE', 'HİDROMETRE', 'KONVEYÖR', 'HİDROLİK',
+      'PERİSKOP', 'BİBERON', 'MİKNATIS', 'KUMPAS', 'PIRLANTA',
+      'ZİNCİR', 'BİLEŞİM', 'DİNAMO', 'YALITIM', 'SÜPAP',
+      'HİJYEN', 'KABUK', 'TÜRBİN', 'REDÜKTÖR', 'PUS',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Sıcak veya soğuk içeceklerin sıcaklığını uzun süre korumaya yarayan yalıtımlı kaba ne denir?',
+      'Havadaki nem oranını ölçmek için kullanılan cihaz nedir?',
+      'Sıvıların yoğunluğunu belirlemek için sıvı içinde yüzdürülerek kullanılan ölçüm aracı nedir?',
+      'Fabrikalarda ürünleri bir noktadan başka bir noktaya sürekli taşımaya yarayan sistem nedir?',
+      'Su veya başka bir sıvının basıncından yararlanarak makine ve düzeneklerin çalışmasını sağlayan teknik alan nedir?',
+      'Denizaltıların su yüzeyinin üzerini görebilmesini sağlayan optik araç nedir?',
+      'Bebeklere süt veya mama vermek için kullanılan, emzikli kap nedir?',
+      'Demir gibi bazı metalleri çekebilen ve çevresinde manyetik alan oluşturan cisim nedir?',
+      'Bir cismin iç, dış çapını ve derinliğini hassas biçimde ölçmek için kullanılan ölçüm aleti nedir?',
+      'Kesilerek ve parlatılarak mücevher hâline getirilen, elmasın değerli taş olarak kullanılan biçimine ne denir?',
+      'Birbirine geçmiş metal halkalardan oluşan bağlantı ve taşıma aracına ne denir?',
+      'İki veya daha fazla elementin belirli oranlarda bir araya gelmesiyle oluşan kimyasal maddeye ne denir?',
+      'Hareket enerjisini elektrik enerjisine dönüştürerek elektrik üreten düzeneğe ne denir?',
+      'Isı, ses veya elektriğin bir ortamdan diğerine geçişini azaltmak için yapılan uygulamaya ne denir?',
+      'İçten yanmalı motorlarda silindire hava-yakıt karışımının girişini ve egzoz gazlarının çıkışını kontrol eden parçaya ne denir?',
+      'Sağlığı korumak ve hastalıkların yayılmasını önlemek amacıyla temizlik kurallarına uyma durumuna ne denir?',
+      'Kaplumbağa gibi bazı hayvanların vücudunu dış etkenlerden koruyan sert dış örtüye ne denir?',
+      'Akışkanın enerjisini dönme hareketine çevirerek mekanik güç üreten makine nedir?',
+      'Motorun dönme hızını düşürürken çıkış torkunu artırmak için kullanılan dişli mekanizmasına ne denir?',
+      'Görüş mesafesini azaltan, havada asılı çok küçük su damlacıkları veya parçacıkların oluşturduğu bulanıklığa ne denir?',
+    ],
+  ),
+
 ];
