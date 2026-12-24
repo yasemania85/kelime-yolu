@@ -3310,4 +3310,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '88. Bölüm',
+    kelimeler: [
+      'ALGI', 'ALKIŞ', 'BERE', 'BETON', 'BÖREK',
+      'DALGA', 'DAMGA', 'DENEY', 'DÖŞEK', 'EKMEK',
+      'EKRAN', 'ELMA', 'EMEK', 'ERDEM', 'FAKS',
+      'FARE', 'FİKİR', 'FİLM', 'FREN', 'GÜVEN',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'İnsanların çevrelerinden gelen bilgileri duyuları ve zihinleri aracılığıyla anlamlandırma sürecine ne denir?',
+      'Bir gösteriyi beğendiğini belirtmek için elleri birbirine vurarak çıkarılan sese ne denir?',
+      'Soğuk havalarda başı sıcak tutmak için örme kumaştan yapılan giysiye ne denir?',
+      'Çimento, su ve agrega karışımından elde edilen, inşaatlarda yaygın kullanılan yapı malzemesi nedir?',
+      'İnce hamur katlarının arasına peynir, kıyma veya sebze konularak hazırlanan geleneksel yiyecek nedir?',
+      'Deniz veya göl yüzeyinde rüzgârın etkisiyle oluşan yükselip alçalan su hareketine ne denir?',
+      'Bir eşyanın veya belgenin üzerine kimlik, onay ya da aidiyet belirtmek amacıyla basılan işarete ne denir?',
+      'Bir varsayımı sınamak veya bilimsel bir sonucu gözlemlemek amacıyla kontrollü biçimde yapılan çalışmaya ne denir?',
+      'Yatakta üzerine uzanılan, içi dolgu malzemesiyle hazırlanmış yumuşak bölüme ne denir?',
+      'Un, su ve mayayla hazırlanan hamurun pişirilmesiyle elde edilen temel besin nedir?',
+      'Televizyon, telefon ve bilgisayarda görüntülerin izlendiği düz yüzeye ne denir?',
+      'Çekirdekli, genellikle yuvarlak biçimli ve farklı renklerde yetişen meyve nedir?',
+      'Bir işi gerçekleştirmek için harcanan beden veya zihin çabasına ne denir?',
+      'İnsanın davranışlarında doğruluk, iyilik ve ahlaki olgunluk göstermesini sağlayan olumlu niteliğe ne denir?',
+      'Belgelerin telefon hattı üzerinden başka bir cihaza görüntü olarak gönderilmesini sağlayan iletişim sistemine ne denir?',
+      'Bilgisayar ekranındaki imleci hareket ettirmek ve seçim yapmak için kullanılan giriş aygıtı nedir?',
+      'Bir konu üzerinde zihinde oluşan düşünce veya tasarıya ne denir?',
+      'Hareketli görüntülerin belirli bir anlatım içinde bir araya getirilmesiyle oluşturulan sinema eserine ne denir?',
+      'Hareket hâlindeki aracın hızını azaltmaya veya tamamen durmasını sağlamaya yarayan mekanizmaya ne denir?',
+      'Bir kişinin ya da kurumun sözlerine ve davranışlarına inanıp ona dayanabilme duygusuna ne denir?',
+    ],
+  ),
+
 ];
