@@ -1510,4 +1510,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '35. Bölüm',
+    kelimeler: [
+      'PAPATYA', 'KUMRU', 'KARBON', 'ŞEF', 'KARDELEN',
+      'KİMYON', 'SAYDAM', 'SÜPÜRGE', 'KUMANDA', 'MÜREKKEP',
+      'MANTAR', 'KAPLAN', 'ÇINAR', 'KÖKNAR', 'KAVAK',
+      'KARPUZ', 'KAVANOZ', 'ÇİĞDEM', 'KORNA', 'MÜHÜR',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Bahar aylarında açan, beyaz veya pembe çiçekleriyle tanınan süs bitkisi nedir?',
+      'Güvercingiller familyasından, küçük gövdeli ve genellikle ormanlık alanlarda yaşayan kuş nedir?',
+      'Canlıların yapısında bulunan ve kimyanın temel elementlerinden biri olan element nedir?',
+      'Bir orkestrada ritmi ve tempoyu belirlemek için müzisyenleri yöneten kişiye ne denir?',
+      'Kış sonunda veya ilkbahar başında çiçek açabilen, beyaz yapraklı soğanlı bitki nedir?',
+      'Yemeklerde baharat olarak kullanılan, aromatik kokulu küçük tohum nedir?',
+      'Işığı geçiren ve arkasındaki nesnelerin görülmesini sağlayan yüzeyin özelliği nedir?',
+      'Toz ve kirleri temizlemek için kullanılan, saplı temizlik aracı nedir?',
+      'Televizyon veya elektronik cihazları uzaktan yönetmeye yarayan araç nedir?',
+      'Yazı yazmak ve baskı yapmak için kullanılan renkli sıvı madde nedir?',
+      'Ormanlarda yetişebilen, şapkalı ve gövdeli canlı grubuna ne denir?',
+      'Büyük kedigiller familyasına ait, çizgili kürküyle tanınan yırtıcı hayvan nedir?',
+      'Geniş gövdeli, uzun ömürlü ve yaprak döken ağaç türü nedir?',
+      'İğne yapraklı, kozalak oluşturan ve soğuk bölgelerde yetişebilen ağaç nedir?',
+      'İlkbaharda yapraklanan, gövdesi genellikle düzgün ve açık renkli olan ağaç türü nedir?',
+      'Yeşil kabuklu, kırmızı ve sulu iç kısmıyla bilinen yaz meyvesi nedir?',
+      'Sıvıları saklamak için kullanılan, genellikle camdan yapılan geniş ağızlı kap nedir?',
+      'İlkbaharda açan, mor, sarı veya beyaz çiçekleri bulunan soğanlı süs bitkisi nedir?',
+      'Araçlarda sesli uyarı vermek için kullanılan elektrikli ses düzeneği nedir?',
+      'Bir belgeyi, ürünü veya eşyanın resmî onayını belirtmek için kullanılan baskı işareti nedir?',
+    ],
+  ),
+
 ];
