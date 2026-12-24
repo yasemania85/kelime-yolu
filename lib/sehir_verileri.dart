@@ -2936,4 +2936,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '77. Bölüm',
+    kelimeler: [
+      'ABONE', 'ACEMİ', 'ADIM', 'AKSİYOM', 'ALEV',
+      'ANAFOR', 'ANLAM', 'APART', 'ARABA', 'BALIK',
+      'BANT', 'BEBEK', 'BEZ', 'ÇARPI', 'DİSKET',
+      'FÜZE', 'KADİFE', 'KAMYON', 'KUMBARA', 'TESPİH',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Bir gazete, dergi veya dijital hizmeti düzenli olarak takip etmek için üyelik yaptıran kişiye ne denir?',
+      'Bir işi henüz yeterince öğrenmemiş, deneyimi az olan kişiyi tanımlayan kelime nedir?',
+      'Yürürken bir ayağın diğerinin önüne atılmasıyla oluşan hareketin adı nedir?',
+      'Matematikte kanıtlanmadan doğru kabul edilen temel önermeye ne denir?',
+      'Yanma sırasında ortaya çıkan ışıklı ve sıcak gaz bölümüne ne denir?',
+      'Deniz veya akarsu yüzeyinde suyun dairesel biçimde dönmesiyle oluşan girdaba ne denir?',
+      'Bir sözcüğün, işaretin veya ifadenin zihinde uyandırdığı kavrama ne denir?',
+      'Genellikle mutfak bölümü de bulunan, kısa veya uzun süreli konaklamaya uygun küçük daire türüne ne denir?',
+      'İnsan veya yük taşımak için tekerlekli olarak kullanılan motorlu ya da motorsuz taşıta ne denir?',
+      'Solungaçlarıyla solunum yapan ve çoğunlukla yüzgeçleriyle hareket eden su canlısı nedir?',
+      'Bir yüzeyi yapıştırmak, kapatmak veya sabitlemek için kullanılan ince şeride ne denir?',
+      'Doğumdan sonraki ilk gelişim dönemindeki çok küçük yaştaki insana ne denir?',
+      'Dokuma veya örme yoluyla elde edilen, temizlik ve giyim gibi alanlarda kullanılan kumaş parçasına ne denir?',
+      'Matematikte iki veya daha fazla sayının çarpılması sonucunu gösteren işaretin adı nedir?',
+      'Geçmişte bilgisayarlarda dosya saklamak ve taşımak için kullanılan esnek manyetik veri ortamı nedir?',
+      'Hedefine doğru kendi itme sistemiyle ilerleyen güdümlü roket türüne ne denir?',
+      'Yüzeyinde kısa ve sık tüyler bulunan, yumuşak dokulu kumaş türü nedir?',
+      'Genellikle ağır yükleri taşımak amacıyla kullanılan büyük motorlu kara taşıtı nedir?',
+      'Para biriktirmek amacıyla kullanılan, genellikle küçük bir para giriş deliği bulunan kaba ne denir?',
+      'Genellikle boncukların bir ip üzerine dizilmesiyle oluşturulan, sayma veya zikir amacıyla kullanılan nesne nedir?',
+    ],
+  ),
+
 ];
