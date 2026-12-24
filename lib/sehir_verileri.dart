@@ -1951,4 +1951,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '48. Bölüm',
+    kelimeler: [
+      'YOSUN', 'TORTU', 'SAZLIK', 'EKVATOR', 'YÜKLEM',
+      'ÖZNE', 'BANDO', 'POLEN', 'TOHUM', 'LENF',
+      'DALAK', 'PLAZMA', 'KADRAN', 'ÇÖZÜCÜ', 'TAHIL',
+      'BİLEŞKE', 'SARKIT', 'DİKİT', 'ARPEJ', 'NÜANS',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Su ortamlarında yaşayan, fotosentez yapabilen ancak gerçek kök, gövde ve yaprak yapısı bulunmayan canlı grubu nedir?',
+      'Bir sıvının içindeki katı parçacıkların zamanla dibe çökmesiyle oluşan birikintiye ne denir?',
+      'Göl ve akarsu kıyılarında saz bitkilerinin yoğun biçimde yetiştiği sulak alana ne denir?',
+      'Dünya’yı Kuzey ve Güney yarımküre olarak ikiye ayıran hayalî çizginin adı nedir?',
+      'Bir cümlede yapılan işi, oluşu veya durumu bildiren temel ögeye ne denir?',
+      'Cümlede işi yapan veya hakkında bilgi verilen ögeye ne denir?',
+      'Bir müzik topluluğunda nefesli ve vurmalı çalgılarla birlikte yürüyüş veya törenlerde müzik yapan topluluğa ne denir?',
+      'Çiçekli bitkilerin erkek üreme hücrelerini taşıyan ince tozlara ne denir?',
+      'Bitkilerde embriyoyu ve besin deposunu barındıran üreme yapısı nedir?',
+      'Lenf damarlarında dolaşan, bağışıklık sisteminde görev alan renksiz sıvıya ne denir?',
+      'İnsan vücudunda kanı süzen ve bağışıklık sistemine katkıda bulunan organ nedir?',
+      'Kanın hücreler dışında kalan, büyük ölçüde sudan oluşan sıvı bölümüne ne denir?',
+      'Saat veya ölçüm cihazlarında rakamların ve göstergelerin bulunduğu ön yüzeye ne denir?',
+      'Bir maddeyi çözerek homojen bir karışım oluşturmasını sağlayan sıvı veya maddeye ne denir?',
+      'Buğday, arpa ve mısır gibi beslenmede kullanılan bitkilerin ortak adı nedir?',
+      'Matematikte iki veya daha fazla vektörün toplamını temsil eden vektöre ne denir?',
+      'Mağara tavanından aşağı doğru sarkarak oluşan mineral birikimine ne denir?',
+      'Mağara tabanından yukarı doğru büyüyen mineral oluşumuna ne denir?',
+      'Bir akorun notalarının aynı anda değil, art arda çalınması tekniğine ne denir?',
+      'Bir düşünce, ses veya anlatımdaki ince farklılık ve ayrıntıya ne denir?',
+    ],
+  ),
+
 ];
