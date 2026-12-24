@@ -2970,4 +2970,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '78. Bölüm',
+    kelimeler: [
+      'APSE', 'ASKER', 'AVUÇ', 'AYRAÇ', 'BAĞLAÇ',
+      'BARINAK', 'BİNA', 'BİSKÜVİ', 'BOSTAN', 'BOYUT',
+      'BUJİ', 'ÇİZELGE', 'DAMAR', 'DERECE', 'DİLİM',
+      'DOLAP', 'DÖNEM', 'ELEK', 'ETİKET', 'GÖL',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Vücudun bir bölgesinde iltihap birikmesiyle oluşan, içi irin dolu şişlik nedir?',
+      'Bir ülkenin silahlı kuvvetlerinde görev yapan kişiye ne denir?',
+      'Elin parmaklarla bilek arasında kalan, nesneleri tutmaya yarayan iç kısmına ne denir?',
+      'Yazıda bir cümleye ek bilgi yerleştirmek için kullanılan, iki taraflı noktalama işaretine ne denir?',
+      'Cümlede sözcükleri veya cümleleri birbirine bağlayan dil bilgisi unsuruna ne denir?',
+      'İnsanların veya hayvanların kötü hava koşullarından korunmak için sığındığı yere ne denir?',
+      'İnsanların yaşaması, çalışması veya başka faaliyetlerde bulunması için inşa edilen yapıya ne denir?',
+      'Un, şeker ve yağ gibi malzemelerle hazırlanıp fırında pişirilen kuru atıştırmalık nedir?',
+      'Sebze ve meyve yetiştirmek amacıyla ayrılmış bahçe veya tarım alanına ne denir?',
+      'Bir nesnenin uzunluk, genişlik ve yükseklik gibi ölçülerinin her birine ne denir?',
+      'Benzinli motorlarda yakıt-hava karışımını ateşlemek için kıvılcım oluşturan parçaya ne denir?',
+      'Bilgilerin satır ve sütunlar hâlinde düzenlenerek gösterildiği tabloya ne denir?',
+      'Kanı vücudun farklı bölgelerine taşıyan veya kalbe geri götüren boru biçimindeki yapıya ne denir?',
+      'Sıcaklık veya açı gibi değerleri ölçerken kullanılan birim ya da ölçü basamağına ne denir?',
+      'Ekmek, pasta veya karpuz gibi yiyeceklerden kesilerek ayrılan parçalardan her birine ne denir?',
+      'Eşyaların, giysilerin veya mutfak malzemelerinin saklandığı kapaklı mobilyaya ne denir?',
+      'Bir olayın, sürecin veya tarihsel gelişimin belirli başlangıç ve bitiş sınırları olan zaman aralığına ne denir?',
+      'Un gibi ince malzemeleri parçacıklarına göre ayırmak için kullanılan, gözenekli yüzeye sahip araca ne denir?',
+      'Bir ürünün adı, fiyatı veya özellikleri hakkında bilgi veren küçük yazılı kâğıda ne denir?',
+      'Kara parçalarıyla çevrili, denizle doğrudan bağlantısı bulunmayan doğal su birikintisine ne denir?',
+    ],
+  ),
+
 ];
