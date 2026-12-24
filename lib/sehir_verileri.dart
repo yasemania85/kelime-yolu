@@ -3106,4 +3106,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '82. Bölüm',
+    kelimeler: [
+      'ELİFBA', 'İĞNE', 'İMALAT', 'İŞARET', 'JEST',
+      'KAPİŞON', 'KOKU', 'LİMON', 'MİKTAR', 'NAKİT',
+      'NANE', 'ODAK', 'OLUK', 'ORMAN', 'OYUK',
+      'ÖRGÜ', 'PAKET', 'POMPA', 'REÇETE', 'SAYAÇ',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Arap alfabesinin ilk harfini esas alan, eski Türkçe metinlerde alfabe anlamında da kullanılan sözcük nedir?',
+      'Dikiş yaparken ipliği kumaştan geçirmek için kullanılan, sivri uçlu ince araca ne denir?',
+      'Ham maddeyi işleyerek yeni bir ürün ortaya çıkarma faaliyetine ne denir?',
+      'Bir şeyi belirtmek, göstermek veya anlatmak amacıyla kullanılan sembol ya da belirtiye ne denir?',
+      'Konuşma sırasında el, kol veya beden hareketleriyle anlatımı destekleyen davranışa ne denir?',
+      'Mont, sweatshirt veya yağmurluk gibi giysilerin başı örten bölümüne ne denir?',
+      'Bir maddenin burun yoluyla algılanan duyusal özelliğine ne denir?',
+      'Ekşi tadıyla bilinen, C vitamini içeren sarı renkli turunçgil meyvesi nedir?',
+      'Bir şeyin ne kadar olduğunu belirten ölçü veya nicelik ifadesine ne denir?',
+      'Ödeme işlemlerinde doğrudan kullanılan kâğıt veya madeni paraya ne denir?',
+      'Yemeklerde ve içeceklerde kullanılan, ferahlatıcı kokusuyla tanınan aromatik bitki nedir?',
+      'Bir merceğin ışınları topladığı veya dikkatin yoğunlaştığı merkezî noktaya ne denir?',
+      'Çatıdan veya bir yüzeyden akan yağmur suyunu belirli bir yöne taşıyan kanala ne denir?',
+      'Çok sayıda ağacın ve çeşitli canlıların bir arada bulunduğu geniş doğal ekosisteme ne denir?',
+      'Bir yüzeyin içinde dışarıya doğru çıkıntı yapmayan, içeri doğru oluşmuş boşluğa ne denir?',
+      'İpliklerin veya saç tellerinin belirli bir düzenle birbirine geçirilmesiyle oluşan yapıya ne denir?',
+      'Bir ürünün taşınması veya saklanması için sarılıp kapatılmış hâline ne denir?',
+      'Sıvı veya gazları bir yerden başka bir yere basınçla aktarmaya yarayan mekanik araca ne denir?',
+      'Doktorun hastasına kullanacağı ilaçları ve tedavi talimatlarını yazdığı belgeye ne denir?',
+      'Elektrik, su veya doğal gaz tüketimini ölçerek kaydeden cihaza ne denir?',
+    ],
+  ),
+
 ];
