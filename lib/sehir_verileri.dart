@@ -3140,4 +3140,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '83. Bölüm',
+    kelimeler: [
+      'AĞARTI', 'AĞDAK', 'AĞNAM', 'AKASMA', 'AKRİLİK',
+      'AKSAM', 'ALENİ', 'ANASON', 'ARALIK', 'ASBEST',
+      'AŞİNA', 'AYAK', 'AYAR', 'AYLA', 'BAHİS',
+      'BATİK', 'BAYKUŞ', 'BEHER', 'BEKÇİ', 'BELGE',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Özellikle saçlarda veya kumaşlarda rengin beyazlaması ya da açılması durumuna ne denir?',
+      'Bir yüzeye yapışan, yoğun ve yapışkan kıvamlı maddeyi tanımlayan sözcük nedir?',
+      'Osmanlı döneminde koyun ve keçi gibi küçükbaş hayvanlardan alınan vergiye ne denirdi?',
+      'Bitkilerde veya ağaçlarda öz suyun dışarı sızmasıyla oluşan akıntıya ne denir?',
+      'Boya, tekstil ve plastik üretiminde kullanılan sentetik polimer türüne ne denir?',
+      'Bir bütünün birbirinden ayrılabilen parçalarından her birine ne denir?',
+      'Herkesin gözü önünde gerçekleşen, gizli olmayan durumları tanımlayan kelime nedir?',
+      'Kendine özgü kokusu bulunan, bazı içeceklerde ve hamur işlerinde kullanılan aromatik bitki nedir?',
+      'İki nokta veya değer arasında kalan mesafeye ya da zaman boşluğuna ne denir?',
+      'Geçmişte yalıtım ve yapı malzemelerinde kullanılmış, lifleri solunduğunda ciddi sağlık riski taşıyan mineral grubu nedir?',
+      'Bir kişiyi, yeri veya konuyu önceden tanıyan, ona yabancı olmayan kişiyi tanımlayan kelime nedir?',
+      'İnsan vücudunda yürümeyi ve ayakta durmayı sağlayan, bacağın alt ucundaki organ nedir?',
+      'Bir cihazın veya sistemin istenen şekilde çalışması için yapılan düzenlemeye ne denir?',
+      'Ayın veya parlak bir ışık kaynağının çevresinde görülen ışıklı halkaya ne denir?',
+      'Bir olayın sonucu üzerine para veya değerli bir şey ortaya konularak yapılan iddiaya ne denir?',
+      'Kumaşın belirli bölümlerinin bağlanıp boyanmasıyla desen oluşturulan geleneksel tekstil tekniğine ne denir?',
+      'Büyük gözleri ve gece avlanma yeteneğiyle tanınan yırtıcı kuş hangisidir?',
+      'Laboratuvarlarda sıvıları karıştırmak, ısıtmak veya ölçmek için kullanılan silindirik cam kaba ne denir?',
+      'Belirli bir alanı, binayı veya tesisi korumakla görevli kişiye ne denir?',
+      'Bir bilgiyi, olayı veya hakkı yazılı ya da görsel biçimde kanıtlayan resmî veya özel kayda ne denir?',
+    ],
+  ),
+
 ];
