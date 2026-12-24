@@ -3038,4 +3038,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '80. Bölüm',
+    kelimeler: [
+      'AĞAÇ', 'AKTAR', 'ALÇAK', 'AMİRAL', 'ANTRAKTİT',
+      'ASİL', 'BATON', 'BİNEK', 'DİSK', 'DÜRÜM',
+      'ERZAK', 'ESANS', 'GARAJ', 'HALAT', 'HAMAK',
+      'HURMA', 'İKAZ', 'İKİZ', 'İLAÇ', 'KAFES',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Kökleriyle toprağa tutunan, gövdesi odunsu olan ve dallarında yaprak taşıyan çok yıllık bitkiye ne denir?',
+      'Baharat, bitkisel ürün ve çeşitli doğal malzemeleri satan esnafa ne denir?',
+      'Yüksekliği az olan veya çevresine göre daha aşağıda bulunan nesneleri tanımlayan kelime nedir?',
+      'Deniz kuvvetlerinde üst düzey komuta görevlerinde bulunan askerî rütbe sahibine ne denir?',
+      'Çok yüksek karbon oranına sahip, sert ve parlak görünümlü kömür türüne ne denir?',
+      'Soylu bir aileden gelen veya soyluluk niteliği taşıyan kişiyi tanımlayan kelime nedir?',
+      'Kayak yaparken denge sağlamak ve hareketi desteklemek için elde taşınan uzun çubuklardan her birine ne denir?',
+      'İnsan taşımak amacıyla kullanılan, özellikle otomobiller için tercih edilen taşıt türünü belirten kelime nedir?',
+      'Bilgisayarlarda veya elektronik cihazlarda veri depolamak için kullanılan yuvarlak ya da katı depolama ortamına ne denir?',
+      'İnce ekmeğin içine çeşitli yiyecekler konularak sarılmasıyla hazırlanan yiyeceğe ne denir?',
+      'Bir evin veya topluluğun ihtiyaçları için önceden depolanan temel yiyecek ve tüketim malzemelerine ne denir?',
+      'Parfüm ve kozmetik ürünlerine koku vermek amacıyla kullanılan yoğun kokulu öz maddeye ne denir?',
+      'Otomobillerin park edildiği veya bakımının yapıldığı kapalı alana ne denir?',
+      'Yük çekmek, bağlamak veya sabitlemek amacıyla kullanılan kalın ve sağlam ipe ne denir?',
+      'İki ağaç veya destek arasına gerilerek uzanıp dinlenmek için kullanılan askılı yatağa ne denir?',
+      'Özellikle sıcak iklimlerde yetişen hurma palmiyesinin tatlı meyvesine ne denir?',
+      'Bir kişiyi olası tehlike veya hata konusunda uyarmak amacıyla yapılan bildirime ne denir?',
+      'Aynı gebelikte dünyaya gelen iki kardeşten her birine ne denir?',
+      'Hastalıkları önlemek, teşhis etmek veya tedavi etmek amacıyla kullanılan tıbbi ürüne ne denir?',
+      'Kuş gibi hayvanların içinde tutulduğu, genellikle tel veya çubuklardan yapılmış bölmeye ne denir?',
+    ],
+  ),
+
 ];
