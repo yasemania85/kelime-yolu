@@ -2261,4 +2261,39 @@ sorular: [
     ],
   ),
 
+
+
+  SehirBolumu(
+    ad: '57. Bölüm',
+    kelimeler: [
+      'KORİST', 'ÇÖREK', 'KÖŞEBENT', 'MÜCEVHER', 'KARAKOL',
+      'KAMPÜS', 'BULUŞ', 'YANKESİCİ', 'KIRIK', 'DOKTOR',
+      'TULUMBA', 'KIRKYAMA', 'KÖSTEK', 'TULUMCU', 'ŞİFONYER',
+      'KAYDIRAK', 'ÇINLAMA', 'KİTAPÇI', 'KILAVUZLUK', 'KAVRAMA',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Bir koroda şarkı söyleyen topluluk üyelerinden her birine ne denir?',
+      'Hamurun fırında pişirilmesiyle hazırlanan, çoğunlukla yuvarlak biçimli geleneksel hamur işi nedir?',
+      'Mobilya veya yapıların köşelerini birleştirmek ya da güçlendirmek için kullanılan bağlantı parçasına ne denir?',
+      'Altın, gümüş ve değerli taşlarla hazırlanan kıymetli takıların genel adı nedir?',
+      'Polis veya jandarmanın güvenlik hizmetlerini yürüttüğü yerel birime ne denir?',
+      'Bir üniversitenin eğitim binalarının ve sosyal alanlarının bir arada bulunduğu yerleşkeye ne denir?',
+      'Daha önce bilinmeyen bir yöntem, araç veya çözümün ortaya çıkarılmasına ne denir?',
+      'Kalabalık ortamlarda insanların ceplerinden veya çantalarından gizlice eşya çalan kişiye ne denir?',
+      'Bir kemiğin veya sert bir cismin bütünlüğünün bozulmasıyla oluşan duruma ne denir?',
+      'Hastalıkları teşhis eden ve tedavi uygulayan sağlık mesleği mensubuna ne denir?',
+      'Yangın söndürmek veya su çekmek amacıyla basınç oluşturarak çalışan eski tip pompalı araca ne denir?',
+      'Küçük kumaş parçalarının birleştirilmesiyle oluşturulan geleneksel el işi tekniğine ne denir?',
+      'Eski cep saatlerinde saati giysiye veya kemere bağlayan kısa zincire ne denir?',
+      'Geleneksel tulum çalgısını çalarak müzik yapan kişiye ne denir?',
+      'Genellikle yatak odalarında kullanılan, birden fazla çekmecesi bulunan yüksek mobilyaya ne denir?',
+      'Çocuk parklarında yukarıdan aşağıya kayarak inmek için kullanılan oyun aracına ne denir?',
+      'Bir sesin kesilmesinden sonra kulakta veya bir ortamda devam ediyormuş gibi algılanmasına ne denir?',
+      'Kitapların satışını yapan esnaf veya işletmeye ne denir?',
+      'Bir kişiye yol, yöntem veya süreç konusunda rehberlik etme görevine ne denir?',
+      'Makine ve araçlarda motor gücünü şanzımana aktarıp kesmeye yarayan mekanizmaya ne denir?',
+    ],
+  ),
+
 ];
