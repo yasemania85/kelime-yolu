@@ -2401,4 +2401,39 @@ sorular: [
     ],
   ),
 
+
+
+  SehirBolumu(
+    ad: '61. Bölüm',
+    kelimeler: [
+      'TUTKAL', 'UÇURTMA', 'URGAN', 'USTURA', 'ÜTÜ',
+      'VANTUZ', 'YAMA', 'YELEK', 'ZEMBEREK', 'GALOŞ',
+      'KALEMTRAŞ', 'KİLİTBAŞI', 'KÜREKTAŞI', 'KASNAKLI', 'KÜLLÜK',
+      'KAYAKÇI', 'KİRPİKÇİ', 'KARPUZCU', 'KAYIKÇI', 'KÖMÜRCÜ',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Kâğıt, ahşap veya benzeri malzemeleri birbirine yapıştırmak için kullanılan maddeye ne denir?',
+      'İpe bağlanarak rüzgârın etkisiyle gökyüzünde uçurulan oyuncak nedir?',
+      'Kuyu çekmek, yük bağlamak veya çeşitli işlerde kullanmak amacıyla bükülmüş kalın ipe ne denir?',
+      'Geleneksel olarak sakal ve saç tıraşında kullanılan keskin ağızlı alete ne denir?',
+      'Giysilerdeki kırışıklıkları ısı ve basınç yardımıyla gidermeye yarayan ev aleti nedir?',
+      'Düz yüzeylere basınç farkı oluşturarak tutunabilen, genellikle lastikten yapılan araca ne denir?',
+      'Delinen veya yırtılan bir kumaşın üzerine kapatmak amacıyla dikilen parçaya ne denir?',
+      'Kolsuz olarak gömlek veya kazak üzerine giyilen giysiye ne denir?',
+      'Mekanik saatlerde kurulduğunda enerji depolayan yaylı düzeneğe ne denir?',
+      'Hastane veya temiz alanlarda ayakkabı üzerine geçirilen koruyucu kılıfa ne denir?',
+      'Kalem ucunu açmak ve sivriltmek için kullanılan küçük araca ne denir?',
+      'Eski yapı ve kapılarda kilidin takıldığı veya anahtarın girdiği metal bölüme ne denir?',
+      'Değirmenlerde tahıl öğütmek için kullanılan taşlardan hareketli olanına ne denir?',
+      'Üzerinde kumaş gerilerek nakış veya işleme yapılan yuvarlak çerçeveye sahip araca ne denir?',
+      'Sigara külü ve izmaritlerin bırakıldığı küçük kaba ne denir?',
+      'Kar üzerinde özel araçlar kullanarak kayma sporunu yapan kişiye ne denir?',
+      'Kirpik bakımı ve güzelleştirilmesi üzerine çalışan kişiye ne denir?',
+      'Pazar veya dükkânda karpuz satışı yapan esnafa ne denir?',
+      'Kayık kullanarak yolcu veya yük taşıyan kişiye ne denir?',
+      'Isınma ve yakıt amacıyla kullanılan kömürü satan esnafa ne denir?',
+    ],
+  ),
+
 ];
