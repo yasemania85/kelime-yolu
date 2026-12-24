@@ -3344,4 +3344,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '89. Bölüm',
+    kelimeler: [
+      'ADAY', 'ARPA', 'ASKI', 'DÜNYA', 'EMİR',
+      'ESER', 'FARK', 'GELİR', 'GEMİ', 'GENÇ',
+      'GÖNÜL', 'GÖZLÜK', 'HAKEM', 'HALK', 'HAMUR',
+      'HARF', 'HASAT', 'HAYAL', 'HAYAT', 'HEDEF',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Bir seçimde veya yarışmada belirli bir göreve gelmek için başvuran kişiye ne denir?',
+      'Hayvan yemi olarak kullanılan, malt üretiminde de değerlendirilen tahıl nedir?',
+      'Giysilerin dolapta kırışmadan durmasını sağlayan, omuz biçimindeki araca ne denir?',
+      'Güneş Sistemi'nde üzerinde yaşam bulunan, Güneş'e yakınlık bakımından üçüncü sıradaki gezegen hangisidir?',
+      'Bir yetkili tarafından yerine getirilmesi istenen kesin talimata ne denir?',
+      'Bir sanatçının veya yazarın ortaya koyduğu özgün ürüne ne denir?',
+      'İki değer veya durum arasındaki ayrılığı belirten sonuca ne denir?',
+      'Bir kişinin veya işletmenin belirli bir dönemde elde ettiği kazanca ne denir?',
+      'Deniz veya okyanuslarda yolcu ve yük taşımak için kullanılan büyük su taşıtı nedir?',
+      'Yaş bakımından ileri yaşta olmayan kişiyi tanımlayan sözcük nedir?',
+      'Sevgi, özlem ve duyguların merkezi olarak mecaz anlamda kullanılan sözcük nedir?',
+      'Görme kusurlarını düzeltmek veya gözleri korumak amacıyla göz önüne takılan araç nedir?',
+      'Bir spor karşılaşmasında kuralların uygulanmasını denetleyen ve karar veren görevli kimdir?',
+      'Aynı ülkede veya bölgede yaşayan insan topluluğuna ne denir?',
+      'Un ve suyun karıştırılmasıyla elde edilen, ekmek ve birçok yiyeceğin yapımında kullanılan karışım nedir?',
+      'Bir dildeki sesleri yazıda temsil eden alfabe işaretlerinden her birine ne denir?',
+      'Tarlada olgunlaşan ürünlerin biçilip toplanması işlemine ne denir?',
+      'Gerçekte bulunmayan bir şeyi zihinde canlandırma veya tasarlama durumuna ne denir?',
+      'Bir canlının doğumundan ölümüne kadar devam eden yaşam sürecine ne denir?',
+      'Ulaşılmak istenen sonuç veya gerçekleştirilmesi planlanan amaca ne denir?',
+    ],
+  ),
+
 ];
