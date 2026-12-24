@@ -3480,4 +3480,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '93. Bölüm',
+    kelimeler: [
+      'ABJUR', 'AEROSOL', 'AFT', 'ALÜVYON', 'BARİT',
+      'PİZOMETRE', 'BİYOKÜTLE', 'BİYOSFER', 'BİYOTOP', 'ÇAKIŞMA',
+      'ÇÖZÜMLEME', 'DİYALİZ', 'DİYORİT', 'ELYAF', 'ERGONOMİ',
+      'ETÜV', 'FOTON', 'FÜZYON', 'GRAMOFON', 'GRANİT',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Masa lambası veya ayaklı lambalarda ışığı süzerek belirli bir yöne yönlendiren kapaklı bölüme ne denir?',
+      'Katı veya sıvı parçacıkların gaz içinde dağılmış hâlde bulunduğu karışım türüne ne denir?',
+      'Ağız içinde, özellikle yanak veya dudak yüzeyinde oluşan küçük ve ağrılı yaraya ne denir?',
+      'Akarsuların taşıyıp uygun alanlarda biriktirdiği kum, kil ve çakıl gibi tortullara ne denir?',
+      'Petrol sondajında kullanılan sondaj çamurunu ağırlaştırmak için yararlanılan, baryum sülfat yapılı mineral nedir?',
+      'Yer altındaki suyun basıncını veya seviyesini belirlemek için kullanılan ölçüm aracına ne denir?',
+      'Bitkisel ve hayvansal kaynaklı organik maddelerden elde edilen yenilenebilir enerji kaynağı nedir?',
+      'Dünya üzerinde canlıların yaşadığı ve yaşamın sürdüğü tüm bölgelerin oluşturduğu kuşağa ne denir?',
+      'Belirli canlı topluluklarının yaşamasına uygun, kendine özgü çevre koşulları taşıyan doğal alana ne denir?',
+      'İki olayın veya durumun aynı zamana ya da aynı noktaya denk gelmesine ne denir?',
+      'Bir bütünü oluşturan parçaları ve aralarındaki ilişkileri inceleyerek anlamlandırma işlemine ne denir?',
+      'Böbreklerin yeterince çalışmadığı durumlarda kandaki atık maddelerin özel bir yöntemle uzaklaştırılması işlemine ne denir?',
+      'Kuvars ve feldispat gibi mineraller içeren, derinlerde yavaş soğuyarak oluşmuş magmatik kayaç türü nedir?',
+      'Kumaş, iplik ve dokuma ürünlerinin üretiminde kullanılan ince liflerin genel adına ne denir?',
+      'Çalışma ortamı ve kullanılan araçların insanın fiziksel özelliklerine uygun tasarlanmasını inceleyen alan nedir?',
+      'Laboratuvarlarda malzemeleri kontrollü sıcaklıkta kurutmak veya sterilize etmek için kullanılan cihaza ne denir?',
+      'Işığın enerji taşıyan temel parçacığına ne denir?',
+      'Hafif atom çekirdeklerinin birleşerek daha ağır bir çekirdek oluşturmasıyla enerji açığa çıkaran tepkimeye ne denir?',
+      'Geçmişte plak üzerindeki ses kayıtlarını iğne ve mekanik düzenek yardımıyla çalan cihaza ne denir?',
+      'Kuvars, feldispat ve mika minerallerinden oluşan, dayanıklı ve yaygın kullanılan magmatik kayaç nedir?',
+    ],
+  ),
+
 ];
