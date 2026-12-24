@@ -2766,4 +2766,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '72. Bölüm',
+    kelimeler: [
+      'AKIM', 'ALMANAK', 'ANALOJİ', 'BARAJ', 'BİTKİÖRTÜ',
+      'ÇALGICI', 'ÇÖKÜNTÜ', 'DİZİN', 'GÖSTERİ', 'İSTİM',
+      'KABİNE', 'KARMAŞA', 'MİKROP', 'NİTELİK', 'AÇI',
+      'AĞIL', 'ALAZ', 'ASİT', 'AVLU', 'BAŞLIK',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Edebiyat veya sanatta ortak düşünce ve anlayışları benimseyen sanatçıların oluşturduğu topluluğa ne denir?',
+      'Yıl boyunca önemli günleri, takvim bilgilerini ve çeşitli başvuru bilgilerini içeren yayına ne denir?',
+      'İki farklı olay veya kavram arasındaki benzerliklerden yararlanarak yapılan akıl yürütmeye ne denir?',
+      'Akarsuların suyunu depolamak ve kontrol etmek amacıyla inşa edilen büyük yapıya ne denir?',
+      'Bir bölgede doğal olarak yetişen bitki topluluklarının tamamına ne denir?',
+      'Bir müzik aletini çalarak müzik icra eden kişiye ne denir?',
+      'Yer yüzeyinin veya bir yapının aşağı doğru çökmesiyle oluşan bozulmaya ne denir?',
+      'Bir kitapta veya kaynakta konuların ya da sözcüklerin yerini gösteren listeye ne denir?',
+      'İzleyicilere sunulmak üzere hazırlanan sahne veya eğlence etkinliğine ne denir?',
+      'Buharlı makinelerde hareket gücü sağlayan su buharına ne denir?',
+      'Bir hükümette görev yapan bakanların oluşturduğu yürütme kuruluna ne denir?',
+      'Birbirine karışmış, düzeni bozulmuş ve anlaşılması güç duruma ne denir?',
+      'Hastalık yapabilen veya çevrede bulunabilen, çıplak gözle görülemeyecek kadar küçük canlıya ne denir?',
+      'Bir varlığı veya kişiyi diğerlerinden ayıran özelliklerin her birine ne denir?',
+      'İki ışının ortak bir başlangıç noktasında birleşmesiyle oluşan geometrik şekle ne denir?',
+      'Koyun ve keçi gibi küçükbaş hayvanların barındırıldığı çevrili yere ne denir?',
+      'Ateşin üzerinde görülen alev veya yalım anlamındaki eski Türkçe kelime nedir?',
+      'Sulu çözeltilerinde hidrojen iyonu oluşturabilen kimyasal maddelerin genel özelliği nedir?',
+      'Geleneksel evlerde veya kamu yapılarında binalarla çevrili açık alana ne denir?',
+      'Bir yazının veya metnin konusunu belirten, genellikle en üstte bulunan ifadeye ne denir?',
+    ],
+  ),
+
 ];
