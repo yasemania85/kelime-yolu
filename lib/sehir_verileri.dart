@@ -2296,4 +2296,39 @@ sorular: [
     ],
   ),
 
+
+
+  SehirBolumu(
+    ad: '58. Bölüm',
+    kelimeler: [
+      'KELAM', 'KİMYONCU', 'ÇAKILTAŞI', 'KANTARCI', 'KAYMAK',
+      'KUMAŞÇI', 'KURTULUŞ', 'MÜHENDİS', 'YUMAK', 'YÜZÜK',
+      'ZARF', 'ZİL', 'KÖPRÜCÜ', 'KIVANÇ', 'KIVRIM',
+      'KURUL', 'KIRINTI', 'DÜMEN', 'EŞİK', 'GÜBRE',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'İslam düşüncesinde Allah\'ın varlığını ve inanç esaslarını akıl ve delillerle inceleyen ilme ne denir?',
+      'Kimyon başta olmak üzere baharatları satan esnafa ne denir?',
+      'Akarsu yataklarında veya deniz kıyılarında suyun aşındırmasıyla yuvarlaklaşmış küçük taşa ne denir?',
+      'Pazarda veya ticaret alanında tartım yapan, kantar kullanan kişiye ne denir?',
+      'Sütün kaynatılıp soğutulmasıyla yüzeyinde oluşan yağlı tabakaya ne denir?',
+      'Giysi dikiminde kullanılan kumaşları satan esnafa ne denir?',
+      'Bir tehlikeden, esaretten veya zor durumdan özgür hâle gelmeye ne denir?',
+      'Teknik problemlere bilimsel ve matematiksel yöntemlerle çözüm üreten meslek sahibine ne denir?',
+      'İplik veya yünün top hâlinde sarılmış biçimine ne denir?',
+      'Parmaklara takılan, süs veya evlilik simgesi olarak kullanılan takı nedir?',
+      'Mektup veya belge koymak için kullanılan, genellikle kâğıttan yapılmış kapalı kılıfa ne denir?',
+      'Çalındığında ses çıkararak uyarı veya haber veren küçük metal araca ne denir?',
+      'Köprülerin yapımında veya onarımında çalışan kişiye ne denir?',
+      'Bir başarı veya güzel olay karşısında duyulan büyük sevinç ve gurur hissine ne denir?',
+      'Bir yüzeyin veya çizginin düz ilerlemek yerine yaptığı bükülme ya da dönüşe ne denir?',
+      'Belirli bir işi değerlendirmek veya karar vermek amacıyla oluşturulan üyeler topluluğuna ne denir?',
+      'Ekmek veya başka yiyeceklerin kopup dökülen küçük parçalarına ne denir?',
+      'Geminin veya teknenin yönünü değiştirmeye yarayan hareketli düzeneğe ne denir?',
+      'Bir kapının alt kısmında bulunan, geçiş sırasında üzerinden basılarak geçilen bölüme ne denir?',
+      'Bitkilerin gelişimini desteklemek amacıyla toprağa verilen besleyici maddeye ne denir?',
+    ],
+  ),
+
 ];
