@@ -2535,4 +2535,37 @@ sorular: [
     ],
   ),
 
+  SehirBolumu(
+    ad: '65. Bölüm',
+    kelimeler: [
+      'BAHAR', 'BALON', 'BİTKİ', 'BÖCEK', 'CÜMLE',
+      'DAMLA', 'DORUK', 'EFSUN', 'GÖÇEBE', 'GÜVERTE',
+      'HİSAR', 'LAHİT', 'NADAS', 'OBA', 'PALTO',
+      'SERGİ', 'TARİH', 'VADİ', 'ZİRVE', 'TÖRE',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Kışın ardından doğanın canlandığı, ağaçların çiçek açtığı mevsim hangisidir?',
+      'İçine hava veya helyum doldurularak şişirilen, genellikle eğlence amacıyla kullanılan nesne nedir?',
+      'Kökleriyle toprağa tutunan, genellikle yaprak ve gövde oluşturan canlıların genel adı nedir?',
+      'Vücudu üç bölümden oluşan ve altı bacağı bulunan küçük canlıların genel adı nedir?',
+      'Bir düşünceyi, duyguyu veya yargıyı anlatan kelime dizisine dil bilgisinde ne denir?',
+      'Bir sıvının küçük ve yuvarlak biçimde ayrılmış miktarına ne denir?',
+      'Bir dağın veya yüksek bir yerin en üst noktasına ne denir?',
+      'Halk inanışlarında doğaüstü güç taşıdığı düşünülen büyülü etkiye ne denir?',
+      'Sürekli aynı yerde yaşamayıp farklı bölgelere hareket eden topluluk veya kişiye ne denir?',
+      'Gemide yolcuların yürüdüğü ve çeşitli faaliyetlerin yapıldığı yatay açık bölüme ne denir?',
+      'Tarihte şehirleri ve önemli yerleşimleri korumak amacıyla yapılan savunma yapısına ne denir?',
+      'Ölen kişinin bedeninin konulduğu, taş veya mermerden yapılan mezar yapısına ne denir?',
+      'Tarım arazisinin verimliliğini artırmak amacıyla bir süre ekilmeden bırakılmasına ne denir?',
+      'Göçebe Türk topluluklarında çadırların bir araya gelmesiyle oluşan küçük yerleşim birimine ne denir?',
+      'Soğuk havalarda dışarı çıkarken diğer giysilerin üzerine giyilen uzun ve kalın kıyafet nedir?',
+      'Sanat eserlerinin veya ürünlerin ziyaretçilere sunulmak üzere bir araya getirildiği etkinliğe ne denir?',
+      'Geçmişte yaşamış toplumların olaylarını, kültürlerini ve gelişmelerini inceleyen bilim dalı nedir?',
+      'Akarsuların aşındırmasıyla oluşabilen, iki yamaç arasında uzanan uzun çukur araziye ne denir?',
+      'Bir dağın en yüksek noktasına veya bir başarının ulaştığı en üst düzeye ne denir?',
+      'Geleneksel toplumlarda kuşaktan kuşağa aktarılan yazısız toplumsal kuralların bütününe ne denir?',
+    ],
+  ),
+
 ];
