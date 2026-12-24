@@ -2436,4 +2436,39 @@ sorular: [
     ],
   ),
 
+
+
+  SehirBolumu(
+    ad: '62. Bölüm',
+    kelimeler: [
+      'KONUK', 'KURNA', 'NİŞAN', 'SÜNGER', 'TARLA',
+      'YÜZÜCÜ', 'ÇARŞAF', 'GÖMLEK', 'HİZMET', 'KASİT',
+      'KAZAK', 'KİLİM', 'KAVRAM', 'KÜLTÜR', 'KARMA',
+      'KORUMA', 'KİŞİLİK', 'KÜRK', 'KARAR', 'KAVGA',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Bir eve, toplantıya veya etkinliğe davet edilen ya da geçici olarak gelen kişiye ne denir?',
+      'Geleneksel hamamlarda suyun biriktirildiği, mermerden yapılmış tekne biçimindeki bölüme ne denir?',
+      'Evlenmeye karar veren çiftlerin evlilik öncesinde yaptıkları resmî veya geleneksel söz verme törenine ne denir?',
+      'Suyu emebilen, gözenekli yapısıyla temizlikte kullanılan malzeme nedir?',
+      'Tarım ürünleri yetiştirmek amacıyla sürülen ve ekilen geniş araziye ne denir?',
+      'Havuzda veya açık suda yüzme sporunu yapan kişiye ne denir?',
+      'Yatak üzerine serilen veya uyurken üzerini örtmek için kullanılan geniş kumaşa ne denir?',
+      'Yakası ve düğmeleri bulunan, genellikle üst bedene giyilen giysi nedir?',
+      'Bir kişinin veya kurumun başkalarının ihtiyaçlarını karşılamak amacıyla sunduğu çalışmaya ne denir?',
+      'Bir davranışın veya eylemin bilerek ve isteyerek gerçekleştirilmesi durumuna ne denir?',
+      'Soğuk havalarda üst bedeni sıcak tutmak için giyilen, genellikle örgüden yapılan giysi nedir?',
+      'Geleneksel olarak yün ipliklerle dokunan, havsız ve düz yüzeyli yer yaygısına ne denir?',
+      'Bir nesne, olay veya düşüncenin zihindeki genel ve soyut tasarımına ne denir?',
+      'Bir toplumun geleneklerini, sanatını, inançlarını ve yaşam biçimini kapsayan ortak birikime ne denir?',
+      'Birden fazla farklı unsurun bir araya getirilmesiyle oluşan karışık yapıya ne denir?',
+      'Bir kişiyi, canlıyı veya varlığı tehlike ve zararlardan uzak tutma işine ne denir?',
+      'Bir insanı diğerlerinden ayıran düşünce, duygu ve davranış özelliklerinin bütününe ne denir?',
+      'Bazı hayvanların derisinden elde edilen, soğuktan korunmak için giysi yapımında kullanılan malzemeye ne denir?',
+      'Bir konuda seçenekler arasından yapılan kesin tercihe ne denir?',
+      'İki veya daha fazla kişi arasında çıkan sözlü ya da fiziksel çatışmaya ne denir?',
+    ],
+  ),
+
 ];
