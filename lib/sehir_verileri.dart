@@ -2331,4 +2331,39 @@ sorular: [
     ],
   ),
 
+
+
+  SehirBolumu(
+    ad: '59. Bölüm',
+    kelimeler: [
+      'KAYIN', 'KAPORTA', 'KALDIRAÇ', 'LAVABO', 'LEĞEN',
+      'LİSTE', 'LOKMA', 'MAKARA', 'MAKİNE', 'MANDAL',
+      'MANTO', 'MARANGOZ', 'MASKE', 'MATARA', 'MAŞA',
+      'MAYDANOZ', 'MEŞALE', 'MİNDER', 'NÖBET', 'ODUN',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Ormanlarda yetişen, düzgün gövdeli ve açık renkli kabuğuyla tanınan ağaç türü nedir?',
+      'Otomobillerin motorunu ve diğer mekanik bölümlerini dış etkenlerden koruyan metal gövde parçalarına ne denir?',
+      'Ağır yükleri daha az kuvvet uygulayarak hareket ettirmeye yarayan basit makineye ne denir?',
+      'El ve yüz yıkamak için kullanılan, genellikle banyoda bulunan sıhhi tesisat aracı nedir?',
+      'Çamaşır yıkamak veya su taşımak için kullanılan geniş ve derin kaba ne denir?',
+      'Belirli bir sıraya göre alt alta yazılmış isim veya maddeler topluluğuna ne denir?',
+      'Hamurun kızgın yağda pişirilip şerbetle tatlandırılmasıyla hazırlanan geleneksel tatlı nedir?',
+      'İp, halat veya kablonun sarıldığı silindirik parçaya ne denir?',
+      'Bir işi kolaylaştırmak veya belirli bir işlemi gerçekleştirmek için kullanılan mekanik ya da elektronik düzeneğe ne denir?',
+      'Çamaşırları ipe tutturmak için kullanılan küçük sıkıştırma aracına ne denir?',
+      'Soğuk havalarda dış giysi olarak giyilen, genellikle diz hizasına kadar uzanan kalın kıyafete ne denir?',
+      'Ahşap malzemeleri kesip biçerek mobilya ve çeşitli eşyalar yapan ustaya ne denir?',
+      'Yüzün tamamını veya bir bölümünü kapatarak koruma ya da gizlenme sağlayan araca ne denir?',
+      'Yolculukta veya açık havada içme suyu taşımak için kullanılan kapaklı kaba ne denir?',
+      'Sıcak cisimleri veya yiyecekleri elle dokunmadan tutmaya yarayan iki kollu araca ne denir?',
+      'Yemeklerde ve salatalarda kullanılan, kendine özgü kokusu olan yeşil yapraklı bitki nedir?',
+      'Geçmişte aydınlatma amacıyla kullanılan, ucunda yanıcı madde bulunan uzun saplı ışık aracına ne denir?',
+      'Otururken veya yaslanırken rahatlık sağlamak için kullanılan yumuşak dolguya ne denir?',
+      'Bir görevin veya güvenliğin belirli süre boyunca sırayla üstlenilmesine ne denir?',
+      'Isınma veya yemek pişirme amacıyla yakıt olarak kullanılan kesilmiş ağaç parçasına ne denir?',
+    ],
+  ),
+
 ];
