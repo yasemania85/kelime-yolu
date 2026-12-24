@@ -1985,4 +1985,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '49. Bölüm',
+    kelimeler: [
+      'KIRLANGIÇ', 'GÜVERCİN', 'MÜHLET', 'İZLEK', 'TANBUR',
+      'BULMACA', 'TÖREN', 'DİLEKÇE', 'SÜRGÜ', 'BİLEK',
+      'DİKEN', 'ÇAPRAZ', 'İSKELET', 'BİÇEM', 'KAPORA',
+      'TÜNEL', 'GÖLET', 'ŞELALE', 'KİTAP', 'BASAMAK',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Uzun ve sivri kanatlarıyla tanınan, göç ederek yaşayan küçük kuş türü nedir?',
+      'Şehirlerde ve kırsal alanlarda yaşayan, yuvasını genellikle binalara yapan kuş nedir?',
+      'Bir işi tamamlamak veya ödeme yapmak için tanınan ek süreye ne denir?',
+      'Edebî bir eserde işlenen temel konu veya ana düşünce çizgisine ne denir?',
+      'Türk musikisinde uzun saplı, telli ve mızrapla çalınan geleneksel çalgı nedir?',
+      'Sözcükleri, harfleri veya şekilleri çözerek tamamlanan zekâ oyunu nedir?',
+      'Belirli bir amaçla, belli kurallara göre gerçekleştirilen resmî veya geleneksel etkinliğe ne denir?',
+      'Bir kurumdan veya makamdan istekte bulunmak amacıyla yazılan resmî yazıya ne denir?',
+      'Kapı veya pencereleri kapalı tutmak için yana doğru hareket ettirilen metal parçaya ne denir?',
+      'El ile ön kolun birleştiği eklem bölgesine ne denir?',
+      'Bitkilerin gövde veya dallarında bulunan, sivri ve sert çıkıntıya ne denir?',
+      'Bir köşeden karşı köşeye doğru uzanan, eğik konumdaki çizgi veya doğrultuya ne denir?',
+      'İnsan ve omurgalı hayvanların vücuduna biçim veren kemik yapısının bütününe ne denir?',
+      'Bir yazarın kendine özgü anlatım ve ifade tarzına ne denir?',
+      'Bir mal veya hizmetin satın alınacağını kesinleştirmek amacıyla önceden ödenen paraya ne denir?',
+      'Dağ, tepe veya başka bir engelin altından geçiş sağlayan uzun yer altı yoluna ne denir?',
+      'Küçük ölçekte oluşturulmuş, genellikle sulama veya su biriktirme amacı taşıyan gölete ne denir?',
+      'Suyun yüksek bir yerden aşağıya dökülerek aktığı doğal oluşuma ne denir?',
+      'Sayfaları bir araya getirilerek basılmış veya yazılmış, okunmak amacıyla hazırlanan esere ne denir?',
+      'Merdivende bir üst seviyeye çıkmayı sağlayan yatay yüzeylerden her birine ne denir?',
+    ],
+  ),
+
 ];
