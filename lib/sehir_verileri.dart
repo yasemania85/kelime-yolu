@@ -4254,4 +4254,38 @@ sorular: [
   ),
 
 
+  SehirBolumu(
+    ad: '111. Bölüm',
+    kelimeler: [
+      'AMETİST', 'DİYAFİZ', 'ENDOSKOP', 'EPİFİZ', 'FONEM',
+      'FOSFATAZ', 'FOTOTROPİ', 'GAUSS', 'GLİKOJEN', 'İZOHALİN',
+      'KATALAZ', 'KİLOVAT', 'KRİYOSFER', 'MAGNETİT', 'MİYOPİ',
+      'PERİSKİT', 'POLİMERAZ', 'RADYOLİZ', 'SİNERJİ', 'ZEOLİT',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Mor rengiyle tanınan ve kuvars mineralinin değerli taş türlerinden biri olan taş nedir?',
+      'Uzun kemiklerin gövde bölümüne anatomi alanında ne ad verilir?',
+      'Vücut içindeki organ ve boşlukları görüntülemek için kullanılan optik tıbbi cihaz nedir?',
+      'Uzun kemiklerin uç kısımlarına verilen anatomik ad nedir?',
+      'Bir dilde anlam ayırt edici en küçük ses birimine ne denir?',
+      'Fosfat gruplarını moleküllerden ayıran enzim grubuna ne denir?',
+      'Bitkilerin ışık kaynağına doğru veya ışık kaynağından uzağa yönelerek büyüme tepkisi vermesine ne denir?',
+      'Manyetik akı yoğunluğunun ölçümünde kullanılan, santimetre-gram-saniye sistemine ait birim nedir?',
+      'Hayvanlarda ve insanlarda glikozun depo edilmesini sağlayan dallanmış karbonhidrat nedir?',
+      'Deniz veya okyanuslarda tuzluluk oranı aynı olan noktaları birleştiren çizgiye ne denir?',
+      'Hidrojen peroksidi su ve oksijene parçalayan enzim nedir?',
+      'Bin watt güce eşit olan elektriksel güç birimi nedir?',
+      'Dünya üzerindeki buzullar, kar örtüsü ve donmuş alanların tamamını kapsayan sisteme ne denir?',
+      'Doğal mıknatıs özelliği gösterebilen, demir oksit bileşimli siyah renkli mineral nedir?',
+      'Uzak nesnelerin bulanık, yakın nesnelerin daha net görüldüğü göz kusuru nedir?',
+      'Güneş hücreleri ve elektronik teknolojilerinde kullanılan, belirli kristal yapıya sahip malzeme ailesi nedir?',
+      'DNA veya RNA zincirlerinin sentezlenmesini sağlayan enzim grubuna ne denir?',
+      'İyonlaştırıcı radyasyonun etkisiyle bir maddenin moleküllerinin parçalanmasına ne denir?',
+      'Birlikte çalışan unsurların ayrı ayrı oluşturabileceklerinden daha güçlü bir sonuç ortaya çıkarmasına ne denir?',
+      'Gözenekli kristal yapısı sayesinde iyon değiştirme ve süzme işlemlerinde kullanılan mineral grubuna ne denir?',
+    ],
+  ),
+
+
 ];
