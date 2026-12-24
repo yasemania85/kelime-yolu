@@ -2017,4 +2017,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '50. Bölüm',
+    kelimeler: [
+      'HARİTA', 'REFLEKS', 'NAKARAT', 'KODEKS', 'SEKSTANT',
+      'CEPHE', 'BASKI', 'OVERLOK', 'TEMPO', 'TERAZİ',
+      'ATAŞE', 'RADYE', 'TİPOGRAFİ', 'NAKIŞ', 'KARİNA',
+      'SENSÖR', 'DOKU', 'DRAM', 'İTHALAT', 'ASTRONOMİ',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Bir ülkenin sınırlarını, şehirlerini ve coğrafi özelliklerini gösteren çizime ne denir?',
+      'Vücudun bir uyarana karşı istemsiz ve hızlı verdiği tepkiye ne denir?',
+      'Bir şiirin veya şarkının belirli aralıklarla tekrarlanan bölümüne ne denir?',
+      'Antik Çağ’da el yazmalarının bir araya getirilmesiyle oluşturulan, sayfalı kitap biçimine ne denir?',
+      'Gök cisimlerinin yüksekliğini ölçerek denizcilikte konum belirlemeye yarayan açısal ölçüm aracı nedir?',
+      'Bir yapının veya binanın dış yüzlerinden her birine ne denir?',
+      'Bir metnin veya eserin çoğaltılması amacıyla yapılan basım işlemine ne denir?',
+      'Kumaş kenarlarının sökülmesini önlemek için yapılan özel dikiş işlemine ne denir?',
+      'Müzikte bir eserin hızlı veya yavaş ilerleyişini belirten kavram nedir?',
+      'Bir cismin kütlesini karşılaştırarak ölçmeye yarayan araç nedir?',
+      'Büyükelçilikte belirli bir uzmanlık alanında görev yapan diplomatik görevliye ne denir?',
+      'Yapılarda yükü geniş bir alana dağıtan, plak biçimindeki temel türü nedir?',
+      'Yazı karakterlerinin tasarımı ve sayfa üzerindeki düzenlenmesiyle ilgilenen alan nedir?',
+      'Kumaş veya deri üzerine iğne ve iplikle yapılan süsleme sanatına ne denir?',
+      'Geminin su altında kalan ve suyla temas eden ana gövde bölümüne ne denir?',
+      'Elektronik cihazlarda çevresel değişimleri algılayıp ölçülebilir veriye dönüştüren parçaya ne denir?',
+      'Bir yüzeyin görünüşünü ve dokunsal niteliğini belirleyen yapısına ne denir?',
+      'Ciddi çatışma ve duygusal olayları konu alan tiyatro türü nedir?',
+      'Bir ülkenin yurt dışından mal satın almasıyla gerçekleşen dış ticaret faaliyeti nedir?',
+      'Yıldızları, gezegenleri ve diğer gök cisimlerini inceleyen bilim dalı nedir?',
+    ],
+  ),
+
 ];
