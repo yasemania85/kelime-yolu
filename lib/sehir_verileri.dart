@@ -1578,4 +1578,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '37. Bölüm',
+    kelimeler: [
+      'KEREVİZ', 'KİŞNİŞ', 'KAKULE', 'ZENCEFİL', 'REYHAN',
+      'ZIMPARA', 'HATMİ', 'BEGONYA', 'ORKİDE', 'SARDUNYA',
+      'MANOLYA', 'MİMOZA', 'SÜMBÜL', 'SOLUCAN', 'ARI',
+      'ALABALIK', 'SARDALYA', 'USKUMRU', 'KALKAN', 'PALAMUT',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Sapı ve yaprakları yemeklerde sebze olarak kullanılan, kereviz ailesinden bitki nedir?',
+      'Tohumları ve yaprakları baharat olarak kullanılan, kişniş adıyla bilinen bitki nedir?',
+      'Tatlılarda ve bazı içeceklerde kullanılan, kendine özgü aromalı küçük tohumlu baharat nedir?',
+      'Keskin aromasıyla bilinen, kökü baharat olarak kullanılan tropikal bitki nedir?',
+      'Fesleğene benzeyen, kokulu yaprakları yemeklerde kullanılan aromatik bitki nedir?',
+      'Ahşap yüzeyleri düzleştirmek ve pürüzlerini gidermek için kullanılan aşındırıcı malzeme nedir?',
+      'Büyük ve gösterişli çiçekleriyle tanınan, bahçelerde yetiştirilen süs bitkisi nedir?',
+      'Renkli ve gösterişli çiçekleriyle bilinen, saksılarda yetiştirilen süs bitkisi nedir?',
+      'Tropikal bölgelerde yetişen, farklı renklerde büyük çiçekler açan süs bitkisi nedir?',
+      'Balkon ve bahçelerde yetiştirilen, renkli çiçekleriyle tanınan süs bitkisi nedir?',
+      'Büyük, hoş kokulu çiçekler açan ve süs amacıyla yetiştirilen ağaç türü nedir?',
+      'Sarı, yuvarlak çiçek kümeleriyle tanınan süs ağacı nedir?',
+      'İlkbaharda hoş kokulu, salkım biçiminde çiçekler açan soğanlı süs bitkisi nedir?',
+      'Toprağın altında yaşayan, uzun gövdeli ve eklemsiz yapıya sahip omurgasız canlı nedir?',
+      'Çiçeklerden nektar toplayarak bal üreten, koloniler hâlinde yaşayan böcek nedir?',
+      'Soğuk ve temiz sularda yaşayan, benekli gövdesiyle tanınan tatlı su balığı nedir?',
+      'Sürüler hâlinde yaşayan, küçük gövdeli ve denizlerde avlanan balık türü nedir?',
+      'Yağlı etiyle bilinen, denizlerde sürüler hâlinde dolaşan balık nedir?',
+      'Yassı gövdeli, iki gözü aynı tarafında bulunan ve deniz tabanında yaşayan balık nedir?',
+      'Palamut adıyla bilinen, göç eden ve sürüler hâlinde yaşayan deniz balığı nedir?',
+    ],
+  ),
+
 ];
