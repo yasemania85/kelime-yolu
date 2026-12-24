@@ -4220,4 +4220,38 @@ sorular: [
   ),
 
 
+  SehirBolumu(
+    ad: '110. Bölüm',
+    kelimeler: [
+      'AKSONEM', 'BARYT', 'GABARİT', 'İZOBAT', 'KAPTON',
+      'LİGAND', 'NANİZM', 'OKSİDAZ', 'PİROLİZ', 'REOSTAT',
+      'FOTONİK', 'KALAMİN', 'KOLLOİT', 'MİKROZOM', 'NİTRİT',
+      'RUTENYUM', 'SELENİT', 'TANJANT', 'VİSKOZ', 'ZİRKONYA',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Ökaryot hücrelerde sillerin ve kamçıların iç iskeletini oluşturan mikrotübül düzenine ne denir?',
+      'Kimyasal formülü baryum sülfat olan, yüksek yoğunluğuyla bilinen mineral nedir?',
+      'Bir aracın, yapının veya yükün izin verilen en büyük dış ölçülerini belirten terim nedir?',
+      'Deniz haritalarında aynı derinliğe sahip noktaları birleştiren eğriye ne denir?',
+      'Yüksek sıcaklığa dayanıklı elektronik yalıtım filmlerinde kullanılan poliimid malzemenin ticari adı nedir?',
+      'Koordinasyon kimyasında merkezî metal atomuna veya iyonuna bağlanan molekül ya da iyona ne denir?',
+      'Bir organizmanın veya canlının normalden belirgin ölçüde küçük gelişmesi durumuna ne denir?',
+      'Oksidasyon tepkimelerini katalizleyen enzim grubuna ne denir?',
+      'Organik maddelerin oksijensiz veya çok az oksijenli ortamda ısı etkisiyle parçalanmasına ne denir?',
+      'Elektrik devresinde direnç değerini değiştirerek akımı ayarlamaya yarayan aygıt nedir?',
+      'Işık üretimi, iletimi ve algılanmasıyla ilgili teknolojileri inceleyen alan nedir?',
+      'Çinko içeren, tarihsel olarak boya ve bazı cilt ürünlerinde kullanılan mineral karışımına ne denir?',
+      'Bir maddenin çok küçük parçacıklar hâlinde başka bir madde içinde dağılmasıyla oluşan karışım türü nedir?',
+      'Hücrelerin laboratuvar ortamında parçalanması sırasında zar parçalarının yeniden kapanmasıyla oluşan küçük veziküllere ne denir?',
+      'Kimyasal formülü NO₂⁻ olan anyonun adı nedir?',
+      'Atom numarası 44 olan, platin grubu içinde yer alan geçiş metali nedir?',
+      'Alçı taşının kristal biçimlerinden biri olan, saydam ve lifsi görünümlü mineral türü nedir?',
+      'Dik açılı üçgende karşı dik kenarın komşu dik kenara oranını ifade eden trigonometrik fonksiyon nedir?',
+      'Bir sıvının akmaya karşı gösterdiği iç direnci tanımlayan fiziksel özellik nedir?',
+      'Diş kaplamalarında ve seramik üretiminde kullanılan, zirkonyum dioksit esaslı dayanıklı malzeme nedir?',
+    ],
+  ),
+
+
 ];
