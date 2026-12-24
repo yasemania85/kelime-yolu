@@ -1849,4 +1849,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '45. Bölüm',
+    kelimeler: [
+      'KANCA', 'MUSON', 'SÜLÜK', 'KOVUK', 'TORK',
+      'KABİN', 'ŞERBET', 'ÇENTİK', 'KARTEL', 'FİŞEK',
+      'TAMPON', 'PABUÇ', 'LİKEN', 'SİPER', 'KIVAM',
+      'KÜMES', 'FİDAN', 'KALAS', 'KÜNYE', 'MIZRAP',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Bir nesneyi asmak, tutmak veya çekmek için kullanılan, ucu kıvrık metal araca ne denir?',
+      'Mevsimlere göre yön değiştiren ve özellikle Güney Asya\'da yağışları etkileyen rüzgârlara ne denir?',
+      'Vücuduna vantuzlarıyla tutunabilen, kan emerek beslenen halkalı solucana ne denir?',
+      'Ağaç gövdesinde veya kayalarda zamanla oluşan içi boş doğal bölüme ne denir?',
+      'Bir cismi kendi ekseni etrafında döndürme etkisine sahip fiziksel büyüklük nedir?',
+      'Teleferiklerde yolcuların taşındığı kapalı bölüme ne denir?',
+      'Meyve, şeker ve suyla hazırlanan geleneksel tatlı içeceğe ne denir?',
+      'Bir yüzeyin kenarında kesilerek veya oyularak oluşturulan küçük girintiye ne denir?',
+      'Aynı sektördeki şirketlerin rekabeti sınırlamak amacıyla anlaşarak oluşturduğu ekonomik birlikteliğe ne denir?',
+      'Özel düzeneklerde ateşlendiğinde ışık veya renkli görüntü oluşturan piroteknik ürüne ne denir?',
+      'Araçların ön ve arka kısmında darbelerin etkisini azaltmak için bulunan parçaya ne denir?',
+      'Ayağı dış etkenlerden korumak için giyilen, geleneksel dilde ayakkabı anlamında kullanılan kelime nedir?',
+      'Mantar ile alg veya siyanobakterinin ortak yaşamıyla oluşan canlı birlikteliğine ne denir?',
+      'Askerlerin düşman ateşinden korunmak için kazdığı korunaklı hendeğe ne denir?',
+      'Bir sıvı veya karışımın akışkanlık ve yoğunluk bakımından sahip olduğu duruma ne denir?',
+      'Tavuk ve benzeri evcil kanatlı hayvanların barındırıldığı yapıya ne denir?',
+      'Yeni yetişmeye başlamış genç ağaca ne denir?',
+      'İnşaat ve marangozlukta kullanılan kalın, uzun ahşap parçaya ne denir?',
+      'Bir kitap veya yayının yazar, yayınevi ve basım bilgilerini gösteren bölüme ne denir?',
+      'Bağlama ve gitar gibi telli çalgıların tellerine vurarak ses çıkarmaya yarayan araca ne denir?',
+    ],
+  ),
+
 ];
