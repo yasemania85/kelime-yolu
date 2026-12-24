@@ -2700,4 +2700,37 @@ sorular: [
     ],
   ),
 
+  SehirBolumu(
+    ad: '70. Bölüm',
+    kelimeler: [
+      'ANEMON', 'ARKEOLOJİ', 'ÇEKİM', 'DEKOR', 'EKİNOKS',
+      'GÖZLEM', 'KEMERİYE', 'PANTOMİM', 'ABAJUR', 'AÇIKLAMA',
+      'AEROBİK', 'AKSİYON', 'ANOT', 'ANTEN', 'ATÖLYE',
+      'BALKON', 'BİLİM', 'ÇÖZELTİ', 'DENKLEM', 'DÜZLEM',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Deniz tabanında yaşayan, renkli dokunaçları bulunan ve başka deniz canlılarıyla yakın ilişki kurabilen canlı nedir?',
+      'Eski uygarlıkların yaşamını kazılarda bulunan eser ve kalıntılar üzerinden araştıran bilim dalı nedir?',
+      'Bir film veya televizyon yapımında sahnelerin kamera ile kaydedilmesi işlemine ne denir?',
+      'Tiyatro oyununda olayların geçtiği ortamı sahnede canlandırmak için hazırlanan düzenlemeye ne denir?',
+      'İlkbahar ve sonbahar başlangıçlarında gece ile gündüz sürelerinin yaklaşık eşit olduğu astronomik olay nedir?',
+      'Bir olayı veya nesneyi dikkatle inceleyerek bilgi toplama yöntemine ne denir?',
+      'Tarihî yapılarda kemerli geçişleri ve üstü örtülü bölümleri oluşturan mimari düzenlemeye ne denir?',
+      'Konuşmadan, yalnızca beden hareketleri ve mimiklerle anlatım yapılan sahne sanatına ne denir?',
+      'Lambanın ışığını yumuşatmak veya belirli bir yöne yönlendirmek için kullanılan örtüye ne denir?',
+      'Bir konunun daha anlaşılır hâle gelmesi için yapılan ayrıntılı anlatıma ne denir?',
+      'Müzik eşliğinde ritmik hareketlerle yapılan, dayanıklılığı geliştirmeyi amaçlayan egzersiz türü nedir?',
+      'Bir filmde hareketli olayların, mücadelelerin ve heyecanlı sahnelerin ağırlıkta olduğu tür nedir?',
+      'Elektrokimyasal bir hücrede yükseltgenmenin gerçekleştiği elektrotun adı nedir?',
+      'Radyo ve televizyon sinyallerini almak veya iletmek için kullanılan düzeneğe ne denir?',
+      'Sanatçıların veya zanaatkârların üretim ve çalışma yaptığı özel mekâna ne denir?',
+      'Bir binanın dış cephesine çıkıntı biçiminde yapılan, korkuluklarla çevrili açık bölüme ne denir?',
+      'Doğayı ve evreni gözlem, deney ve araştırma yoluyla açıklamaya çalışan bilgi alanı nedir?',
+      'Bir maddenin başka bir madde içinde homojen biçimde dağılmasıyla oluşan karışıma ne denir?',
+      'İçinde bilinmeyen bulunan ve iki matematiksel ifadenin eşitliğini gösteren yapıya ne denir?',
+      'Geometride her yönde sınırsız uzanan iki boyutlu yüzeye ne denir?',
+    ],
+  ),
+
 ];
