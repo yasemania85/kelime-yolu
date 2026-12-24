@@ -2667,4 +2667,37 @@ sorular: [
     ],
   ),
 
+  SehirBolumu(
+    ad: '69. Bölüm',
+    kelimeler: [
+      'AKROBASİ', 'ANALİZ', 'BİLET', 'BULGUR', 'ÇINARALTI',
+      'DÖKÜM', 'FOSİL', 'GÖÇMEN', 'HÜNER', 'İKLİMSEL',
+      'KALİGRAFİ', 'KARAVAN', 'AŞÇI', 'BAYİ', 'BİLDİRGE',
+      'ÇELENK', 'EĞİM', 'GÜNCE', 'İHRAM', 'ZANAAT',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Denge, esneklik ve çeviklik gerektiren hareketlerle yapılan gösteri sanatına ne denir?',
+      'Bir konuyu ayrıntılı incelemek için onu parçalara ayırma işlemine ne denir?',
+      'Bir yolculuğa veya etkinliğe katılma hakkı sağlayan belge nedir?',
+      'Buğdayın kaynatılıp kurutulması ve ardından kırılmasıyla elde edilen yiyecek nedir?',
+      'Geleneksel kahvehanelerin bulunduğu, büyük bir çınar ağacının altını ifade eden yer adı nedir?',
+      'Erimiş metalin bir kalıba dökülerek şekillendirilmesi işlemine ne denir?',
+      'Çok eski dönemlerde yaşamış canlıların kayaçlarda korunmuş kalıntılarına ne denir?',
+      'Yaşadığı ülkeden başka bir ülkeye yerleşmek amacıyla ayrılan kişiye ne denir?',
+      'Bir işi ustalık ve beceriyle yapabilme yeteneğine ne denir?',
+      'Uzun yıllar boyunca gözlenen hava koşullarıyla ilgili olan kelime nedir?',
+      'Harfleri estetik ve sanatsal biçimde yazma sanatına ne denir?',
+      'Yolculuk sırasında konaklamak için kullanılan, içinde yaşam alanı bulunan taşınabilir araca ne denir?',
+      'Yemek hazırlama ve pişirme işini meslek olarak yapan kişiye ne denir?',
+      'Bir ürünün belirli bir bölgede satışını yapan yetkili işletmeye ne denir?',
+      'Bir topluluğun veya kuruluşun temel görüşlerini ve hedeflerini açıkladığı yazılı metne ne denir?',
+      'Törenlerde anma veya saygı amacıyla sunulan, çiçeklerden hazırlanmış halka biçimli süs nedir?',
+      'Bir yüzeyin yatay düzleme göre yükselme veya alçalma derecesine ne denir?',
+      'Bir kişinin yaşadıklarını ve düşüncelerini tarih belirterek düzenli biçimde yazdığı esere ne denir?',
+      'Müslümanların hac veya umre ibadetine başlarken girdikleri özel ibadet durumuna ne denir?',
+      'El becerisi ve ustalık gerektiren, geleneksel yöntemlerle yapılan meslek veya üretim alanına ne denir?',
+    ],
+  ),
+
 ];
