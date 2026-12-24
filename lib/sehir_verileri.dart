@@ -4288,4 +4288,38 @@ sorular: [
   ),
 
 
+  SehirBolumu(
+    ad: '112. Bölüm',
+    kelimeler: [
+      'ABİYOTİK', 'FİZİYON', 'FLORESANS', 'LİTOFİL', 'FİLAMEN',
+      'FİSSÜR', 'FLOEM', 'FOSFEN', 'GAMET', 'HİDROLİZ',
+      'KOTİLEDON', 'NÜKLEAZ', 'PLÜTONİK', 'KUTİKULA', 'SİTOZOL',
+      'KROMATİN', 'MELATONİN', 'MİKROGLİA', 'OKSİTOZİN', 'OSTEON',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Ekosistemde ışık, sıcaklık, su ve mineral gibi canlı olmayan çevresel unsurların genel adı nedir?',
+      'Ağır bir atom çekirdeğinin daha küçük çekirdeklere ayrılarak enerji açığa çıkarması olayına ne denir?',
+      'Bir maddenin ışığı soğurduktan sonra farklı dalga boyunda ışık yayması olayına ne denir?',
+      'Jeokimyada silikat ve oksit minerallerinde yoğunlaşma eğilimi gösteren elementler nasıl tanımlanır?',
+      'Akkor ampullerde elektrik akımıyla ısınarak ışık yayan ince tel biçimindeki parçaya ne denir?',
+      'Bir doku veya organ yüzeyinde meydana gelen ince yarık ya da çatlak biçimindeki oluşuma ne denir?',
+      'Bitkilerde yapraklarda üretilen organik besinleri diğer bölümlere taşıyan iletim dokusu nedir?',
+      'Göz kapalıyken veya dışarıdan ışık gelmediğinde görülebilen ışık benzeri görsel algıya ne denir?',
+      'Eşeyli üremede döllenmeye katılan üreme hücrelerinin genel adı nedir?',
+      'Büyük moleküllerin su kullanılarak daha küçük moleküllere ayrıştırılması tepkimesine ne denir?',
+      'Tohumlu bitkilerin embriyosunda bulunan ve çimlenme sırasında besin depolayabilen ilk yaprağa ne denir?',
+      'DNA veya RNA moleküllerindeki nükleik asit bağlarını parçalayan enzim grubuna ne denir?',
+      'Magmanın yer kabuğunun derinliklerinde yavaşça soğuyup katılaşmasıyla oluşan kayaçlar nasıl adlandırılır?',
+      'Bitki yapraklarının dış yüzeyini kaplayarak su kaybını azaltan koruyucu tabakaya ne denir?',
+      'Hücre içinde organellerin çevresini dolduran, çözünmüş maddeler içeren sıvı bölüme ne denir?',
+      'Hücre çekirdeğinde DNA\\'nın histon proteinleriyle birleşerek oluşturduğu yapıya ne denir?',
+      'Vücudun uyku-uyanıklık döngüsünün düzenlenmesinde görev alan hormon nedir?',
+      'Merkezi sinir sisteminde bağışıklık savunması ve hücresel temizlik görevini üstlenen hücreler nedir?',
+      'Doğum sırasında rahim kasılmalarında ve emzirme sırasında süt salınımında görev alan hormon nedir?',
+      'Yoğun kemik dokusunun temel yapısal birimi olan, merkezinde damar ve sinir kanalı bulunan birime ne denir?',
+    ],
+  ),
+
+
 ];
