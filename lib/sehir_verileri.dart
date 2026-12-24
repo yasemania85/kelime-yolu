@@ -2051,4 +2051,39 @@ sorular: [
     ],
   ),
 
+
+
+  SehirBolumu(
+    ad: '51. Bölüm',
+    kelimeler: [
+      'KERVAN', 'KORUK', 'YONCA', 'ZEMİN', 'MAHZEN',
+      'FULAR', 'SAHAN', 'ÇAPA', 'İLMEK', 'KELEPÇE',
+      'KARINCA', 'YADİGAR', 'RÖLYEF', 'İSTİF', 'ÇİĞİT',
+      'İZABE', 'ŞİMAL', 'FİRAR', 'SEKİ', 'KAVELA',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Tarih boyunca ticaret veya yolculuk amacıyla birlikte hareket eden yük hayvanları ve insanlardan oluşan topluluğa ne denir?',
+      'Henüz olgunlaşmamış, ekşi tada sahip üzüm tanesine ne denir?',
+      'Genellikle hayvan yemi olarak yetiştirilen, üç yaprakçıklı bitki nedir?',
+      'Bir yapının üzerine oturduğu veya üzerinde durulan yüzeye ne denir?',
+      'Yiyeceklerin veya değerli eşyaların saklandığı, çoğunlukla bodrumda bulunan depoya ne denir?',
+      'Boyna bağlanan, genellikle ince kumaştan yapılmış küçük atkıya ne denir?',
+      'Yemek servisinde kullanılan, çoğunlukla metalden yapılan yayvan kaba ne denir?',
+      'Toprağı kazmak, havalandırmak ve yabani otları temizlemek için kullanılan tarım aleti nedir?',
+      'Örgü veya tığ işinde ipliğin oluşturduğu halka biçimindeki birime ne denir?',
+      'Birbirine bağlı iki metal halkayla kişinin bileklerini sabitlemeye yarayan araca ne denir?',
+      'Koloniler hâlinde yaşayan, güçlü iş bölümüyle tanınan küçük böcek nedir?',
+      'Bir kişiden veya geçmişten hatıra olarak kalan değerli eşyaya ne denir?',
+      'Bir yüzey üzerinde kabartma veya oyma yöntemiyle oluşturulan sanat eserine ne denir?',
+      'Eşyaların düzenli biçimde üst üste veya yan yana yerleştirilmesine ne denir?',
+      'Pamuk bitkisinin lifleri arasında bulunan tohuma ne denir?',
+      'Metal cevherlerinin yüksek sıcaklıkta eritilerek işlenmesi işlemine ne denir?',
+      'Eski kullanımda kuzey yönünü ifade eden kelime nedir?',
+      'Bir yerden veya gözetim altından izinsiz biçimde kaçmaya ne denir?',
+      'Geleneksel evlerde oturmak için yapılan, yerden biraz yüksekçe platforma ne denir?',
+      'Ahşap parçaları birbirine tutturmak için kullanılan silindirik tahta birleştirme elemanına ne denir?',
+    ],
+  ),
+
 ];
