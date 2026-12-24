@@ -3004,4 +3004,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '79. Bölüm',
+    kelimeler: [
+      'AĞDA', 'AĞIZ', 'AKTÖR', 'ALARM', 'AMBALAJ',
+      'ANKRAJ', 'ARGO', 'ARŞIN', 'EBE', 'ELMAS',
+      'ENLEM', 'EVRE', 'FİZİK', 'FOLYO', 'İÇGÜDÜ',
+      'İBRE', 'İPLİK', 'KERESTE', 'LİTER', 'VANA',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'İstenmeyen tüyleri kökünden uzaklaştırmak için cilde sürülüp çekilen kozmetik ürüne ne denir?',
+      'Sindirim sisteminin başladığı, yiyeceklerin alındığı ve konuşmaya yardımcı olan organın adı nedir?',
+      'Tiyatro, sinema veya televizyon yapımlarında karakterleri canlandıran erkek sanatçıya ne denir?',
+      'Belirlenen bir saatte veya tehlike durumunda ses ya da ışıkla uyarı veren sisteme ne denir?',
+      'Bir ürünün taşınmasını, korunmasını ve satışa sunulmasını sağlayan dış kaplamaya ne denir?',
+      'Yapı elemanlarını zemine veya başka bir taşıyıcı parçaya sağlam biçimde bağlama işlemine ne denir?',
+      'Günlük konuşmada kullanılan, resmî dilden farklı ve çoğu zaman belirli gruplara özgü sözcüklerden oluşan anlatım biçimine ne denir?',
+      'Osmanlı döneminde kullanılan geleneksel uzunluk ölçü birimine ne denir?',
+      'Doğum sürecinde anneye yardımcı olan ve doğumun gerçekleşmesinde görev alan sağlık çalışanına ne denir?',
+      'Doğada bulunan en sert minerallerden biri olan, mücevher yapımında kullanılan değerli taş nedir?',
+      'Dünya üzerindeki bir noktanın Ekvator'a olan açısal uzaklığını belirten coğrafi koordinata ne denir?',
+      'Bir olayın veya gelişim sürecinin belirli özellikler taşıyan aşamalarından her birine ne denir?',
+      'Maddeyi, enerjiyi, hareketi ve doğadaki temel kuvvetleri inceleyen bilim dalı nedir?',
+      'Yiyecekleri sarmak veya fırında pişirirken üzerlerini kapatmak için kullanılan ince metal levhaya ne denir?',
+      'Canlıların öğrenmeden, doğuştan gelen biçimde gerçekleştirdiği davranış eğilimine ne denir?',
+      'Saat, termometre veya ölçüm cihazlarında değeri gösteren hareketli ince parçaya ne denir?',
+      'Kumaş dokumak veya dikiş yapmak için kullanılan ince lif demetine ne denir?',
+      'Ağaç gövdelerinin biçilmesiyle elde edilen, inşaat ve marangozlukta kullanılan ahşap malzemeye ne denir?',
+      'Sıvıların ve gazların hacmini ölçmekte kullanılan ölçü birimi nedir?',
+      'Borulardaki sıvı veya gaz akışını açıp kapatmaya ya da düzenlemeye yarayan parçaya ne denir?',
+    ],
+  ),
+
 ];
