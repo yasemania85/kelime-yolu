@@ -3208,4 +3208,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '85. Bölüm',
+    kelimeler: [
+      'ACUR', 'ADAP', 'ADİSYON', 'AĞA', 'AHAR',
+      'AKS', 'ALEF', 'ALFA', 'ANEMİ', 'ÖRÜCÜ',
+      'PASTA', 'RAKAM', 'TABAN', 'TAKOZ', 'TOKA',
+      'TORBA', 'UÇAK', 'ÜÇGEN', 'ÜSLUP', 'YAKIT',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Salatalığa benzeyen, uzun ve açık yeşil renkli, turşusu da yapılan sebze nedir?',
+      'Bir topluluk içinde uyulması beklenen görgü ve davranış kurallarına ne denir?',
+      'Restoran veya kafede müşterinin sipariş ettiği ürünlerin ve ücretlerin yazıldığı hesap belgesine ne denir?',
+      'Geçmişte bazı bölgelerde geniş toprak sahibi veya sözü geçen erkek kişiye verilen unvan nedir?',
+      'Kâğıdın yüzeyini yazı yazmaya ve mürekkebi daha iyi tutmaya elverişli hâle getirmek için yapılan geleneksel işlemdir.',
+      'Bir şekli veya cismi iki eşit parçaya ayırdığı düşünülen hayalî çizgiye ne denir?',
+      'İbrani alfabesinin ilk harfinin adı nedir?',
+      'Yunan alfabesinin ilk harfi hangisidir?',
+      'Kanda hemoglobin düzeyinin veya sağlıklı alyuvar sayısının azalmasıyla ortaya çıkan duruma ne denir?',
+      'İplikleri birbirine geçirerek kumaş veya giysi oluşturan kişiye ne denir?',
+      'Özel günlerde kutlamalarda kesilen, genellikle kremayla süslenen tatlıya ne denir?',
+      'Sayıları yazıyla göstermek için kullanılan 0'dan 9'a kadar olan işaretlerden her birine ne denir?',
+      'Bir geometrik şeklin veya cismin üzerinde durduğu ya da alt bölümünü oluşturan yüzeye ne denir?',
+      'Bir aracın tekerleğinin hareket etmesini önlemek için altına yerleştirilen destek parçasına ne denir?',
+      'Saçları tutturmak veya toplamak amacıyla kullanılan küçük aksesuara ne denir?',
+      'İçine eşya veya malzeme koymak için kullanılan, genellikle esnek ve ağız kısmı kapatılabilen kaba ne denir?',
+      'Kanatları ve motorları sayesinde havada ilerleyerek yolcu veya yük taşıyan hava taşıtı nedir?',
+      'Üç kenarı ve üç köşesi bulunan geometrik şeklin adı nedir?',
+      'Bir sanatçının, yazarın veya konuşmacının kendine özgü anlatım ve ifade biçimine ne denir?',
+      'Motorlarda veya ısıtma sistemlerinde enerji elde etmek amacıyla kullanılan yanıcı maddeye ne denir?',
+    ],
+  ),
+
 ];
