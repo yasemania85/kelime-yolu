@@ -1883,4 +1883,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '46. Bölüm',
+    kelimeler: [
+      'KOLAJ', 'FİYAT', 'KOLYE', 'ÇÖVEN', 'SİLİS',
+      'KİLER', 'KÖPÜK', 'FİYONK', 'PİLAV', 'TANEN',
+      'ŞİLTE', 'YÜZGEÇ', 'KASNAK', 'TIRMIK', 'DOKU',
+      'KORİDA', 'KAVAL', 'KURAM', 'KARNE', 'KASİS',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Farklı fotoğraf, kâğıt ve malzemelerin kesilip yapıştırılmasıyla oluşturulan sanat çalışmasına ne denir?',
+      'Bir ürün veya hizmeti satın almak için ödenmesi gereken para miktarına ne denir?',
+      'Boyna takılan, genellikle zincir ve süs taşlarından oluşan takıya ne denir?',
+      'Geleneksel tahin helvasının hazırlanmasında köpük oluşturmak için kullanılan bitki nedir?',
+      'Kuvarsın ve kumun temel bileşiminde bulunan, kimyasal formülü SiO₂ olan bileşiğe ne denir?',
+      'Evlerde yiyecek ve erzakların saklandığı küçük depolama odasına ne denir?',
+      'Sıvıların yüzeyinde oluşan, ince zarla çevrili gaz kabarcıklarının oluşturduğu yapıya ne denir?',
+      'Kurdele veya kumaşın iki halkalı ve kuyruklu biçimde bağlanmasıyla oluşturulan süse ne denir?',
+      'Pirinç veya bulgurun su ya da et suyuyla pişirilmesiyle hazırlanan geleneksel yemek nedir?',
+      'Çay ve bazı bitkilerde bulunan, buruk tat veren doğal madde grubuna ne denir?',
+      'Yere veya oturma alanına serilen, içi dolgu malzemesiyle yumuşatılmış ince mindere ne denir?',
+      'Balıkların suda yön değiştirmesini ve dengede kalmasını sağlayan organlarına ne denir?',
+      'Kayışlı mekanizmalarda dönme hareketini ve gücü aktarmaya yarayan çark biçimli parçaya ne denir?',
+      'Toprağı düzeltmek, yaprakları toplamak ve yüzeyi havalandırmak için kullanılan dişli bahçe aleti nedir?',
+      'Bir organı veya canlı yapıyı oluşturan, benzer görevli hücrelerin bir araya gelmesiyle oluşan yapıya ne denir?',
+      'İspanya\'da boğa ile matadorun karşı karşıya geldiği geleneksel gösteriye ne denir?',
+      'Anadolu halk müziğinde kullanılan, genellikle ağaçtan yapılan üflemeli çalgı nedir?',
+      'Bilimsel gözlem ve kanıtlarla desteklenen, olayları açıklamaya yönelik kapsamlı düşünce sistemine ne denir?',
+      'Öğrencinin bir eğitim dönemi boyunca aldığı notları ve başarısını gösteren belgeye ne denir?',
+      'Araçların hızını düşürmek amacıyla yola yapılan yükseltilmiş engele ne denir?',
+    ],
+  ),
+
 ];
