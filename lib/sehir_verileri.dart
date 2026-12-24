@@ -2226,4 +2226,39 @@ sorular: [
     ],
   ),
 
+
+
+  SehirBolumu(
+    ad: '56. Bölüm',
+    kelimeler: [
+      'ÇAMAŞIR', 'MAKAS', 'ÇORAP', 'BAHÇE', 'ŞİŞE',
+      'ÇORBA', 'ÇEKMECE', 'ZEMBİL', 'SAHİL', 'İSRAF',
+      'ÖLÇEK', 'TAKVİM', 'YOLCULUK', 'TASARIM', 'KASİYER',
+      'DÜĞME', 'KİRPİK', 'AKÇE', 'KEMİK', 'KİLİSE',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Yıkanması gereken giysi ve ev tekstili ürünlerinin genel adına ne denir?',
+      'Kâğıt, kumaş veya benzeri malzemeleri kesmek için kullanılan iki ağızlı el aleti nedir?',
+      'Ayakları sıcak tutmak ve ayakkabı içinde korumak amacıyla giyilen giysi nedir?',
+      'Evlerin veya yapıların çevresinde çiçek, sebze ve ağaç yetiştirilen açık alana ne denir?',
+      'Sıvıları saklamak ve taşımak için kullanılan, dar ağızlı kaba ne denir?',
+      'Genellikle su veya et suyuyla hazırlanan, kaşıkla içilen sulu yemek türü nedir?',
+      'Masa veya dolaplarda eşyaları saklamak için ray üzerinde açılıp kapanan bölüme ne denir?',
+      'Alışverişte veya eşya taşımada kullanılan, çoğunlukla saz ya da hasırdan örülmüş kaba ne denir?',
+      'Deniz, göl veya akarsu kıyısındaki kara şeridine ne denir?',
+      'Bir kaynağın gereksiz yere harcanmasına veya tüketilmesine ne denir?',
+      'Haritadaki uzunluk ile gerçek arazi uzunluğu arasındaki oranı gösteren kavram nedir?',
+      'Günleri, haftaları ve ayları yıl boyunca sıralı biçimde gösteren çizelge nedir?',
+      'Bir yerden başka bir yere ulaşmak amacıyla yapılan seyahate ne denir?',
+      'Bir ürünün veya yapının üretilmeden önce biçiminin ve özelliklerinin planlanmasına ne denir?',
+      'Mağaza veya markette müşterilerin ödemelerini alan görevliye ne denir?',
+      'Giysilerin iki parçasını birbirine tutturmaya yarayan küçük tutturucu nedir?',
+      'Göz kapaklarının kenarında bulunan, gözü toz ve yabancı maddelerden korumaya yardımcı kıllara ne denir?',
+      'Osmanlı Devleti\'nin ilk dönemlerinde kullanılan gümüş para biriminin adı nedir?',
+      'İnsan ve omurgalı hayvanların iskeletini oluşturan sert dokulardan her birine ne denir?',
+      'Hristiyanların ibadet etmek için kullandıkları dinî yapıya ne denir?',
+    ],
+  ),
+
 ];
