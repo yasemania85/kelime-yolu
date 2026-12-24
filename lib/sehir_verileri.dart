@@ -1646,4 +1646,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '39. Bölüm',
+    kelimeler: [
+      'AKVARYUM', 'BAZALT', 'KUMUL', 'FERMUAR', 'KANVAS',
+      'HİDROFON', 'VİRAJ', 'FOSFOR', 'İZOBAR', 'PİLON',
+      'KONTRPLAK', 'BİYOGRAFİ', 'KOVAN', 'KARABİNA', 'KARBÜR',
+      'RESİF', 'DİYAFRAM', 'TAYFUN', 'KARBONAT', 'SİLİNDİR',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Su canlılarının doğal yaşam ortamlarına benzer koşullarda gözlemlenmesi için suyla doldurulan cam tanka ne denir?',
+      'Lavların yeryüzünde hızla soğumasıyla oluşan, koyu renkli volkanik kayaç nedir?',
+      'Rüzgârın taşıdığı kumların birikmesiyle oluşan tepe veya yığınlara ne denir?',
+      'Giysi ve çantaların iki kenarını birbirine bağlayıp açıp kapatmaya yarayan mekanizma nedir?',
+      'Ressamların üzerine boya yaparak tablo oluşturduğu, genellikle keten veya pamuktan hazırlanan dokuma yüzey nedir?',
+      'Su altındaki sesleri algılamak ve dinlemek için kullanılan cihaz nedir?',
+      'Bir yolun veya yarış pistinin yön değiştirdiği, dönemeç oluşturan bölümüne ne denir?',
+      'Kibrit kutularının sürtünme yüzeylerinde ve bazı gübrelerde kullanılan, kimyasal sembolü P olan element nedir?',
+      'Meteoroloji haritalarında atmosfer basıncı aynı olan noktaları birleştiren çizgiye ne denir?',
+      'Elektrik iletim hatlarının yüksek gerilim kablolarını taşıyan büyük metal veya beton direğine ne denir?',
+      'İnce ahşap tabakalarının lif yönleri birbirine dik gelecek şekilde yapıştırılmasıyla üretilen levha nedir?',
+      'Bir kişinin yaşamını, çalışmalarını ve önemli olaylarını anlatan yazılı esere ne denir?',
+      'Bal arılarının koloni hâlinde yaşadığı ve peteklerini oluşturduğu yapay barınağa ne denir?',
+      'Dağcılıkta ipleri, emniyet kemerlerini ve ekipmanları birbirine bağlamak için kullanılan kilitli metal halkaya ne denir?',
+      'Karbonun başka bir elementle oluşturduğu, bazı türleri kesici takım üretiminde kullanılan sert bileşiklerin genel adı nedir?',
+      'Denizlerde kaya, mercan veya başka canlıların birikmesiyle oluşan uzun su altı yükseltisine ne denir?',
+      'Fotoğraf makinelerinde objektiften geçen ışık miktarını ayarlayan mekanizmaya ne denir?',
+      'Batı Pasifik Okyanusu çevresinde görülen şiddetli tropikal siklona ne ad verilir?',
+      'Karbonik asidin tuzlarına verilen, kireç taşı ve mermer gibi kayaçlarda da bulunan bileşik grubu nedir?',
+      'İki paralel dairesel tabanı ve eğri yan yüzeyi bulunan geometrik cisim nedir?',
+    ],
+  ),
+
 ];
