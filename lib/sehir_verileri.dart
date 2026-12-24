@@ -2634,4 +2634,37 @@ sorular: [
     ],
   ),
 
+  SehirBolumu(
+    ad: '68. Bölüm',
+    kelimeler: [
+      'AKVAREL', 'AMBLEM', 'ÇAKRA', 'DİNAMİK', 'EDEBİYAT',
+      'FİLOZOF', 'HARMAN', 'İMGE', 'NÜKTE', 'ABAKÜS',
+      'AĞAÇKAKAN', 'BAGAJ', 'ÇİFTE', 'DİZE', 'DÖŞEME',
+      'EFSANE', 'ELİPS', 'FİYAKA', 'GİRDAP', 'GÜDÜ',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Suyla inceltilen boyaların kullanıldığı, saydam renk geçişleriyle tanınan resim tekniğine ne denir?',
+      'Bir markayı veya kuruluşu görsel olarak temsil eden özel işarete ne denir?',
+      'Hint geleneklerinde insan bedenindeki enerji merkezlerini ifade eden kavram nedir?',
+      'Mekanikte kuvvetlerin cisimlerin hareketi üzerindeki etkilerini inceleyen fizik alanı nedir?',
+      'Duygu ve düşüncelerin dil aracılığıyla sanatsal biçimde anlatıldığı sanat dalı nedir?',
+      'Varlık, bilgi ve ahlak gibi konular üzerine felsefi düşünceler geliştiren kişiye ne denir?',
+      'Hasat edilen tahılların tanelerini saplarından ayırma işlemine ne denir?',
+      'Bir sözcüğün veya düşüncenin insan zihninde oluşturduğu tasarıma ne denir?',
+      'İnce zekâ ve mizah içeren kısa, düşündürücü söze ne denir?',
+      'Eski çağlarda sayıları toplamak ve hesap yapmak için kullanılan boncuklu araca ne denir?',
+      'Ağaç gövdelerine gagasıyla vurarak böcek arayan kuş türü nedir?',
+      'Otomobillerde yolcu eşyalarının taşındığı kapalı bölüme ne denir?',
+      'Av tüfeklerinde yan yana veya üst üste yerleştirilmiş iki namlulu tüfek türüne ne denir?',
+      'Şiirde alt alta yazılan satırlardan her birine ne denir?',
+      'Bir odanın zeminini kaplayan parke, taş veya benzeri malzemelerin oluşturduğu yüzeye ne denir?',
+      'Geçmişten günümüze aktarılan, olağanüstü olaylar içeren halk anlatısına ne denir?',
+      'Bir düzlemde iki odak noktasına olan uzaklıkları toplamı sabit olan kapalı eğriye ne denir?',
+      'Kişinin dış görünüşüyle oluşturduğu gösterişli veya havalı duruşa halk arasında ne denir?',
+      'Suyun veya havanın dairesel biçimde dönerek oluşturduğu güçlü akıntıya ne denir?',
+      'Bir canlıyı belirli bir davranışı gerçekleştirmeye yönelten içsel itici güce ne denir?',
+    ],
+  ),
+
 ];
