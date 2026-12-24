@@ -3412,4 +3412,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '91. Bölüm',
+    kelimeler: [
+      'KENAR', 'KESER', 'KESİT', 'KİRA', 'KİŞİ',
+      'KOLAY', 'KOMŞU', 'KONU', 'KORU', 'KÖFTE',
+      'KÖPEK', 'KULÜP', 'KUMAR', 'KURUM', 'KUŞAK',
+      'KÜPE', 'LEBLEBİ', 'LOKUM', 'MADEN', 'MELEK',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Bir geometrik şeklin köşelerini birbirine bağlayan doğru parçasına ne denir?',
+      'Ahşap yüzeyleri yontmak veya düzeltmek için kullanılan, kesici ağızlı el aletine ne denir?',
+      'Bir cismin belirli bir düzlemden kesildiğinde ortaya çıkan yüzey görünümüne ne denir?',
+      'Bir evin veya iş yerinin kullanım hakkı karşılığında düzenli olarak ödenen bedele ne denir?',
+      'Toplum içinde tek bir insanı belirtmek için kullanılan sözcük nedir?',
+      'Fazla çaba veya güç gerektirmeyen bir işi tanımlayan sözcük nedir?',
+      'Aynı binada, sokakta veya yakın çevrede yaşayan kişiye ne denir?',
+      'Bir konuşmanın, yazının veya araştırmanın üzerinde durduğu temel düşünceye ne denir?',
+      'Ağaçların ve doğal bitki örtüsünün korunarak yaşatıldığı küçük ormanlık alana ne denir?',
+      'Kıyma, baharat ve çeşitli malzemelerin yoğrulup şekil verilmesiyle hazırlanan yiyecek nedir?',
+      'Koku alma duyusu gelişmiş, insanlarla birlikte yaşayan evcil memeli hayvan hangisidir?',
+      'Ortak ilgi alanına sahip kişilerin etkinlik yapmak amacıyla bir araya geldiği topluluğa ne denir?',
+      'Para veya değerli eşya kazanma umuduyla şansa dayalı oynanan riskli oyuna ne denir?',
+      'Belirli bir amacı gerçekleştirmek için oluşturulmuş, düzenli işleyen kuruluş nedir?',
+      'Aynı dönemlerde doğmuş ve benzer toplumsal koşullarda yetişmiş insan topluluğuna ne denir?',
+      'Kulak memesine takılarak kullanılan takı çeşidi nedir?',
+      'Nohudun kavrulmasıyla elde edilen, geleneksel olarak atıştırmalık tüketilen yiyecek nedir?',
+      'Şeker, nişasta ve suyla hazırlanan, küçük küpler hâlinde kesilen geleneksel Türk tatlısı nedir?',
+      'Yer kabuğundan çıkarılan, ekonomik değeri bulunan doğal mineral veya cevhere ne denir?',
+      'İnanç ve mitolojilerde insanüstü özelliklere sahip, kutsal görevlerle ilişkilendirilen varlığa ne denir?',
+    ],
+  ),
+
 ];
