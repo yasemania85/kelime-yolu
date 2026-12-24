@@ -1815,4 +1815,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '44. Bölüm',
+    kelimeler: [
+      'PANORAMA', 'KORUNAK', 'MİZAÇ', 'ARŞİPEL', 'RÖGAR',
+      'KOMPOST', 'LİMAN', 'ANTİKOR', 'SİREN', 'VAKUOL',
+      'ZİRKON', 'SİMİT', 'ETİMOLOJİ', 'ZOOLOJİ', 'İSKORBÜT',
+      'MAYA', 'LİTOLOJİ', 'KİNEMATİK', 'PİKNOMETRE', 'KALİPER',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Bir noktadan bakıldığında geniş bir alanın tamamına yakınını gösteren manzaraya ne denir?',
+      'İnsanların veya hayvanların tehlikelerden korunmak için sığındığı güvenli yere ne denir?',
+      'Bir insanın kendine özgü huy ve karakter özelliklerinin bütününe ne denir?',
+      'Bir deniz veya okyanus içerisinde birbirine yakın konumlanmış adalar topluluğuna ne denir?',
+      'Yer altındaki kanalizasyon ve altyapı hatlarına ulaşmak için yol üzerinde yapılan kapaklı erişim bacasına ne denir?',
+      'Organik mutfak ve bahçe atıklarının çürütülmesiyle elde edilen doğal gübreye ne denir?',
+      'Gemilerin yük ve yolcu alıp indirmek için yanaştığı, kıyıda oluşturulmuş tesise ne denir?',
+      'Vücudun yabancı maddelere ve mikroplara karşı savunma amacıyla ürettiği özel proteinlere ne denir?',
+      'Tehlike, uyarı veya acil durumlarda yüksek ses çıkararak insanları haberdar eden düzeneğe ne denir?',
+      'Bitki hücrelerinde su, besin ve atık maddelerin depolanmasını sağlayan hücre yapısı nedir?',
+      'Mücevher yapımında kullanılan, doğal olarak bulunan ve parlaklığıyla tanınan değerli taşın adı nedir?',
+      'Genellikle susamla kaplanan, halka biçiminde hazırlanan geleneksel hamur işi nedir?',
+      'Kelimelerin kökenini, tarihsel gelişimini ve zaman içindeki anlam değişimlerini inceleyen dil bilimi dalı nedir?',
+      'Hayvanların yapılarını, yaşamlarını ve davranışlarını inceleyen bilim dalı nedir?',
+      'Uzun süre C vitamini eksikliği nedeniyle ortaya çıkan, diş eti kanamalarıyla da bilinen hastalık nedir?',
+      'Hamurun kabarmasını sağlayan ve fermantasyonda kullanılan mikroorganizmaya ne denir?',
+      'Kayaçların fiziksel özelliklerini, bileşimlerini ve yapılarını inceleyen bilim dalı nedir?',
+      'Kuvvetleri dikkate almadan cisimlerin hareketini ve hareketin geometrik özelliklerini inceleyen mekanik dalı nedir?',
+      'Sıvıların veya katı maddelerin yoğunluğunu hassas biçimde belirlemek için kullanılan, belirli hacimli laboratuvar kabına ne denir?',
+      'Bir parçanın dış çapını, iç çapını veya derinliğini ölçmek için kullanılan ölçüm aletine ne denir?',
+    ],
+  ),
+
 ];
