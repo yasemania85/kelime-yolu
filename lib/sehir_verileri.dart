@@ -1612,4 +1612,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '38. Bölüm',
+    kelimeler: [
+      'PAPİRÜS', 'FİTİL', 'ÇAKMAK', 'KONAK', 'KÜRSÜ',
+      'KİRAZ', 'KAYISI', 'ERİK', 'İNCİR', 'ZEYTİN',
+      'BADEM', 'FISTIK', 'CEVİZ', 'FINDIK', 'KETEN',
+      'SIRMA', 'OYMACILIK', 'LİTOGRAFİ', 'MAKET', 'MİNE',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Eski Mısır’da yazı yazmak için kullanılan, su bitkisinden elde edilen malzeme nedir?',
+      'Kandil ve gaz lambalarında yakıtı alevin ucuna taşıyan dokuma parçaya ne denir?',
+      'Sürtünme veya kıvılcım yardımıyla ateş yakmaya yarayan taşınabilir araç nedir?',
+      'Geleneksel mimaride geniş ve gösterişli konut yapısına ne denir?',
+      'Konuşmacıların veya yöneticilerin oturması için hazırlanan yüksekçe oturma yerine ne denir?',
+      'İlkbaharda çiçek açan, küçük çekirdekli ve kırmızı meyve veren ağaç nedir?',
+      'Yaz aylarında olgunlaşan, çekirdeği sert ve meyvesi sarı-turuncu olan meyve nedir?',
+      'Erik ağacında yetişen, yeşil veya mor kabuklu çekirdekli meyve nedir?',
+      'İçinde çok sayıda küçük çekirdek bulunan, tatlı ve yumuşak etli meyve nedir?',
+      'Zeytin ağacından toplanan, yağ üretiminde de kullanılan meyve nedir?',
+      'Yağlı tohumları ve yenilebilir iç kısmıyla bilinen, sert kabuklu ağaç meyvesi nedir?',
+      'Antep yöresiyle özdeşleşen, tatlılarda ve yiyeceklerde kullanılan yeşil renkli sert kabuklu yemiş nedir?',
+      'Sert kabuğunun içinde beyin biçimine benzeyen yenilebilir iç bulunan ağaç meyvesi nedir?',
+      'Çerez olarak tüketilen, sert kabuklu ve yağlı içe sahip yemiş nedir?',
+      'Liflerinden kumaş ve iplik üretilen, tarımı yapılan endüstri bitkisi nedir?',
+      'Geleneksel işlemelerde kumaş üzerine altın veya gümüş renkli metal ipliklerle yapılan süsleme nedir?',
+      'Ahşap yüzeylere oyularak yapılan geleneksel süsleme sanatına ne denir?',
+      'Taş yüzey üzerine çizilen desenlerden baskı elde etmeye dayanan resim çoğaltma tekniği nedir?',
+      'Bir eserin veya yapının ölçülerinin küçültülerek hazırlanmış örneğine ne denir?',
+      'Metal veya seramik yüzeyleri süslemek için kullanılan, fırınlanarak parlak ve camımsı görünüm kazanan kaplama nedir?',
+    ],
+  ),
+
 ];
