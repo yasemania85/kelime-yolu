@@ -3230,7 +3230,7 @@ sorular: [
       'Kanda hemoglobin düzeyinin veya sağlıklı alyuvar sayısının azalmasıyla ortaya çıkan duruma ne denir?',
       'İplikleri birbirine geçirerek kumaş veya giysi oluşturan kişiye ne denir?',
       'Özel günlerde kutlamalarda kesilen, genellikle kremayla süslenen tatlıya ne denir?',
-      'Sayıları yazıyla göstermek için kullanılan 0'dan 9'a kadar olan işaretlerden her birine ne denir?',
+      'Sayıları yazıyla göstermek için kullanılan sıfırdan dokuza kadar olan işaretlerden her birine ne denir?',
       'Bir geometrik şeklin veya cismin üzerinde durduğu ya da alt bölümünü oluşturan yüzeye ne denir?',
       'Bir aracın tekerleğinin hareket etmesini önlemek için altına yerleştirilen destek parçasına ne denir?',
       'Saçları tutturmak veya toplamak amacıyla kullanılan küçük aksesuara ne denir?',
