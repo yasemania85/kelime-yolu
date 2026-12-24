@@ -1544,4 +1544,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '36. Bölüm',
+    kelimeler: [
+      'AKASYA', 'MEŞE', 'LADİN', 'GÜRGEN', 'KANDİL',
+      'ORKA', 'VATOZ', 'MÜREN', 'LEVREK', 'YUNUS',
+      'KÖRÜK', 'KARİDES', 'DENİZATI', 'KİRPİ', 'PORSUK',
+      'SÜLÜN', 'BILDIRCIN', 'KARGA', 'SAKSAĞAN', 'KABZA',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Park ve bahçelerde süs amacıyla yetiştirilen, güzel kokulu çiçekler açan ağaç türü nedir?',
+      'Palamut ağacının da içinde bulunduğu, sert odunlu ve geniş yapraklı ağaç türü nedir?',
+      'Soğuk iklimlerde yetişen, iğne yapraklı ve kozalaklı ağaç türü nedir?',
+      'Ormanlarda yetişen, sert ve dayanıklı odunuyla bilinen geniş yapraklı ağaç nedir?',
+      'Yağ yakılarak aydınlatma sağlayan, fitilli ve genellikle cam hazneli geleneksel ışık aracı nedir?',
+      'Siyah beyaz renkli, yunusgillerden olan büyük deniz memelisi nedir?',
+      'Yassı gövdesi ve geniş yüzgeçleriyle deniz tabanında yaşayan balık nedir?',
+      'Uzun ve ince gövdeli, kayalık deniz bölgelerinde yaşayan yılanımsı balık nedir?',
+      'Denizlerde yaşayan, eti tüketilen ve hızlı yüzebilen balık türü nedir?',
+      'İnsanlarla iletişim kurabilen, zekâsı ve sosyal davranışlarıyla tanınan deniz memelisi nedir?',
+      'Ateşi canlandırmak için içine hava üflemeye yarayan, açılıp kapanabilen araç nedir?',
+      'Denizlerde yaşayan, uzun antenleri ve eklemli gövdesi bulunan kabuklu canlı nedir?',
+      'Başının üzerinde yüzmesini sağlayan yüzgeci bulunan, küçük ve ilginç görünümlü deniz canlısı nedir?',
+      'Ormanlarda yaşayan, dikenli sırtıyla kendini koruyan küçük memeli hayvan nedir?',
+      'Gelincikgiller familyasından, güçlü gövdesi ve kısa bacaklarıyla bilinen memeli hayvan nedir?',
+      'Uzun kuyruklu, gösterişli tüyleri bulunan ve ormanlık alanlarda yaşayan kuş nedir?',
+      'Evcil kümes hayvanı olarak da yetiştirilen, küçük gövdeli yabani kuş nedir?',
+      'Genellikle siyah tüyleri ve güçlü gagasıyla tanınan, zekâsıyla bilinen kuş nedir?',
+      'Uzun ve gür kuyruğu, siyah beyaz tüyleriyle tanınan kuş nedir?',
+      'Bir silahın tutulmasını sağlayan, elde kavranan arka bölümüne ne denir?',
+    ],
+  ),
+
 ];
