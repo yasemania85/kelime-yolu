@@ -2121,4 +2121,39 @@ sorular: [
     ],
   ),
 
+
+
+  SehirBolumu(
+    ad: '53. Bölüm',
+    kelimeler: [
+      'SATRANÇ', 'BAYRAK', 'BULUT', 'KAYNAK', 'TAVLA',
+      'ÇİFTLİK', 'ÇARŞI', 'YAYIK', 'KÖŞE', 'BİLEŞİK',
+      'TURNA', 'KÜRESEL', 'İSTASYON', 'SANDIK', 'MIZIKA',
+      'KARTAL', 'ŞAFAK', 'KURAKLIK', 'YELKOVAN', 'DİKİŞ',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      '64 kareden oluşan tahta üzerinde iki kişiyle oynanan strateji oyunu nedir?',
+      'Bir ülkeyi veya topluluğu temsil eden, genellikle direğe çekilen sembol nedir?',
+      'Atmosferde yoğunlaşmış su damlacıkları veya buz kristallerinden oluşan görünür kütleye ne denir?',
+      'İki metal parçayı ısı veya basınç yardımıyla birleştirme işlemine ne denir?',
+      'Zar ve pullarla oynanan, oyuncuların taşlarını kendi bölgesine toplamaya çalıştığı geleneksel oyun nedir?',
+      'Tarım ve hayvancılık faaliyetlerinin birlikte yürütülebildiği kırsal işletmeye ne denir?',
+      'Bir şehirde farklı esnafın dükkânlarının bir arada bulunduğu alışveriş alanına ne denir?',
+      'Sütün çalkalanmasıyla tereyağı elde etmek için kullanılan geleneksel araca ne denir?',
+      'İki çizginin veya yüzeyin birleştiği noktada oluşan açısal bölgeye ne denir?',
+      'İki veya daha fazla farklı elementin kimyasal bağlarla birleşmesiyle oluşan saf maddeye ne denir?',
+      'Uzun bacaklı ve uzun boyunlu, göçmen kuş türlerinden biri nedir?',
+      'Dünya gibi top biçiminde olan veya bütün yönlere yayılan yapıyı tanımlayan kelime nedir?',
+      'Trenlerin yolcu alıp indirdiği, seferlerin durakladığı demir yolu tesisine ne denir?',
+      'Eşyaları saklamak veya taşımak için kullanılan, kapaklı büyük muhafaza kabına ne denir?',
+      'Genellikle ağızla üflenerek çalınan, küçük ve taşınabilir müzik aleti nedir?',
+      'Güçlü pençeleri ve keskin görüşüyle tanınan yırtıcı kuş nedir?',
+      'Güneş doğmadan önce ufkun aydınlanmaya başladığı zaman dilimine ne denir?',
+      'Uzun süre yağış azlığı nedeniyle su kaynaklarının ve toprak neminin azalmasına ne denir?',
+      'Saatin dakikaları gösteren uzun ibresine ne denir?',
+      'İğne ve iplik kullanılarak kumaş parçalarını birbirine tutturma işlemine ne denir?',
+    ],
+  ),
+
 ];
