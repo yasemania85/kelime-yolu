@@ -3276,4 +3276,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '87. Bölüm',
+    kelimeler: [
+      'BİTİŞ', 'BODRUM', 'BOYACI', 'ÇAPUT', 'ÇITIR',
+      'ÇÖPÇÜ', 'ÇUBUK', 'DÜRÜST', 'EĞE', 'EĞİTİM',
+      'EĞRİ', 'ETKİ', 'FİZİKÇİ', 'GÖRÜŞ', 'HEDİYE',
+      'KAPAN', 'KULİS', 'KURAK', 'MANDIRA', 'MARUL',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Bir yarışın veya etkinliğin sona erdiği noktaya ne denir?',
+      'Bir binanın zemin katının altında kalan bölümüne ne denir?',
+      'Duvar, kapı ve benzeri yüzeylere boya uygulayan meslek sahibine ne denir?',
+      'Eski veya kullanılamayacak durumdaki kumaş parçasına ne denir?',
+      'Özellikle kızarmış yiyeceklerin kolayca kırılan, gevrek yapısını anlatan sözcük nedir?',
+      'Sokak ve caddelerdeki çöpleri toplayarak temizlik yapan görevliye ne denir?',
+      'İnce, uzun ve genellikle silindir biçimindeki sert parçaya ne denir?',
+      'Doğruyu söyleyen, hileye başvurmayan ve güvenilir davranan kişiyi anlatan sözcük nedir?',
+      'Metal veya ahşap yüzeyleri aşındırarak düzeltmek için kullanılan dişli el aletine ne denir?',
+      'Bilgi, beceri ve davranış kazandırmak amacıyla yürütülen öğrenme sürecine ne denir?',
+      'Düz olmayan, yön değiştirerek ilerleyen çizgiyi tanımlayan sözcük nedir?',
+      'Bir olayın veya davranışın başka bir şey üzerinde oluşturduğu sonuca ne denir?',
+      'Madde, enerji, hareket ve kuvvet gibi konuları inceleyen bilim insanına ne denir?',
+      'Bir konu hakkında kişinin sahip olduğu düşünce veya kanaate ne denir?',
+      'Bir kişiyi mutlu etmek veya özel bir günü kutlamak amacıyla karşılıksız verilen eşyaya ne denir?',
+      'Hayvanları yakalamak amacıyla kullanılan mekanizmalı düzeneğe ne denir?',
+      'Tiyatro ve benzeri gösterilerde oyuncuların sahneye çıkmadan önce hazırlandığı arka bölüme ne denir?',
+      'Uzun süre yağış almayan ve yeterince nem bulunmayan bölgeyi tanımlayan sözcük nedir?',
+      'Süt, peynir, yoğurt ve tereyağı gibi ürünlerin işlendiği işletmeye ne denir?',
+      'Salatalarda sıkça kullanılan, geniş ve yeşil yapraklı sebze nedir?',
+    ],
+  ),
+
 ];
