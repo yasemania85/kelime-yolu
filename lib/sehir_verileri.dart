@@ -2156,4 +2156,39 @@ sorular: [
     ],
   ),
 
+
+
+  SehirBolumu(
+    ad: '54. Bölüm',
+    kelimeler: [
+      'AKORDİYON', 'KURŞUN', 'KÜREKÇİ', 'MAYIN', 'KİMYA',
+      'KAPLICA', 'SÖZLÜK', 'ÇARDAK', 'TAMGA', 'KÜME',
+      'İZCİ', 'BULVAR', 'FİLİKA', 'ŞÖMİNE', 'İBRİK',
+      'KAYIK', 'KALDIRIM', 'KÖRÜKÇÜ', 'KARİYER', 'KAYNAKÇA',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Körük sistemi ve tuşları yardımıyla çalınan, açılıp kapanabilen müzik aleti nedir?',
+      'Simgesi Pb olan, yumuşak ve ağır bir metal elementin adı nedir?',
+      'Bir tekneyi kürek kullanarak ilerleten kişiye ne denir?',
+      'Üzerine basılması veya temasıyla patlayabilen, genellikle toprağa gizlenen patlayıcı düzeneğe ne denir?',
+      'Maddelerin yapısını, özelliklerini ve birbirleriyle etkileşimlerini inceleyen bilim dalı nedir?',
+      'Şifalı olduğu düşünülen sıcak doğal suların bulunduğu banyo ve dinlenme tesisine ne denir?',
+      'Kelimelerin anlamlarını, yazılışlarını veya kökenlerini açıklayan başvuru kitabına ne denir?',
+      'Bahçe ve avlularda gölgelik oluşturmak amacıyla yapılan, çoğunlukla sarmaşıklarla kaplanan açık yapıya ne denir?',
+      'Eski Türk topluluklarında boyları veya aileleri temsil eden özel işarete ne denir?',
+      'Matematikte belirli bir özelliğe göre bir araya getirilmiş nesneler topluluğuna ne denir?',
+      'Doğada yaşam becerileri, takım çalışması ve sorumluluk üzerine eğitim alan kişiye ne denir?',
+      'Şehirlerde genellikle geniş, çok şeritli ve ağaçlandırılmış ana caddeye ne denir?',
+      'Gemilerde acil durumlarda yolcuları tahliye etmek için kullanılan küçük tekneye ne denir?',
+      'Evlerde odun veya kömür yakılarak ısınma ve dekorasyon amacıyla kullanılan ocak türü nedir?',
+      'Su koymaya ve dökmeye yarayan, genellikle kulplu ve emzikli geleneksel kaba ne denir?',
+      'Kürek veya küçük motor yardımıyla su üzerinde ilerleyen hafif tekneye ne denir?',
+      'Yayaların yol kenarında güvenli biçimde yürümeleri için ayrılmış yükseltilmiş bölüme ne denir?',
+      'Demirci atölyesinde ateşi güçlendirmek için körüğü çalıştıran kişiye ne denir?',
+      'Bir kişinin mesleki yaşamı boyunca edindiği deneyim ve ilerleme sürecine ne denir?',
+      'Bir araştırma veya yazıda yararlanılan kitapların ve diğer yayınların listesine ne denir?',
+    ],
+  ),
+
 ];
