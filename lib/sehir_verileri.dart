@@ -1917,4 +1917,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '47. Bölüm',
+    kelimeler: [
+      'FİGÜR', 'MİLAT', 'RAKOR', 'PİTON', 'TARAK',
+      'TANIK', 'KAPUT', 'TÜREV', 'ÇİVİT', 'ŞAMOT',
+      'KAVİM', 'KOLON', 'YALIN', 'KAPAK', 'ÇİZGİ',
+      'BİDON', 'TASLAK', 'FİDYE', 'TALİM', 'KORSE',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Resim, heykel veya sanat eserlerinde insan, hayvan ya da nesnenin betimlenen biçimine ne denir?',
+      'Tarihte yeni bir dönemin başlangıcı kabul edilen önemli olay veya tarihe ne denir?',
+      'Boru ve hortumların birbirine bağlanmasını sağlayan bağlantı parçasına ne denir?',
+      'Avını zehir kullanmadan sarılarak etkisiz hâle getiren büyük yılan türüne ne denir?',
+      'Saçları düzeltmek ve birbirinden ayırmak için kullanılan dişli araca ne denir?',
+      'Bir olay hakkında doğrudan bilgi sahibi olduğu için mahkemede ifade veren kişiye ne denir?',
+      'Otomobillerde motor bölümünü örten, açılıp kapanabilen parçaya ne denir?',
+      'Matematikte bir fonksiyonun değişim hızını belirlemeye yarayan kavrama ne denir?',
+      'Geçmişte kumaşları maviye boyamak için kullanılan doğal boya maddesi nedir?',
+      'Yüksek sıcaklığa dayanıklı fırın ve seramik ürünlerinde kullanılan pişirilmiş kil malzemesine ne denir?',
+      'Ortak köken, kültür veya dil bağı bulunan insan topluluğuna ne denir?',
+      'Binalarda kiriş ve döşemelerden gelen yükleri temele aktaran düşey taşıyıcı elemana ne denir?',
+      'Süs ve gereksiz ayrıntılardan uzak, sade anlatım veya biçimi tanımlayan kelime nedir?',
+      'Bir kabın veya kutunun üstünü kapatarak içindekileri koruyan parçaya ne denir?',
+      'Kalem veya benzeri bir araçla yüzey üzerinde oluşturulan ince iz ya da işarete ne denir?',
+      'Sıvıların taşınması ve saklanması için kullanılan, genellikle plastikten yapılan geniş kaba ne denir?',
+      'Bir yazı, proje veya eserin son hâli verilmeden önce hazırlanan ilk biçimine ne denir?',
+      'Rehin alınan bir kişinin serbest bırakılması karşılığında ödenen bedele ne denir?',
+      'Bir beceriyi geliştirmek amacıyla yapılan tekrarlı eğitim ve alıştırmaya ne denir?',
+      'Vücudu sarmak ve bel çevresini şekillendirmek amacıyla giyilen giysiye ne denir?',
+    ],
+  ),
+
 ];
