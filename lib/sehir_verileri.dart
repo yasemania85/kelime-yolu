@@ -2601,4 +2601,37 @@ sorular: [
     ],
   ),
 
+  SehirBolumu(
+    ad: '67. Bölüm',
+    kelimeler: [
+      'ALBÜM', 'ANIT', 'BİLEŞEN', 'ÇÖZÜNÜR', 'DİRENÇ',
+      'DİYAGRAM', 'GELENEK', 'HACİM', 'İSTİKAMET', 'KALINTI',
+      'PARAGRAF', 'AŞAMA', 'BİÇİM', 'ÇERÇEVE', 'ÇÖZÜNME',
+      'DÖNÜŞÜM', 'ETKEN', 'GEREKÇE', 'GÖSTERGE', 'MANTIK',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Bir sanatçının birden fazla şarkısını bir arada yayımladığı müzik çalışmasına ne denir?',
+      'Önemli bir kişiyi veya tarihî olayı gelecek kuşaklara hatırlatmak için yapılan kalıcı esere ne denir?',
+      'Bir karışımı veya sistemi meydana getiren maddelerin ya da parçaların her birine ne denir?',
+      'Bir maddenin uygun bir sıvı içerisinde dağılarak karışabilme özelliği nasıl ifade edilir?',
+      'Elektrik devresinde akımın geçişini zorlaştıran fiziksel büyüklüğe ne denir?',
+      'Bir sistemin veya sürecin bağlantılarını ve işleyişini şekillerle gösteren çizime ne denir?',
+      'Bir toplumda geçmişten günümüze aktarılan alışkanlık ve uygulamalara ne denir?',
+      'Bir cismin uzayda kapladığı yerin ölçüsüne ne denir?',
+      'Bir hareketin veya yolculuğun yöneldiği doğrultuya ne denir?',
+      'Eski uygarlıklardan veya geçmiş dönemlerden günümüze ulaşan maddi izlere ne denir?',
+      'Bir yazıda aynı düşünce etrafında birleşen cümlelerden oluşan metin bölümüne ne denir?',
+      'Bir işin veya sürecin birbirini izleyen bölümlerinden her birine ne denir?',
+      'Bir nesnenin dış görünüşünü ve şeklini ifade eden kelime nedir?',
+      'Bir resmin veya fotoğrafın çevresini sınırlandıran koruyucu yapıya ne denir?',
+      'Bir maddenin sıvı içerisinde taneciklerine ayrılarak dağılması olayına ne denir?',
+      'Bir varlığın veya sistemin önceki durumundan farklı bir duruma geçmesine ne denir?',
+      'Bir olayın meydana gelmesinde rol oynayan sebep veya faktöre ne denir?',
+      'Bir kararın veya düşüncenin hangi nedene dayandığını açıklayan ifadeye ne denir?',
+      'Bir durumun varlığını veya özelliğini anlamamızı sağlayan işaret ya da belirtiye ne denir?',
+      'Doğru düşünmenin ilkelerini ve akıl yürütme kurallarını inceleyen bilim dalı nedir?',
+    ],
+  ),
+
 ];
