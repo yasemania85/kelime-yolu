@@ -3378,4 +3378,38 @@ sorular: [
     ],
   ),
 
+
+  SehirBolumu(
+    ad: '90. Bölüm',
+    kelimeler: [
+      'HELVA', 'HESAP', 'HUKUK', 'İCAT', 'İFADE',
+      'İKRAM', 'İLHAM', 'İLKE', 'İNANÇ', 'İNCE',
+      'İRADE', 'İSİM', 'İŞLEM', 'İZİN', 'KADRO',
+      'KAHVE', 'KANAL', 'KANAT', 'KAYGI', 'KAYIT',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Un, yağ veya irmik gibi malzemelerin kavrulup şekerli karışımla hazırlanmasıyla yapılan geleneksel tatlı nedir?',
+      'Bir alışverişte alınan ürünlerin tutarını veya ödenecek toplam parayı gösteren işleme ne denir?',
+      'Toplumdaki ilişkileri düzenleyen, devlet yaptırımıyla desteklenen kurallar bütününe ne denir?',
+      'Daha önce bulunmayan bir araç, yöntem veya düzenek ortaya koyma sonucuna ne denir?',
+      'Bir düşünceyi, duyguyu veya bilgiyi söz ya da yazıyla anlatma biçimine ne denir?',
+      'Bir misafire veya konuğa gönüllü olarak yiyecek ya da içecek sunmaya ne denir?',
+      'Bir sanat veya düşünce çalışmasını başlatan yaratıcı esin kaynağına ne denir?',
+      'Davranışlara ve kararlara yön veren temel düşünce veya kurala ne denir?',
+      'Bir düşüncenin veya görüşün doğru olduğuna içtenlikle bağlanma durumuna ne denir?',
+      'Kalınlığı az olan veya ayrıntıları dikkatle ele alan durumu anlatan sözcük nedir?',
+      'Kişinin bir davranışı seçme ve kararını uygulama gücüne ne denir?',
+      'Bir kişiyi, canlıyı, yeri veya nesneyi tanıtmaya yarayan sözcüğe ne denir?',
+      'Matematikte bir sayı veya ifade üzerinde uygulanan toplama, çıkarma gibi hesaplama adımlarına ne denir?',
+      'Bir işi yapabilmek için yetkili kişiden alınan onaya ne denir?',
+      'Bir kurumda veya takımda görev yapan kişilerin oluşturduğu topluluğa ne denir?',
+      'Çekirdekleri kavrulup öğütülen bitkiden hazırlanan, kendine özgü aroması olan sıcak içecek nedir?',
+      'Su, haberleşme veya yayın akışının geçtiği belirli yol ya da hatta ne denir?',
+      'Kuşların uçmasını sağlayan, vücudunun iki yanında bulunan uzuvlardan her birine ne denir?',
+      'Gelecekte yaşanabilecek olumsuz bir durum karşısında hissedilen tedirginliğe ne denir?',
+      'Bir bilginin, olayın veya işlemin sonradan kullanılmak üzere yazılı ya da dijital ortamda saklanmasına ne denir?',
+    ],
+  ),
+
 ];
