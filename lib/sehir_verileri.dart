@@ -2086,4 +2086,39 @@ sorular: [
     ],
   ),
 
+
+
+  SehirBolumu(
+    ad: '52. Bölüm',
+    kelimeler: [
+      'ŞİMŞİR', 'MÜHRE', 'TULGA', 'BİLYE', 'ÇERAĞ',
+      'KIRBAÇ', 'KAMER', 'ÇİMEN', 'KAYRAK', 'KIRAT',
+      'MİHMAN', 'DİBEK', 'TİLKİ', 'KALBUR', 'TANDIR',
+      'YULAR', 'KÖZLEME', 'SIRIK', 'KARİZ', 'KÜFE',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Sık dallı yapısıyla bilinen, bahçelerde çit ve süs bitkisi olarak yetiştirilen çalı türü nedir?',
+      'Kâğıt veya deri yüzeyini bastırarak parlatmak ve düzleştirmek için kullanılan araca ne denir?',
+      'Eski Türk ve Osmanlı askerlerinin başlarını korumak için giydiği metal başlığa ne denir?',
+      'Çocukların oyunlarında kullandığı küçük, yuvarlak cam veya metal parçaya ne denir?',
+      'Eski dönemlerde aydınlatma amacıyla kullanılan kandil veya ışık kaynağına ne denir?',
+      'Hayvanları yönlendirmek amacıyla kullanılan, uzun kayışlı araca ne denir?',
+      'Eski ve edebî dilde Ay anlamında kullanılan kelime nedir?',
+      'Çayır ve bahçelerde zemini kaplayan kısa, yeşil bitki örtüsüne ne denir?',
+      'İnce tabakalar hâlinde ayrılabilen, çatı ve döşemelerde de kullanılabilen doğal taş nedir?',
+      'Köroğlu destanında kahramanla özdeşleşmiş ünlü atın adı nedir?',
+      'Eski kullanımda bir yere konuk olarak gelen kişiye ne denir?',
+      'Tahıl ve baharatları tokmakla dövmek için kullanılan büyük taş veya tahta kaba ne denir?',
+      'Kızıl kürkü, sivri kulakları ve uzun kuyruğuyla tanınan yaban hayvanı nedir?',
+      'Un ve tahıl gibi ürünleri iri parçalarından ayırmak için kullanılan geniş gözenekli araca ne denir?',
+      'Geleneksel olarak ekmek ve yemek pişirmek için kullanılan, çoğunlukla toprağa gömülü fırın türü nedir?',
+      'At veya eşek gibi hayvanları bağlamak ve yönlendirmek için başlarına geçirilen ipli düzeneğe ne denir?',
+      'Sebze veya yiyeceklerin doğrudan köz üzerinde pişirilmesi işlemine ne denir?',
+      'Uzun, ince ve çoğunlukla destek amacıyla kullanılan değneğe ne denir?',
+      'Yer altındaki suyu kanallar aracılığıyla yerleşim alanlarına taşıyan geleneksel su sistemine ne denir?',
+      'Sebze, meyve veya başka yükleri taşımak için kullanılan, çoğunlukla örme malzemeden yapılmış büyük sepete ne denir?',
+    ],
+  ),
+
 ];
