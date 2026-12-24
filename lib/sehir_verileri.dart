@@ -2733,4 +2733,37 @@ sorular: [
     ],
   ),
 
+  SehirBolumu(
+    ad: '71. Bölüm',
+    kelimeler: [
+      'AKORD', 'ANJİYO', 'BAGET', 'BİLARDO', 'DİPLOMA',
+      'GABARİ', 'HAMSİ', 'İKON', 'KATALPA', 'ÇEKİRGE',
+      'DANTEL', 'FASULYE', 'İMZA', 'JAKAR', 'KADRAJ',
+      'KENT', 'KOKPİT', 'KURYE', 'MİDYE', 'NARİN',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Bir müzik aletinin doğru sesleri verecek biçimde ayarlanması işlemine ne denir?',
+      'Kan damarlarının kontrast madde kullanılarak görüntülenmesini sağlayan tıbbi işleme ne denir?',
+      'Davul veya trampet çalarken kullanılan ince çubuğa ne denir?',
+      'İsteka adı verilen uzun çubuklarla topların masada hareket ettirildiği spor nedir?',
+      'Bir eğitim kurumundaki öğrenim programını başarıyla tamamlayan kişiye verilen belge nedir?',
+      'Karayolunda araçların ve yüklerin aşmaması gereken yükseklik sınırına ne denir?',
+      'Özellikle Karadeniz mutfağında sıkça tüketilen küçük, yağlı balık hangisidir?',
+      'Bilgisayar veya telefon ekranında bir uygulamayı temsil eden küçük görsel işarete ne denir?',
+      'Büyük yaprakları ve gösterişli çiçek salkımlarıyla tanınan süs ağacı hangisidir?',
+      'Arka bacakları sıçramaya uygun yapıda olan, özellikle tarlalarda görülen böcek nedir?',
+      'İpliklerin örülmesi veya işlenmesiyle oluşturulan ince ve delikli süs kumaşına ne denir?',
+      'Baklagiller ailesinden, taze veya kuru olarak tüketilebilen sebze nedir?',
+      'Bir kişinin kimliğini ve bir belgeyi onayladığını göstermek için kullandığı kendine özgü el yazısı işaret nedir?',
+      'Kumaşlarda karmaşık desenlerin özel dokuma tezgâhıyla oluşturulmasını sağlayan dokuma sistemi nedir?',
+      'Fotoğraf veya filmde görüntüye alınan alanın sınırlarını belirleyen çerçeveye ne denir?',
+      'Nüfusun yoğun olduğu, tarım dışı faaliyetlerin ve şehir yaşamının geliştiği yerleşim türü nedir?',
+      'Uçakta pilotların kumanda ve kontrol sistemlerini kullandığı bölüme ne denir?',
+      'Paket, evrak veya siparişleri belirli bir adrese ulaştıran kişiye ne denir?',
+      'Sert çift kabuğu bulunan ve denizlerde yaşayan yumuşakça türü nedir?',
+      'İnce yapılı, zarif ve kolay zarar görebilecek kadar hassas olan şeyleri tanımlayan kelime nedir?',
+    ],
+  ),
+
 ];
