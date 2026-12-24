@@ -2502,4 +2502,37 @@ sorular: [
     ],
   ),
 
+  SehirBolumu(
+    ad: '64. Bölüm',
+    kelimeler: [
+      'AKBABA', 'ALAY', 'BAŞKENT', 'ÇEVRE', 'DENİZ',
+      'EKİN', 'GÖREV', 'KAŞİF', 'NİZAM', 'ORAN',
+      'ÖYKÜ', 'RAKIM', 'SEMER', 'ŞİİR', 'TÜRKÜ',
+      'VİCDAN', 'YÖNETİM', 'ZÜRAFA', 'TİYATRO', 'KASİDE',
+    ],
+    ekKelimeler: [],
+    sorular: [
+      'Genellikle leşlerle beslenen, geniş kanatlı ve güçlü gagalı yırtıcı kuş hangisidir?',
+      'Askerî birliklerde birden fazla taburdan oluşabilen birlik türüne ne denir?',
+      'Bir ülkenin yönetim organlarının bulunduğu idari merkez şehre ne denir?',
+      'Bir canlıyı veya nesneyi kuşatan, onun etkileşimde bulunduğu koşulların tümüne ne denir?',
+      'Okyanuslardan daha küçük, büyük tuzlu su kütlesine ne denir?',
+      'Tarlada yetiştirilen tahıl ürünlerinin genel adına ne denir?',
+      'Bir kişinin sorumluluğunda bulunan işi veya yükümlülüğü belirten kelime nedir?',
+      'Bilinmeyen yerleri araştırmak ve keşfetmek amacıyla yolculuk yapan kişiye ne denir?',
+      'Bir toplulukta veya sistemde bulunması gereken düzen ve kurala ne denir?',
+      'İki çokluğun birbirine bölünmesiyle elde edilen matematiksel sonuca ne denir?',
+      'Yaşanmış veya yaşanabilecek olayları kısa bir anlatımla aktaran edebî türe ne denir?',
+      'Bir noktanın deniz seviyesine göre yüksekliğine ne denir?',
+      'Eşek ve at gibi yük hayvanlarının sırtına yük taşımak için yerleştirilen araca ne denir?',
+      'Duygu ve düşüncelerin ölçülü veya serbest dizelerle anlatıldığı edebî tür nedir?',
+      'Halkın duygu ve yaşamını ezgilerle anlatan geleneksel müzik eserine ne denir?',
+      'İnsanın davranışlarının doğru veya yanlış olduğunu kendi içinde değerlendirmesini sağlayan duygu nedir?',
+      'Bir kurumun veya topluluğun işlerini yönlendirme ve karar alma sürecine ne denir?',
+      'Uzun boynu ve uzun bacaklarıyla tanınan, Afrika\'da yaşayan memeli hayvan hangisidir?',
+      'Oyuncuların bir hikâyeyi sahnede canlandırdığı gösteri sanatına ne denir?',
+      'Klasik Türk edebiyatında genellikle bir kişiyi veya değeri övmek amacıyla yazılan nazım türü nedir?',
+    ],
+  ),
+
 ];
